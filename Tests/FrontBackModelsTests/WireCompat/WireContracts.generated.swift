@@ -173,6 +173,7 @@ extension WireContract {
         WireContract(VenueIntroductionScan.venueIntroductionScan),
         WireContract(VenueIntroductionScanState.venueIntroductionScanState),
         WireContract(VenueLogoRequest.venueLogo),
+        WireContract(VenueWalletPassRequest.venueWalletPass),
         WireContract(VenuePhotoAddressRequest.venuePhotoAddress),
         WireContract(VerificationDeliveryStateRequest.verificationDeliveryState),
         WireContract(VerifyEmailCodeRequest.verifyEmailCode),
