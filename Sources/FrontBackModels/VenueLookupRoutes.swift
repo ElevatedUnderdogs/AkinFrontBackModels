@@ -194,3 +194,60 @@ public typealias VenuePhotoAddressRequest = Request<VenuePhotoAddressPayload, Ve
 extension VenuePhotoAddressRequest {
     public static var venuePhotoAddress: Self { .init(method: .post, assertHasAccessToken: false) }
 }
+
+// MARK: - Venue logo
+
+/// Asks for a venue's logo. Send the Google place identifier when the code carries one; otherwise send
+/// the venue name with a latitude and longitude so the server can find the place itself.
+/// - Parameters:
+///   - placeId: Google's place identifier, without the `places/` prefix.
+///   - name: The venue name, used only when there is no place identifier.
+///   - latitude: Where the venue is, used only with the name.
+///   - longitude: Where the venue is, used only with the name.
+public struct VenueLogoPayload: Codable, Hashable, Sendable {
+    public let placeId: String?
+    public let name: String?
+    public let latitude: Double?
+    public let longitude: Double?
+
+    public init(
+        placeId: String? = nil,
+        name: String? = nil,
+        latitude: Double? = nil,
+        longitude: Double? = nil
+    ) {
+        self.placeId = placeId
+        self.name = name
+        self.latitude = latitude
+        self.longitude = longitude
+    }
+}
+
+/// Where a venue logo address came from.
+public enum VenueLogoSource: String, Codable, Hashable, Sendable {
+    /// The icon the venue publishes on its own website.
+    case website
+    /// A photo of the venue from Google, used when the website has no usable icon.
+    case photo
+    /// Nothing was found, so `logoUrl` is nil and the client shows the venue initials.
+    case none
+}
+
+/// - Parameters:
+///   - logoUrl: An https address for the image, or nil when none was found.
+///   - source: Where `logoUrl` came from.
+public struct VenueLogoResponse: Codable, Hashable, Sendable {
+    public let logoUrl: String?
+    public let source: VenueLogoSource
+
+    public init(logoUrl: String?, source: VenueLogoSource) {
+        self.logoUrl = logoUrl
+        self.source = source
+    }
+}
+
+/// The server finds the logo so no Google key and no website scraping live in a client.
+public typealias VenueLogoRequest = Request<VenueLogoPayload, VenueLogoResponse>
+extension VenueLogoRequest {
+    public static var venueLogo: Self { .init(method: .post, assertHasAccessToken: false) }
+}
