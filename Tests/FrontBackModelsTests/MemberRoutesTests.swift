@@ -63,7 +63,7 @@ final class MemberRoutesTests: XCTestCase {
             ("venueDetails", VenueDetailsRequest.venueDetails.path), // literal-ok: the wire format fixes this string
             ("venueAutocomplete", VenueAutocompleteRequest.venueAutocomplete.path), // literal-ok: the wire format fixes this string
             ("venuePhotoAddress", VenuePhotoAddressRequest.venuePhotoAddress.path), // literal-ok: the wire format fixes this string
-            ("venueLogo", VenueLogoRequest.venueLogo.path), // literal-ok: the wire format fixes this string
+            ("venueLogo", VenueLogoRequest.venueLogo.path) // literal-ok: the wire format fixes this string
         ]
         for pair in pinned {
             XCTAssertEqual(pair.actual, pair.expected)
