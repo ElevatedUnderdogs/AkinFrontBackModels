@@ -63,11 +63,28 @@ final class MemberRoutesTests: XCTestCase {
             ("venueDetails", VenueDetailsRequest.venueDetails.path), // literal-ok: the wire format fixes this string
             ("venueAutocomplete", VenueAutocompleteRequest.venueAutocomplete.path), // literal-ok: the wire format fixes this string
             ("venuePhotoAddress", VenuePhotoAddressRequest.venuePhotoAddress.path), // literal-ok: the wire format fixes this string
+            ("venueLogo", VenueLogoRequest.venueLogo.path), // literal-ok: the wire format fixes this string
+            // literal-ok: the wire format fixes this string
+            ("api/venues/walletPass", VenueWalletPassRequest.venueWalletPass.path),
+            ("venueLogoImage", VenueLogoImageRequest.venueLogoImage.path), // literal-ok: the wire format fixes this string
+            ("venueLogoImage/abc", VenueLogoImageRequest.venueLogoImage(id: "abc").path), // literal-ok: the wire format fixes this string
+            ("venueBadges/badge-light.svg", VenueBadgeRequest.venueBadgeLight.path), // literal-ok: the wire format fixes this string
+            ("venueBadges/badge-dark.svg", VenueBadgeRequest.venueBadge(style: .dark).path) // literal-ok: the wire format fixes this string
         ]
         for pair in pinned {
             XCTAssertEqual(pair.actual, pair.expected)
             XCTAssertFalse(pair.actual.contains(":"), pair.actual)
             XCTAssertFalse(pair.actual.contains("?"), pair.actual)
         }
+    }
+
+    /// The one route the server registers with a path parameter: the client fills it in with
+    /// `venueLogoImage(id:)`, so both must name the same folder.
+    func testTheLogoImageRouteIsTheFolderThenTheIDParameter() {
+        XCTAssertEqual(
+            VenueLogoImageRequest.venueLogoImageRoute.path,
+            VenueLogoImageRequest.venueLogoImage.path + "/:" + VenueLogoImageRequest.imageIDParameter
+        )
+        XCTAssertEqual(VenueLogoImageRequest.venueLogoImageRoute.method, VenueLogoImageRequest.venueLogoImage(id: "a").method)
     }
 }

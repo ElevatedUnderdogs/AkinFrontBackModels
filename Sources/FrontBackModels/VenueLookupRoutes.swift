@@ -194,3 +194,163 @@ public typealias VenuePhotoAddressRequest = Request<VenuePhotoAddressPayload, Ve
 extension VenuePhotoAddressRequest {
     public static var venuePhotoAddress: Self { .init(method: .post, assertHasAccessToken: false) }
 }
+
+// MARK: - Venue logo
+
+/// Asks for a venue's logo. Send the Google place identifier when the code carries one; otherwise send
+/// the venue name with a latitude and longitude so the server can find the place itself.
+/// - Parameters:
+///   - placeId: Google's place identifier, without the `places/` prefix.
+///   - name: The venue name, used only when there is no place identifier.
+///   - latitude: Where the venue is, used only with the name.
+///   - longitude: Where the venue is, used only with the name.
+public struct VenueLogoPayload: Codable, Hashable, Sendable {
+    public let placeId: String?
+    public let name: String?
+    public let latitude: Double?
+    public let longitude: Double?
+
+    public init(
+        placeId: String? = nil,
+        name: String? = nil,
+        latitude: Double? = nil,
+        longitude: Double? = nil
+    ) {
+        self.placeId = placeId
+        self.name = name
+        self.latitude = latitude
+        self.longitude = longitude
+    }
+}
+
+/// Where a venue logo address came from.
+public enum VenueLogoSource: String, Codable, Hashable, Sendable {
+    /// The icon the venue publishes on its own website.
+    case website
+    /// A photo of the venue from Google, used when the website has no usable icon.
+    case photo
+    /// Nothing was found, so `logoUrl` is nil and the client shows the venue initials.
+    case none
+}
+
+/// - Parameters:
+///   - logoUrl: An https address for the image, or nil when none was found.
+///   - source: Where `logoUrl` came from.
+public struct VenueLogoResponse: Codable, Hashable, Sendable {
+    public let logoUrl: String?
+    public let source: VenueLogoSource
+
+    public init(logoUrl: String?, source: VenueLogoSource) {
+        self.logoUrl = logoUrl
+        self.source = source
+    }
+}
+
+/// The server finds the logo so no Google key and no website scraping live in a client.
+public typealias VenueLogoRequest = Request<VenueLogoPayload, VenueLogoResponse>
+extension VenueLogoRequest {
+    public static var venueLogo: Self { .init(method: .post, assertHasAccessToken: false) }
+}
+
+// MARK: - Venue Wallet pass
+
+/// What the App Clip's "Add to Apple Wallet" button sends to get a signed pass for one venue's code.
+/// - Parameters:
+///   - venueName: The venue's name, printed on the pass.
+///   - referralURL: The code's https join link, which the pass's QR code opens.
+///   - holderName: The staff member's name, when they gave one.
+public struct VenueWalletPassPayload: Codable, Hashable, Sendable {
+    public let venueName: String
+    public let referralURL: String
+    public let holderName: String?
+
+    public init(venueName: String, referralURL: String, holderName: String? = nil) {
+        self.venueName = venueName
+        self.referralURL = referralURL
+        self.holderName = holderName
+    }
+}
+
+/// `POST /api/venues/walletPass` answers with the signed `.pkpass` bytes, not JSON.
+public typealias VenueWalletPassRequest = Request<VenueWalletPassPayload, Data>
+extension VenueWalletPassRequest {
+    public static var venueWalletPass: Self {
+        .init(path: "api/venues/walletPass", method: .post, mimType: .octetStream, assertHasAccessToken: false)
+    }
+}
+
+// MARK: - Venue logo image
+
+/// `GET /venueLogoImage/<id>` answers with the stored logo image, with its own content type. The address
+/// comes back from `venueLogo` in `VenueLogoResponse.logoUrl`; the client reads the `id` off its last path
+/// component and asks for it with `venueLogoImage(id:)`.
+public typealias VenueLogoImageRequest = Request<Empty, Data>
+extension VenueLogoImageRequest {
+
+    /// The folder the images are served from. The server adds `/:imageID` to this path.
+    public static var venueLogoImage: Self {
+        .init(method: .get, mimType: .octetStream, assertHasAccessToken: false)
+    }
+
+    /// The request for one stored image: the folder path, then its id.
+    public static func venueLogoImage(id: String) -> Self {
+        .init(path: "\(venueLogoImage.path)/\(id)", method: .get, mimType: .octetStream, assertHasAccessToken: false)
+    }
+
+    /// The name of the path parameter that carries the image id: the server reads
+    /// `req.parameters.get(VenueLogoImageRequest.imageIDParameter)`.
+    public static let imageIDParameter = "imageID"
+
+    /// The route the server registers: the folder path, then the `:imageID` parameter. The client never sends
+    /// this path; it sends `venueLogoImage(id:)`, which fills the parameter in.
+    public static var venueLogoImageRoute: Self {
+        .init(
+            path: "\(venueLogoImage.path)/:\(imageIDParameter)",
+            method: .get,
+            mimType: .octetStream,
+            assertHasAccessToken: false
+        )
+    }
+}
+
+// MARK: - Venue website badges
+
+/// The two badge styles a venue pastes into its website.
+public enum VenueBadgeStyle: String, Codable, CaseIterable, Hashable, Sendable {
+    case light
+    case dark
+
+    /// The name of the SVG file the server holds for this style.
+    public var fileName: String { "badge-\(rawValue).svg" }
+
+    /// The folder the server serves the badges from, as a path component.
+    public static var folder: String { "venueBadges" }
+}
+
+/// `GET /venueBadges/badge-light.svg` and `badge-dark.svg`: the image a venue's website embeds.
+/// The server serves them as static files, so these contracts name the paths both sides agree on.
+public typealias VenueBadgeRequest = Request<Empty, Data>
+extension VenueBadgeRequest {
+
+    public static var venueBadgeLight: Self {
+        .init(
+            path: "\(VenueBadgeStyle.folder)/\(VenueBadgeStyle.light.fileName)",
+            method: .get, contentType: "image/svg+xml", assertHasAccessToken: false
+        )
+    }
+
+    public static var venueBadgeDark: Self {
+        .init(
+            path: "\(VenueBadgeStyle.folder)/\(VenueBadgeStyle.dark.fileName)",
+            method: .get, contentType: "image/svg+xml", assertHasAccessToken: false
+        )
+    }
+
+    /// The contract for one style.
+    public static func venueBadge(style: VenueBadgeStyle) -> Self {
+        switch style {
+        case .light: return venueBadgeLight
+        case .dark: return venueBadgeDark
+        }
+    }
+}
