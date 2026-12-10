@@ -278,3 +278,64 @@ extension VenueWalletPassRequest {
         .init(path: "api/venues/walletPass", method: .post, mimType: .octetStream, assertHasAccessToken: false)
     }
 }
+
+// MARK: - Venue logo image
+
+/// `GET /venueLogoImage/<id>` answers with the stored logo image, with its own content type. The address
+/// comes back from `venueLogo` in `VenueLogoResponse.logoUrl`; the client reads the `id` off its last path
+/// component and asks for it with `venueLogoImage(id:)`.
+public typealias VenueLogoImageRequest = Request<Empty, Data>
+extension VenueLogoImageRequest {
+
+    /// The folder the images are served from. The server adds `/:imageID` to this path.
+    public static var venueLogoImage: Self {
+        .init(method: .get, mimType: .octetStream, assertHasAccessToken: false)
+    }
+
+    /// The request for one stored image: the folder path, then its id.
+    public static func venueLogoImage(id: String) -> Self {
+        .init(path: "\(venueLogoImage.path)/\(id)", method: .get, mimType: .octetStream, assertHasAccessToken: false)
+    }
+}
+
+// MARK: - Venue website badges
+
+/// The two badge styles a venue pastes into its website.
+public enum VenueBadgeStyle: String, Codable, CaseIterable, Hashable, Sendable {
+    case light
+    case dark
+
+    /// The name of the SVG file the server holds for this style.
+    public var fileName: String { "badge-\(rawValue).svg" }
+
+    /// The folder the server serves the badges from, as a path component.
+    public static var folder: String { "venueBadges" }
+}
+
+/// `GET /venueBadges/badge-light.svg` and `badge-dark.svg`: the image a venue's website embeds.
+/// The server serves them as static files, so these contracts name the paths both sides agree on.
+public typealias VenueBadgeRequest = Request<Empty, Data>
+extension VenueBadgeRequest {
+
+    public static var venueBadgeLight: Self {
+        .init(
+            path: "\(VenueBadgeStyle.folder)/\(VenueBadgeStyle.light.fileName)",
+            method: .get, contentType: "image/svg+xml", assertHasAccessToken: false
+        )
+    }
+
+    public static var venueBadgeDark: Self {
+        .init(
+            path: "\(VenueBadgeStyle.folder)/\(VenueBadgeStyle.dark.fileName)",
+            method: .get, contentType: "image/svg+xml", assertHasAccessToken: false
+        )
+    }
+
+    /// The contract for one style.
+    public static func venueBadge(style: VenueBadgeStyle) -> Self {
+        switch style {
+        case .light: return venueBadgeLight
+        case .dark: return venueBadgeDark
+        }
+    }
+}
