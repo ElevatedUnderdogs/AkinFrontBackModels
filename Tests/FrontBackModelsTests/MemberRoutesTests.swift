@@ -77,4 +77,14 @@ final class MemberRoutesTests: XCTestCase {
             XCTAssertFalse(pair.actual.contains("?"), pair.actual)
         }
     }
+
+    /// The one route the server registers with a path parameter: the client fills it in with
+    /// `venueLogoImage(id:)`, so both must name the same folder.
+    func testTheLogoImageRouteIsTheFolderThenTheIDParameter() {
+        XCTAssertEqual(
+            VenueLogoImageRequest.venueLogoImageRoute.path,
+            VenueLogoImageRequest.venueLogoImage.path + "/:" + VenueLogoImageRequest.imageIDParameter
+        )
+        XCTAssertEqual(VenueLogoImageRequest.venueLogoImageRoute.method, VenueLogoImageRequest.venueLogoImage(id: "a").method)
+    }
 }

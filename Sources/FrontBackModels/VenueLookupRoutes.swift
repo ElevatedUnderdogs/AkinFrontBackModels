@@ -296,6 +296,21 @@ extension VenueLogoImageRequest {
     public static func venueLogoImage(id: String) -> Self {
         .init(path: "\(venueLogoImage.path)/\(id)", method: .get, mimType: .octetStream, assertHasAccessToken: false)
     }
+
+    /// The name of the path parameter that carries the image id: the server reads
+    /// `req.parameters.get(VenueLogoImageRequest.imageIDParameter)`.
+    public static let imageIDParameter = "imageID"
+
+    /// The route the server registers: the folder path, then the `:imageID` parameter. The client never sends
+    /// this path; it sends `venueLogoImage(id:)`, which fills the parameter in.
+    public static var venueLogoImageRoute: Self {
+        .init(
+            path: "\(venueLogoImage.path)/:\(imageIDParameter)",
+            method: .get,
+            mimType: .octetStream,
+            assertHasAccessToken: false
+        )
+    }
 }
 
 // MARK: - Venue website badges
