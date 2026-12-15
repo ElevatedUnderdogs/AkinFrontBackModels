@@ -1375,6 +1375,13 @@ public struct VenueScanResponse: Codable, Equatable, Sendable {
     /// length rather than guessing one.
     public let declineWaitDays: Int?
 
+    /// The venue's own identifier, so the venue branch can ask for the venue's all time report by it.
+    ///
+    /// A venue with no Google place has no other key the report route accepts, so the venue branch showed a
+    /// dash where the all time number belongs. Nil from a server that predates this field, and from an orphan
+    /// scan, which has no venue.
+    public let venueIdentifier: UUID?
+
     public init(
         venueName: String,
         usersSentToVenueThisMonth: Int,
@@ -1386,7 +1393,8 @@ public struct VenueScanResponse: Codable, Equatable, Sendable {
         orphanReason: String?,
         venueGooglePlaceIdentifier: String?,
         venueReportURLString: String? = nil,
-        declineWaitDays: Int? = nil
+        declineWaitDays: Int? = nil,
+        venueIdentifier: UUID? = nil
     ) {
         self.venueName = venueName
         self.usersSentToVenueThisMonth = usersSentToVenueThisMonth
@@ -1399,6 +1407,7 @@ public struct VenueScanResponse: Codable, Equatable, Sendable {
         self.venueGooglePlaceIdentifier = venueGooglePlaceIdentifier
         self.venueReportURLString = venueReportURLString
         self.declineWaitDays = declineWaitDays
+        self.venueIdentifier = venueIdentifier
     }
 
     /// Decodes tolerantly, because an App Clip in the wild is always an older
@@ -1435,6 +1444,7 @@ public struct VenueScanResponse: Codable, Equatable, Sendable {
             String.self, forKey: .venueReportURLString
         )
         declineWaitDays = try container.decodeIfPresent(Int.self, forKey: .declineWaitDays)
+        venueIdentifier = try container.decodeIfPresent(UUID.self, forKey: .venueIdentifier)
     }
 }
 

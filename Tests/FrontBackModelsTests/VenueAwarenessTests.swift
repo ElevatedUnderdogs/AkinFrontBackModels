@@ -567,6 +567,25 @@ final class VenueWireCompatibilityTests: XCTestCase {
         XCTAssertEqual(decoded.participatingStaffNames, [])
         XCTAssertEqual(decoded.periodDescription, "")
         XCTAssertFalse(decoded.isOrphan)
+        XCTAssertNil(decoded.venueIdentifier)
+    }
+
+    /// The venue branch asks for a venue's all time report by this identifier when the venue has no Google place.
+    func testAScanResponseCarriesTheVenuesOwnIdentifier() throws {
+        let venueIdentifier = UUID()
+        let response = VenueScanResponse(
+            venueName: "The Corner Bar",
+            usersSentToVenueThisMonth: 14,
+            participatingStaffCount: 2,
+            isOrphan: false,
+            orphanReason: nil,
+            venueGooglePlaceIdentifier: nil,
+            venueIdentifier: venueIdentifier
+        )
+
+        let decoded = try JSONDecoder().decode(VenueScanResponse.self, from: JSONEncoder().encode(response))
+        XCTAssertEqual(decoded.venueIdentifier, venueIdentifier)
+        XCTAssertEqual(decoded, response)
     }
 
     func testAnEligibilityResponseFromAnOlderServerStillDecodes() throws {
