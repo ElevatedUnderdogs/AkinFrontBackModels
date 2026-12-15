@@ -1375,11 +1375,7 @@ public struct VenueScanResponse: Codable, Equatable, Sendable {
     /// length rather than guessing one.
     public let declineWaitDays: Int?
 
-    /// The venue's own identifier, so the venue branch can ask for the venue's all time report by it.
-    ///
-    /// A venue with no Google place has no other key the report route accepts, so the venue branch showed a
-    /// dash where the all time number belongs. Nil from a server that predates this field, and from an orphan
-    /// scan, which has no venue.
+    /// The venue's own identifier. Nil from an older server, and from an orphan scan.
     public let venueIdentifier: UUID?
 
     public init(
