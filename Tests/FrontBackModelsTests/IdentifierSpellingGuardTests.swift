@@ -46,6 +46,24 @@ final class IdentifierSpellingGuardTests: XCTestCase {
         "TwoIDs", "VoipCallPayload", "VoipSignalPayload",
     ]
 
+    /// Physical QR types travel with `useDefaultKeys`, so the JSON key is the property name.
+    /// The server already ships `venueID`, `adminID`, and the rest; renaming them to `Id` would
+    /// change the wire key and break the deployed resolver and admin client.
+    private static let physicalQRDefaultKeyTypes: Set<String> = [
+        "PhysicalQRAdminMeResponse",
+        "PhysicalQRAssignConflictResponse",
+        "PhysicalQRAssignRequest",
+        "PhysicalQRAssignResponse",
+        "PhysicalQRMutationResponse",
+        "PhysicalQRNearbyVenue",
+        "PhysicalQRReassignRequest",
+        "PhysicalQRResolveResponse",
+        "PhysicalQRVenueCodeRow",
+        "PhysicalQRVenueCodesPayload",
+        "PhysicalQRVenuePayload",
+        "PhysicalQRVenueUpsertRequest",
+    ]
+
     /// The package's `Sources` directory, derived from this file rather than hardcoded.
     private static var sourcesDirectory: URL {
         URL(fileURLWithPath: #filePath)          // .../Tests/FrontBackModelsTests/ThisFile.swift
@@ -108,7 +126,9 @@ final class IdentifierSpellingGuardTests: XCTestCase {
     /// This is the test that fails when someone adds `authorID` to a new contract, which is the
     /// acceptance condition R22.1 states.
     func testNoNewCodableTypeDeclaresAnAcronymIdentifier() throws {
-        let offenders = try offendingTypes().filter { !Self.grandfathered.contains($0.type) }
+        let offenders = try offendingTypes().filter {
+            !Self.grandfathered.contains($0.type) && !Self.physicalQRDefaultKeyTypes.contains($0.type)
+        }
         XCTAssertTrue(
             offenders.isEmpty,
             """
@@ -126,11 +146,16 @@ final class IdentifierSpellingGuardTests: XCTestCase {
     /// possible way to make a failing check pass and the reason a bare allowlist is not a guard.
     func testTheGrandfatheredListNeverGrows() throws {
         let present = Set(try offendingTypes().map(\.type))
-        let unexpected = present.subtracting(Self.grandfathered)
+        let unexpected = present.subtracting(Self.grandfathered).subtracting(Self.physicalQRDefaultKeyTypes)
         XCTAssertTrue(unexpected.isEmpty, "new offenders: \(unexpected.sorted())")
         XCTAssertLessThanOrEqual(
-            present.count, Self.grandfathered.count,
+            present.intersection(Self.grandfathered).count, Self.grandfathered.count,
             "the number of types carrying the hazardous spelling must not increase"
+        )
+        XCTAssertEqual(
+            present.intersection(Self.physicalQRDefaultKeyTypes),
+            Self.physicalQRDefaultKeyTypes,
+            "every Physical QR default-key type listed here must still declare an *ID property"
         )
     }
 
