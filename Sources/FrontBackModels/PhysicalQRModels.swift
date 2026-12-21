@@ -10,29 +10,6 @@
 
 import Foundation
 
-public extension JSONEncoder {
-
-    /// ISO-8601 dates, default keys, sorted keys, and unescaped slashes.
-    static var iso8601SortedWithoutSlashes: JSONEncoder {
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.keyEncodingStrategy = .useDefaultKeys
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        return encoder
-    }
-}
-
-public extension JSONDecoder {
-
-    /// ISO-8601 dates and default keys.
-    static var iso8601: JSONDecoder {
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        decoder.keyDecodingStrategy = .useDefaultKeys
-        return decoder
-    }
-}
-
 /// The printed code the App Clip asks the server to resolve.
 public struct PhysicalQRResolvePayload: Codable, Sendable, Equatable, Hashable {
     public let code: String
