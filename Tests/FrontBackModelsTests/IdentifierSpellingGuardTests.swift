@@ -59,6 +59,7 @@ final class IdentifierSpellingGuardTests: XCTestCase {
         "PhysicalQRReassignRequest",
         "PhysicalQRResolveResponse",
         "PhysicalQRVenueCodeRow",
+        "PhysicalQRVenueCodesPayload",
         "PhysicalQRVenuePayload",
         "PhysicalQRVenueUpsertRequest",
     ]

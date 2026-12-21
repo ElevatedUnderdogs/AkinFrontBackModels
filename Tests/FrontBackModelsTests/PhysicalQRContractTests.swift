@@ -2,7 +2,7 @@
 //  PhysicalQRContractTests.swift
 //  FrontBackModelsTests
 //
-//  Path formatting and Codable round trips for the shared Physical QR contracts.
+//  Auto-generated paths, Physical QR JSON coders, and Codable round trips.
 //
 
 import XCTest
@@ -17,99 +17,74 @@ final class PhysicalQRContractTests: XCTestCase {
 
     // MARK: - Paths
 
-    func testPhysicalQRResolvePathFillsTheCode() {
-        let request = PhysicalQRResolveRequest.physicalQRResolve(code: "29MRPTFX")
-        XCTAssertEqual(request.path, "api/physicalQR/29MRPTFX/resolve")
-        XCTAssertEqual(request.method, .get)
-        XCTAssertFalse(request.assertHasAccessToken)
-        XCTAssertFalse(request.path.contains("?"))
-        XCTAssertEqual(
-            PhysicalQRResolveRequest.physicalQRResolveRoute.path,
-            "api/physicalQR/:\(PhysicalQRRouteParameter.code)/resolve"
-        )
-    }
+    func testPhysicalQRPathsMatchTheirPropertyNames() {
+        XCTAssertEqual(PhysicalQRResolveRequest.physicalQRResolve.path, "physicalQRResolve")
+        XCTAssertEqual(PhysicalQRResolveRequest.physicalQRResolve.method, .post)
+        XCTAssertFalse(PhysicalQRResolveRequest.physicalQRResolve.assertHasAccessToken)
 
-    func testAdminStaticPathsMatchTheServerRoutes() {
-        XCTAssertEqual(PhysicalQRAdminMeRequest.physicalQRAdminMe.path, "api/admin/physicalQR/me")
+        XCTAssertEqual(PhysicalQRAdminMeRequest.physicalQRAdminMe.path, "physicalQRAdminMe")
         XCTAssertEqual(PhysicalQRAdminMeRequest.physicalQRAdminMe.method, .get)
         XCTAssertTrue(PhysicalQRAdminMeRequest.physicalQRAdminMe.assertHasAccessToken)
 
-        XCTAssertEqual(
-            PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue.path,
-            "api/admin/physicalQR/venues/upsert"
-        )
+        XCTAssertEqual(PhysicalQRNearbyVenuesRequest.physicalQRNearbyVenues.path, "physicalQRNearbyVenues")
+        XCTAssertEqual(PhysicalQRNearbyVenuesRequest.physicalQRNearbyVenues.method, .post)
+        XCTAssertTrue(PhysicalQRNearbyVenuesRequest.physicalQRNearbyVenues.assertHasAccessToken)
+
+        XCTAssertEqual(PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue.path, "physicalQRUpsertVenue")
         XCTAssertEqual(PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue.method, .post)
         XCTAssertTrue(PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue.assertHasAccessToken)
+
+        XCTAssertEqual(PhysicalQRVenueCodesRequest.physicalQRVenueCodes.path, "physicalQRVenueCodes")
+        XCTAssertEqual(PhysicalQRVenueCodesRequest.physicalQRVenueCodes.method, .post)
+        XCTAssertTrue(PhysicalQRVenueCodesRequest.physicalQRVenueCodes.assertHasAccessToken)
+
+        XCTAssertEqual(PhysicalQRAssignRequestContract.physicalQRAssign.path, "physicalQRAssign")
+        XCTAssertEqual(PhysicalQRAssignRequestContract.physicalQRAssign.method, .post)
+        XCTAssertTrue(PhysicalQRAssignRequestContract.physicalQRAssign.assertHasAccessToken)
+
+        XCTAssertEqual(PhysicalQRReassignRequestContract.physicalQRReassign.path, "physicalQRReassign")
+        XCTAssertEqual(PhysicalQRReassignRequestContract.physicalQRReassign.method, .post)
+
+        XCTAssertEqual(PhysicalQRUnassignRequestContract.physicalQRUnassign.path, "physicalQRUnassign")
+        XCTAssertEqual(PhysicalQRUnassignRequestContract.physicalQRUnassign.method, .post)
+
+        XCTAssertEqual(PhysicalQRRevokeRequestContract.physicalQRRevoke.path, "physicalQRRevoke")
+        XCTAssertEqual(PhysicalQRRevokeRequestContract.physicalQRRevoke.method, .post)
+        XCTAssertTrue(PhysicalQRRevokeRequestContract.physicalQRRevoke.assertHasAccessToken)
     }
 
-    func testVenueAndCodePathsFillTheirParameters() {
-        let codes = PhysicalQRVenueCodesRequest.physicalQRVenueCodes(venueID: venueID)
+    // MARK: - JSONEncoder / JSONDecoder
+
+    func testISO8601SortedWithoutSlashesEncoderAndISO8601Decoder() throws {
+        struct Probe: Codable, Equatable {
+            let url: String
+            let zebra: String
+            let assignedAt: Date
+        }
+
+        let original = Probe(
+            url: "https://example.com/physicalQR/resolve",
+            zebra: "last",
+            assignedAt: assignedAt
+        )
+        let encoder = JSONEncoder.iso8601SortedWithoutSlashes
+        XCTAssertEqual(encoder.outputFormatting, [.sortedKeys, .withoutEscapingSlashes])
+
+        let decoder = JSONDecoder.iso8601
+        let data = try encoder.encode(original)
+        let text = String(decoding: data, as: UTF8.self)
         XCTAssertEqual(
-            codes.path,
-            "api/admin/physicalQR/venues/\(venueID.uuidString)/codes"
+            text,
+            #"{"assignedAt":"2025-01-01T00:00:00Z","url":"https://example.com/physicalQR/resolve","zebra":"last"}"#
         )
-        XCTAssertEqual(codes.method, .get)
-        XCTAssertTrue(codes.assertHasAccessToken)
-        XCTAssertEqual(
-            PhysicalQRVenueCodesRequest.physicalQRVenueCodesRoute.path,
-            "api/admin/physicalQR/venues/:\(PhysicalQRRouteParameter.venueID)/codes"
-        )
-
-        let assign = PhysicalQRAssignRequestContract.physicalQRAssign(code: "29MRPTFX")
-        XCTAssertEqual(assign.path, "api/admin/physicalQR/codes/29MRPTFX/assign")
-        XCTAssertEqual(assign.method, .post)
-        XCTAssertTrue(assign.assertHasAccessToken)
-
-        let reassign = PhysicalQRReassignRequestContract.physicalQRReassign(code: "29MRPTFX")
-        XCTAssertEqual(reassign.path, "api/admin/physicalQR/codes/29MRPTFX/reassign")
-        XCTAssertEqual(reassign.method, .post)
-
-        let unassign = PhysicalQRUnassignRequest.physicalQRUnassign(code: "29MRPTFX")
-        XCTAssertEqual(unassign.path, "api/admin/physicalQR/codes/29MRPTFX/unassign")
-        XCTAssertEqual(unassign.method, .post)
-
-        let revoke = PhysicalQRRevokeRequest.physicalQRRevoke(code: "29MRPTFX")
-        XCTAssertEqual(revoke.path, "api/admin/physicalQR/codes/29MRPTFX/revoke")
-        XCTAssertEqual(revoke.method, .post)
-        XCTAssertTrue(revoke.assertHasAccessToken)
-    }
-
-    func testNearbyVenuesPutsQueryItemsOnComponentsRatherThanThePath() {
-        let request = PhysicalQRNearbyVenuesRequest.physicalQRNearbyVenues(
-            latitude: 37.7749,
-            longitude: -122.4194,
-            query: "cafe",
-            radiusMeters: 250,
-            limit: 10
-        )
-        XCTAssertEqual(request.path, "api/admin/physicalQR/venues/nearby")
-        XCTAssertFalse(request.path.contains("?"), "query belongs on components, not in the path")
-        XCTAssertEqual(request.method, .get)
-        XCTAssertTrue(request.assertHasAccessToken)
-
-        let items = Dictionary(
-            uniqueKeysWithValues: (request.baseComponents.queryItems ?? []).map { ($0.name, $0.value) }
-        )
-        XCTAssertEqual(items[PhysicalQRNearbyVenuesQuery.latitude], "37.7749")
-        XCTAssertEqual(items[PhysicalQRNearbyVenuesQuery.longitude], "-122.4194")
-        XCTAssertEqual(items[PhysicalQRNearbyVenuesQuery.query], "cafe")
-        XCTAssertEqual(items[PhysicalQRNearbyVenuesQuery.radiusMeters], "250.0")
-        XCTAssertEqual(items[PhysicalQRNearbyVenuesQuery.limit], "10")
-    }
-
-    func testNearbyVenuesOmitsOptionalQueryItemsWhenTheyAreNil() {
-        let request = PhysicalQRNearbyVenuesRequest.physicalQRNearbyVenues(
-            latitude: 1,
-            longitude: 2
-        )
-        let names = Set((request.baseComponents.queryItems ?? []).map(\.name))
-        XCTAssertEqual(names, ["lat", "lng"])
-        XCTAssertFalse(request.path.contains("?"))
+        XCTAssertFalse(text.contains("\\/"), text)
+        XCTAssertEqual(try decoder.decode(Probe.self, from: data), original)
     }
 
     // MARK: - Codable round trips
 
-    func testResolveResponseRoundTripsCamelCaseKeys() throws {
+    func testResolvePayloadAndResponseRoundTripsCamelCaseKeys() throws {
+        try assertRoundTrip(PhysicalQRResolvePayload(code: "29MRPTFX"))
         let original = PhysicalQRResolveResponse(
             code: "29MRPTFX",
             status: "active",
@@ -135,6 +110,18 @@ final class PhysicalQRContractTests: XCTestCase {
 
     func testAdminMeAndNearbyVenuesRoundTrip() throws {
         try assertRoundTrip(PhysicalQRAdminMeResponse(isAdmin: true, adminID: "admin-1"))
+        try assertRoundTrip(
+            PhysicalQRNearbyVenuesPayload(
+                latitude: 37.7749,
+                longitude: -122.4194,
+                query: "cafe",
+                radiusMeters: 250,
+                limit: 10
+            )
+        )
+        try assertRoundTrip(
+            PhysicalQRNearbyVenuesPayload(latitude: 1, longitude: 2)
+        )
         let nearby = PhysicalQRNearbyVenue(
             id: venueID,
             name: "Blue Bottle",
@@ -173,6 +160,7 @@ final class PhysicalQRContractTests: XCTestCase {
             )
         )
         try assertRoundTrip(PhysicalQRVenueUpsertResponse(venue: venue))
+        try assertRoundTrip(PhysicalQRVenueCodesPayload(venueID: venueID))
 
         let row = PhysicalQRVenueCodeRow(
             code: "29MRPTFX",
@@ -187,7 +175,7 @@ final class PhysicalQRContractTests: XCTestCase {
         try assertRoundTrip(row)
         try assertRoundTrip(PhysicalQRVenueCodesResponse(codes: [row]))
 
-        let encoded = try PhysicalQRJSON.encoder.encode(row)
+        let encoded = try JSONEncoder.iso8601SortedWithoutSlashes.encode(row)
         let text = String(decoding: encoded, as: UTF8.self)
         XCTAssertTrue(text.contains("\"venueID\""), text)
         XCTAssertTrue(text.contains("\"advertInstanceID\""), text)
@@ -197,6 +185,7 @@ final class PhysicalQRContractTests: XCTestCase {
     func testAssignReassignAndMutationRoundTrip() throws {
         try assertRoundTrip(
             PhysicalQRAssignRequest(
+                code: "29MRPTFX",
                 venueInternalID: venueID,
                 materialType: "sticker",
                 latitude: 37.78,
@@ -229,13 +218,15 @@ final class PhysicalQRContractTests: XCTestCase {
 
         try assertRoundTrip(
             PhysicalQRReassignRequest(
+                code: "29MRPTFX",
                 toVenueInternalID: venueID,
                 reason: "moved",
                 latitude: 37.78,
                 longitude: -122.4
             )
         )
-        try assertRoundTrip(PhysicalQRReasonRequest(reason: "retired"))
+        try assertRoundTrip(PhysicalQRUnassignRequest(code: "29MRPTFX", reason: "retired"))
+        try assertRoundTrip(PhysicalQRRevokeRequest(code: "29MRPTFX"))
         try assertRoundTrip(
             PhysicalQRMutationResponse(
                 code: "29MRPTFX",
@@ -248,6 +239,7 @@ final class PhysicalQRContractTests: XCTestCase {
 
         let assignJSON = try jsonObject(
             PhysicalQRAssignRequest(
+                code: "29MRPTFX",
                 venueInternalID: venueID,
                 materialType: nil,
                 latitude: nil,
@@ -255,6 +247,7 @@ final class PhysicalQRContractTests: XCTestCase {
                 confirmReassign: nil
             )
         )
+        XCTAssertEqual(assignJSON["code"] as? String, "29MRPTFX")
         XCTAssertEqual(assignJSON["venueInternalID"] as? String, venueID.uuidString)
         XCTAssertNil(assignJSON["venue_internal_id"])
     }
@@ -262,13 +255,13 @@ final class PhysicalQRContractTests: XCTestCase {
     // MARK: - Helpers
 
     private func assertRoundTrip<T: Codable & Equatable>(_ value: T, file: StaticString = #filePath, line: UInt = #line) throws {
-        let data = try PhysicalQRJSON.encoder.encode(value)
-        let decoded = try PhysicalQRJSON.decoder.decode(T.self, from: data)
+        let data = try JSONEncoder.iso8601SortedWithoutSlashes.encode(value)
+        let decoded = try JSONDecoder.iso8601.decode(T.self, from: data)
         XCTAssertEqual(decoded, value, file: file, line: line)
     }
 
     private func jsonObject<T: Encodable>(_ value: T) throws -> [String: Any] {
-        let data = try PhysicalQRJSON.encoder.encode(value)
+        let data = try JSONEncoder.iso8601SortedWithoutSlashes.encode(value)
         let object = try JSONSerialization.jsonObject(with: data)
         return try XCTUnwrap(object as? [String: Any])
     }

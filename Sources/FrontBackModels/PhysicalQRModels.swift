@@ -10,18 +10,22 @@
 
 import Foundation
 
-/// Encodes and decodes Physical QR payloads the way the server already does:
-/// `useDefaultKeys` and `.iso8601`.
-public enum PhysicalQRJSON {
-    public static var encoder: JSONEncoder {
+public extension JSONEncoder {
+
+    /// ISO-8601 dates, default keys, sorted keys, and unescaped slashes.
+    static var iso8601SortedWithoutSlashes: JSONEncoder {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.keyEncodingStrategy = .useDefaultKeys
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         return encoder
     }
+}
 
-    public static var decoder: JSONDecoder {
+public extension JSONDecoder {
+
+    /// ISO-8601 dates and default keys.
+    static var iso8601: JSONDecoder {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         decoder.keyDecodingStrategy = .useDefaultKeys
@@ -29,7 +33,16 @@ public enum PhysicalQRJSON {
     }
 }
 
-/// Body of `GET /api/physicalQR/<code>/resolve`. HTTP 200 for every known status.
+/// The printed code the App Clip asks the server to resolve.
+public struct PhysicalQRResolvePayload: Codable, Sendable, Equatable, Hashable {
+    public let code: String
+
+    public init(code: String) {
+        self.code = code
+    }
+}
+
+/// Result of resolving one printed physical code. HTTP 200 for every known status.
 public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable {
     public let code: String
     public let status: String
@@ -93,7 +106,7 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
     }
 }
 
-/// Body of `GET /api/admin/physicalQR/me`.
+/// Whether the signed-in account is a physical QR admin.
 public struct PhysicalQRAdminMeResponse: Codable, Sendable, Equatable, Hashable {
     public let isAdmin: Bool
     public let adminID: String
@@ -104,7 +117,30 @@ public struct PhysicalQRAdminMeResponse: Codable, Sendable, Equatable, Hashable 
     }
 }
 
-/// One venue near the admin, as `GET /api/admin/physicalQR/venues/nearby` returns it.
+/// Location and optional filters for nearby venue lookup.
+public struct PhysicalQRNearbyVenuesPayload: Codable, Sendable, Equatable, Hashable {
+    public let latitude: Double
+    public let longitude: Double
+    public let query: String?
+    public let radiusMeters: Double?
+    public let limit: Int?
+
+    public init(
+        latitude: Double,
+        longitude: Double,
+        query: String? = nil,
+        radiusMeters: Double? = nil,
+        limit: Int? = nil
+    ) {
+        self.latitude = latitude
+        self.longitude = longitude
+        self.query = query
+        self.radiusMeters = radiusMeters
+        self.limit = limit
+    }
+}
+
+/// One venue near the admin.
 public struct PhysicalQRNearbyVenue: Codable, Sendable, Equatable, Hashable, Identifiable {
     public let id: UUID
     public let name: String
@@ -139,7 +175,7 @@ public struct PhysicalQRNearbyVenue: Codable, Sendable, Equatable, Hashable, Ide
     }
 }
 
-/// Body of `GET /api/admin/physicalQR/venues/nearby`.
+/// Venues near the admin.
 public struct PhysicalQRNearbyVenuesResponse: Codable, Sendable, Equatable, Hashable {
     public let venues: [PhysicalQRNearbyVenue]
 
@@ -177,7 +213,7 @@ public struct PhysicalQRVenuePayload: Codable, Sendable, Equatable, Hashable, Id
     }
 }
 
-/// Body of `POST /api/admin/physicalQR/venues/upsert`.
+/// Creates or updates a venue the admin is standing at.
 public struct PhysicalQRVenueUpsertRequest: Codable, Sendable, Equatable, Hashable {
     public let name: String
     public let address: String
@@ -206,6 +242,15 @@ public struct PhysicalQRVenueUpsertResponse: Codable, Sendable, Equatable, Hasha
 
     public init(venue: PhysicalQRVenuePayload) {
         self.venue = venue
+    }
+}
+
+/// Names the venue whose assigned codes should be listed.
+public struct PhysicalQRVenueCodesPayload: Codable, Sendable, Equatable, Hashable {
+    public let venueID: UUID
+
+    public init(venueID: UUID) {
+        self.venueID = venueID
     }
 }
 
@@ -241,7 +286,7 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
     }
 }
 
-/// Body of `GET /api/admin/physicalQR/venues/<venueID>/codes`.
+/// Codes currently assigned to one venue.
 public struct PhysicalQRVenueCodesResponse: Codable, Sendable, Equatable, Hashable {
     public let codes: [PhysicalQRVenueCodeRow]
 
@@ -250,8 +295,9 @@ public struct PhysicalQRVenueCodesResponse: Codable, Sendable, Equatable, Hashab
     }
 }
 
-/// Body of `POST /api/admin/physicalQR/codes/<code>/assign`.
+/// Assigns one physical code to a venue.
 public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
+    public let code: String
     public let venueInternalID: UUID
     public let materialType: String?
     public let latitude: Double?
@@ -259,12 +305,14 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
     public let confirmReassign: Bool?
 
     public init(
+        code: String,
         venueInternalID: UUID,
         materialType: String?,
         latitude: Double?,
         longitude: Double?,
         confirmReassign: Bool?
     ) {
+        self.code = code
         self.venueInternalID = venueInternalID
         self.materialType = materialType
         self.latitude = latitude
@@ -328,19 +376,22 @@ public struct PhysicalQRAssignConflictResponse: Codable, Sendable, Equatable, Ha
     }
 }
 
-/// Body of `POST /api/admin/physicalQR/codes/<code>/reassign`.
+/// Moves an assigned code to a different venue.
 public struct PhysicalQRReassignRequest: Codable, Sendable, Equatable, Hashable {
+    public let code: String
     public let toVenueInternalID: UUID
     public let reason: String?
     public let latitude: Double?
     public let longitude: Double?
 
     public init(
+        code: String,
         toVenueInternalID: UUID,
         reason: String?,
         latitude: Double?,
         longitude: Double?
     ) {
+        self.code = code
         self.toVenueInternalID = toVenueInternalID
         self.reason = reason
         self.latitude = latitude
@@ -348,11 +399,24 @@ public struct PhysicalQRReassignRequest: Codable, Sendable, Equatable, Hashable 
     }
 }
 
-/// Optional reason body for unassign and revoke.
-public struct PhysicalQRReasonRequest: Codable, Sendable, Equatable, Hashable {
+/// Clears a code's venue assignment.
+public struct PhysicalQRUnassignRequest: Codable, Sendable, Equatable, Hashable {
+    public let code: String
     public let reason: String?
 
-    public init(reason: String?) {
+    public init(code: String, reason: String? = nil) {
+        self.code = code
+        self.reason = reason
+    }
+}
+
+/// Revokes a physical code so it can no longer resolve to a venue.
+public struct PhysicalQRRevokeRequest: Codable, Sendable, Equatable, Hashable {
+    public let code: String
+    public let reason: String?
+
+    public init(code: String, reason: String? = nil) {
+        self.code = code
         self.reason = reason
     }
 }
