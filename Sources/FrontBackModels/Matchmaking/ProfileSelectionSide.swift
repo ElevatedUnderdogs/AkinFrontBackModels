@@ -7,7 +7,7 @@ import Foundation
 /// two it meant would be unusable by the matcher no matter how well it was stored.
 public enum ProfileSelectionSide: String, Codable, CaseIterable, Hashable, Sendable {
     /// Describes the member.
-    case my
+    case my  // swiftlint:disable:this identifier_name
     /// Describes the partner the member is looking for.
     case their
 }
