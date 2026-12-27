@@ -12,10 +12,6 @@ extension Greet.Notification {
     
     public struct LocalModel: Codable, Equatable, Hashable {
 
-        public enum Key: String, Codable, CaseIterable {
-            case getReviewTime
-            case weClosedTheGreet
-        }
         
         public var greetID: UUID
         public var otherUserID: UUID
