@@ -18,13 +18,3 @@ public struct DeleteOwnQuestionPayload: Codable, Hashable, Equatable, Sendable {
         self.questionID = questionID
     }
 }
-
-public typealias DeleteOwnQuestionRequest = Request<DeleteOwnQuestionPayload, StandardPostResponse>
-extension DeleteOwnQuestionRequest {
-
-    /// Purpose: delete one of the caller's own questions. Refused (403) for anybody but the author,
-    /// and (409) once another member has answered it, because their answers are theirs.
-    public static var deleteOwnQuestion: Self {
-        .init(method: .post)
-    }
-}
