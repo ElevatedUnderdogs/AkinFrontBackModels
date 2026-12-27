@@ -13,14 +13,23 @@
 //
 //  That script reads this file as data, so it keeps one shape: nested enums of `public static
 //  let` constants whose values are literals, references to another constant in this file, or
-//  `ThemedColor(...)` and `Point(horizontal:vertical:)`. Anything else stops the script with the line number.
+//  `ThemedColor(...)` and `Point(horizontal:vertical:)`. Anything else stops the script with the
+//  line number.
 //  The types those values use are in DesignTokenValueTypes.swift.
 //
 //  Colours are upper-case `"#RRGGBB"`. Rules that are prose rather than values, such as the
 //  component contracts and the seat rule, are in the akin repository's DESIGN_CONTRACTS.md.
 //
+//  ScottLint exception: the 10 nested enums stay inside `DesignTokenValues` in this one file.
+//  akin's `scripts/generate_design_tokens.py` and akin-server-side's `DesignTokenSourceReader`
+//  parse only this file, and only enums nested inside `public enum DesignTokenValues`, so
+//  splitting them into their own files would drop design tokens. ScottLint has no inline
+//  ignore directive, so this exception is recorded here and in the progress manifest.
+//
 
+// swiftlint:disable file_length
 // periphery:ignore - every token is published to the design-system site and the clients
+// swiftlint:disable:next type_body_length
 public enum DesignTokenValues {
     /// The primitive layer: raw colours by name. Views never read these; each semantic colour in
     /// `Colors` names the steps it uses.
@@ -194,6 +203,7 @@ public enum DesignTokenValues {
         public static let accentAlt = ThemedColor(light: Palette.teal400, dark: Palette.teal400)
         public static let link = ThemedColor(light: Palette.cyan700, dark: Palette.cyan300)
         public static let positive = ThemedColor(light: Palette.green600, dark: Palette.green500)
+        // swiftlint:disable:next identifier_name
         public static let go = ThemedColor(light: Palette.green400Night, dark: Palette.green500Dark)
         public static let callGreen = ThemedColor(light: Palette.greenCallB17, dark: Palette.greenCallB17)
         public static let onCallGreen = ThemedColor(light: Palette.grey900, dark: Palette.grey900)
@@ -837,6 +847,7 @@ public enum DesignTokenValues {
         public static let roomy: Double = 16
         public static let loose: Double = 20
         public static let open: Double = 24
+        // swiftlint:disable:next identifier_name
         public static let xl: Double = 32
         public static let xxl: Double = 40
         /// Spacing with a JOB rather than only a size. A gap is a property of the seam between two
