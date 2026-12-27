@@ -12,7 +12,6 @@ extension Week {
 
     public struct Day: Codable {
 
-
         public var name: Name
         public var timeBlocks: [Hour]
 

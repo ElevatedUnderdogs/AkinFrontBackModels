@@ -7,12 +7,15 @@
 //
 
 import Foundation
+
+extension Week.Day {
         public enum Name: String, Codable, CaseIterable {
-            case Sunday
-            case Monday
-            case Tuesday
-            case Wednesday
-            case Thursday
-            case Friday
-            case Saturday
+            case Sunday  // swiftlint:disable:this identifier_name
+            case Monday  // swiftlint:disable:this identifier_name
+            case Tuesday  // swiftlint:disable:this identifier_name
+            case Wednesday  // swiftlint:disable:this identifier_name
+            case Thursday  // swiftlint:disable:this identifier_name
+            case Friday  // swiftlint:disable:this identifier_name
+            case Saturday  // swiftlint:disable:this identifier_name
         }
+}
