@@ -1,3 +1,5 @@
+import Foundation
+
 /// Result of resolving one printed physical code. HTTP 200 for every known status.
 public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable {
     public let code: String

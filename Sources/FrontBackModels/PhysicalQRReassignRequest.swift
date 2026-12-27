@@ -1,3 +1,5 @@
+import Foundation
+
 /// Moves an assigned code to a different venue.
 public struct PhysicalQRReassignRequest: Codable, Sendable, Equatable, Hashable {
     public let code: String

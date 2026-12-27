@@ -1,3 +1,5 @@
+import Foundation
+
 /// The venue record returned after an upsert.
 public struct PhysicalQRVenuePayload: Codable, Sendable, Equatable, Hashable, Identifiable {
     public let id: UUID

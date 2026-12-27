@@ -1,3 +1,5 @@
+import Foundation
+
 /// HTTP 409 body when a code is already assigned to a different venue.
 public struct PhysicalQRAssignConflictResponse: Codable, Sendable, Equatable, Hashable, Error {
     public let error: Bool

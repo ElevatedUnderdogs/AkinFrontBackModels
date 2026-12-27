@@ -1,3 +1,5 @@
+import Foundation
+
 /// Assigns one physical code to a venue.
 public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
     public let code: String

@@ -1,3 +1,5 @@
+import Foundation
+
 /// Revokes a physical code so it can no longer resolve to a venue.
 public struct PhysicalQRRevokeRequest: Codable, Sendable, Equatable, Hashable {
     public let code: String

@@ -1,3 +1,5 @@
+import Foundation
+
 /// Body of a successful reassign, unassign, or revoke.
 public struct PhysicalQRMutationResponse: Codable, Sendable, Equatable, Hashable {
     public let code: String

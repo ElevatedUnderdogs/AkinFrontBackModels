@@ -1,3 +1,5 @@
+import Foundation
+
 /// Location and optional filters for nearby venue lookup.
 public struct PhysicalQRNearbyVenuesPayload: Codable, Sendable, Equatable, Hashable {
     public let latitude: Double

@@ -1,3 +1,5 @@
+import Foundation
+
 /// One physical code assigned to a venue.
 public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
     public let code: String

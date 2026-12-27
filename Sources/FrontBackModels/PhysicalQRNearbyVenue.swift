@@ -1,3 +1,5 @@
+import Foundation
+
 /// One venue near the admin.
 public struct PhysicalQRNearbyVenue: Codable, Sendable, Equatable, Hashable, Identifiable {
     public let id: UUID

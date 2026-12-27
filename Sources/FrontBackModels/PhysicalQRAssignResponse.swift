@@ -1,3 +1,5 @@
+import Foundation
+
 /// Body of a successful assign.
 public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
     public let code: String

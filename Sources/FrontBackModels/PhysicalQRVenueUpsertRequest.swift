@@ -1,3 +1,5 @@
+import Foundation
+
 /// Creates or updates a venue the admin is standing at.
 public struct PhysicalQRVenueUpsertRequest: Codable, Sendable, Equatable, Hashable {
     public let name: String
