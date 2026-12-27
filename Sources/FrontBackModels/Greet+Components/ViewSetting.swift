@@ -9,18 +9,6 @@
 import Foundation
 
 public enum ViewSetting: Equatable, Codable {
-    /// Why do we need explicit coding keys when they match what would be synthesized?
-    /// In order to give them CaseIterable conformance for schema generators to list every case.
-    /// Schema generator: https://github.com/ElevatedUnderdogs/DecodableSchema
-    enum CodingKeys: String, CodingKey, CaseIterable {
-        case inGreet, inGreetConfirmedMet, otherAskedIfCanMeetLater, rejected, start, thisUserAgreed
-    }
-
-    public enum ConifirmationReason: String, Codable, CaseIterable {
-        case nearby
-        case theyConfirmed
-    }
-
     /// When both users agreed to meet, but haven't met yet.
     case inGreet
     /// When either this user is nearby or confirmed that they met the other user.
@@ -33,28 +21,28 @@ public enum ViewSetting: Equatable, Codable {
     case start
     /// When this user agreed to meet, but the other user hasn't made a decision yet.
     case thisUserAgreed
-    
+
     public static func == (lhs: ViewSetting, rhs: ViewSetting) -> Bool {
-        switch (lhs, rhs)  {
+        switch (lhs, rhs) {
         case (.start, .start): return true
         case (.thisUserAgreed, .thisUserAgreed): return true
-        case (.otherAskedIfCanMeetLater(_), .otherAskedIfCanMeetLater(_)): return true
+        case (.otherAskedIfCanMeetLater, .otherAskedIfCanMeetLater): return true
         case (.inGreet, .inGreet): return true
         case (.rejected, .rejected): return true
         default: return false
         }
     }
-    
+
     public var cellTypes: [Greet.CellName] {
         switch self {
         case .start:
-            return [.ProfilePicCell,.MeetDecisionCell,.OpenersCell,.DismissCell]
-            
+            return [.ProfilePicCell, .MeetDecisionCell, .OpenersCell, .DismissCell]
+
         case .thisUserAgreed:
-            return [.ProfilePicCell,.MeetDecisionCell,.OpenersCell,.DismissCell]
-            
-        case .otherAskedIfCanMeetLater(_):
-            return [.ProfilePicCell,.AlternateDecisionCell,.OpenersCell,.DismissCell]
+            return [.ProfilePicCell, .MeetDecisionCell, .OpenersCell, .DismissCell]
+
+        case .otherAskedIfCanMeetLater:
+            return [.ProfilePicCell, .AlternateDecisionCell, .OpenersCell, .DismissCell]
 
         case .inGreet:
             // Both users agreed to meet.
@@ -67,9 +55,9 @@ public enum ViewSetting: Equatable, Codable {
                 .ProfilePicCell,
                 .OtherGreeterSettingsCell,
                 .OpenersCell,
-                .BackToTopCell,
+                .BackToTopCell
             ]
-            
+
         case .rejected:
             return []
 
@@ -86,7 +74,7 @@ public enum ViewSetting: Equatable, Codable {
                 .ProfilePicCell,
                 .OtherGreeterSettingsCell,
                 .OpenersCell,
-                .BackToTopCell,
+                .BackToTopCell
             ]
         }
     }
