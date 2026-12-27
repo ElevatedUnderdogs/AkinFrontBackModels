@@ -1,5 +1,3 @@
-import Foundation
-
 //
 //  NewUserBasicInfo.swift
 //  akin
