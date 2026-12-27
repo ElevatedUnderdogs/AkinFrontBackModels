@@ -8,10 +8,13 @@
 //
 
 import Foundation
-    private enum CodingKeys: String, CodingKey {
+
+extension MeetMarkedMember {
+    enum CodingKeys: String, CodingKey {
         case id
         case name
         case markedAt
         case prompt
         case status
     }
+}

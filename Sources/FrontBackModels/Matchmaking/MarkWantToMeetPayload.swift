@@ -45,7 +45,6 @@ public struct MarkWantToMeetPayload: Codable, Hashable, Sendable {
         self.prompt = try container.decodeIfPresent(MeetMarkPrompt.self, forKey: .prompt)
     }
 
-
     /// Writes the bare id when there is no prompt, and the object when there is.
     ///
     /// SO A NEW CLIENT KEEPS WORKING AGAINST AN OLD SERVER. The route decoded a bare UUID until
