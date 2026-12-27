@@ -23,7 +23,7 @@ public enum GreetLogEvent: Codable, ActionStringConvertible {
     case webSocketFailed
 
     case deliveryConfirmed(channel: GreetActionChannel, providerMessageID: UUID?)
-    case fallbackTriggered(to: GreetActionChannel)
+    case fallbackTriggered(to: GreetActionChannel)  // swiftlint:disable:this identifier_name
 
     case rateLimited
 
@@ -89,10 +89,7 @@ public enum GreetLogEvent: Codable, ActionStringConvertible {
         }
     }
 
-    /// Provider or diagnostic message:
-    /// - For pushes, this is the provider message identifier (e.g., APNs `apns-id` or VoIP UUID) as a string.
-    /// - For `.serverFound` / `.clientFound`, this is the error message.
-    /// - Otherwise, `nil`.
+    /// Provider message ID as a string, the error text for `.serverFound` / `.clientFound`, or nil.
     public var message: String? {
         switch self {
         case .pushQueued(_, let providerMessageIdentifier),
