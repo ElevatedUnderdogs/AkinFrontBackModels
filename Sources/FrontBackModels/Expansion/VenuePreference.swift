@@ -1,6 +1,5 @@
 import Foundation
 
-
 /// A member's standing venue choices for matching and meetups.
 public struct VenuePreference: Codable, Hashable {
     public let preferred: [VenueID]

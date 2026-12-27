@@ -1,6 +1,5 @@
 import Foundation
 
-
 /// One member's proposal to meet at a specific venue, which the other can accept or counter.
 public struct NegotiationProposal: Codable, Hashable {
     public let proposedVenue: VenueID
