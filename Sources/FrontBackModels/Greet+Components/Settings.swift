@@ -13,8 +13,8 @@ public struct Settings: Codable {
     /// Set this.
     static var shared: Self?
 
-    // MARK - properties
-    
+    // MARK: - Properties
+
     public var vibrate: Bool = false
     public var ring: Bool = false
     public var cloudflareProfileImageURL: String?
@@ -22,19 +22,19 @@ public struct Settings: Codable {
     public var userID: UUID = .init()
     public var phone: String?
     public var contextPreferences: [ContextPreferences] = []
-    public var firstName: String? = nil
-    public var lastName: String? = nil
+    public var firstName: String?
+    public var lastName: String?
     public var dob: Date?
     public var birthday: DateComponents?
-    
+
     public var isSocialEnabled: Bool {
         contextPreferences.first { $0.context.case == .social }?.isMeetEnabled == true
     }
-    
+
     public var isRomanceEnabled: Bool {
         contextPreferences.first { $0.context.case == .romance }?.isMeetEnabled == true
     }
-    
+
     public mutating func add(
         greetingMethod: Greet.Method,
         shouldAdd: Bool,
@@ -62,21 +62,21 @@ public struct Settings: Codable {
     public func has(_ context: Context) -> Bool {
         contextPreferences.contains { $0.context == context }
     }
-    
+
     public func has(method greetingMethod: Greet.Method, for context: Context.Case) -> Bool {
         greetingMethods(for: context).contains(greetingMethod)
     }
-    
+
     public var contextText: String {
         let enabledContexts: [Context.Case] = contextPreferences.filter(\.isMeetEnabled).map(\.context.case)
         return enabledContexts.count == 2 ? "Both on" :
            enabledContexts.first.map { "\($0.rawValue) on" } ?? "Both off"
     }
-    
-    // MAKR - inits
-    
+
+    // MARK: - Inits
+
     public init() {}
-    
+
     public init(email: String, cloudflareProfileImageURL: String?, userID: UUID) {
         self.emailPrimary = email
         self.cloudflareProfileImageURL = cloudflareProfileImageURL
