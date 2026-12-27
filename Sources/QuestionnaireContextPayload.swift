@@ -1,3 +1,4 @@
+import Foundation
 
 /// Which questionnaire, in which context. Both ids are needed because a
 /// questionnaire can be enabled in one context and disabled in another, which is

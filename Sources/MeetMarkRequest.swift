@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - Want to meet
 
@@ -5,7 +7,6 @@
 /// so they share one concrete type and differ only by name, which is also their
 /// path. The payload is the target's id; the caller comes from the token.
 public typealias MeetMarkRequest = Request<UUID, MeetMarkState>
-
 
 extension MeetMarkRequest {
 

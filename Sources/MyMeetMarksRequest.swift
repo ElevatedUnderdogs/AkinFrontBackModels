@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Everyone the caller has marked. Private to the caller.
 public typealias MyMeetMarksRequest = Request<Empty, [MeetMarkedMember]>

@@ -1,3 +1,4 @@
+import Foundation
 
 /// Turning one context on or off.
 public struct ContextParticipationPayload: Codable, Hashable, Equatable, Sendable {

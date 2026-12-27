@@ -1,3 +1,4 @@
+import Foundation
 
 /// What a member types when they create a context.
 public struct CreateMemberContextPayload: Codable, Hashable, Equatable, Sendable {

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Reading a member's own notification preferences.
 public typealias SubscribeNotificationPreferencesRequest =

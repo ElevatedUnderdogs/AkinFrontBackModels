@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Create a context, or join the existing one it normalises to.
 ///

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Every questionnaire and context pair the caller has, in one answer.
 ///
@@ -18,7 +20,7 @@
 /// has to say "not counting here" about a context as surely as it says "counts
 /// here". A route that answered only the rows a member had changed would leave
 /// the screen unable to tell a context that is off from one it has no row for.
-public typealias QuestionnaireContextParticipationsRequest =
+public typealias QuestionnaireContextParticipationsRequest =  // swiftlint:disable:this type_name
     Request<Empty, [QuestionnaireContextParticipation]>
 
 extension QuestionnaireContextParticipationsRequest {

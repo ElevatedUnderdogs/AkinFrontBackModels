@@ -1,5 +1,7 @@
+import Foundation
+import StrongContractClient
 
-public typealias SetQuestionnaireContextParticipationRequest =
+public typealias SetQuestionnaireContextParticipationRequest =  // swiftlint:disable:this type_name
     Request<SetQuestionnaireContextPayload, QuestionnaireContextParticipation>
 
 extension SetQuestionnaireContextParticipationRequest {

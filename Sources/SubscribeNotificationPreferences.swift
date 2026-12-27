@@ -1,3 +1,4 @@
+import Foundation
 
 /// Which kinds of subscription notification one member wants, across their whole list.
 ///

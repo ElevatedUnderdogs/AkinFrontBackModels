@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// The caller's own contexts, DERIVED from the questions they answered.
 public typealias MyContextsRequest = Request<Empty, [MemberContextEntry]>

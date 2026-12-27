@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - Adding a question to a questionnaire, build 27
 

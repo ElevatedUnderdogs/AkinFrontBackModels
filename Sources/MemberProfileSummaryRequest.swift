@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - The member profile, build 27
 

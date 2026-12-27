@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// The questions the caller answered inside one context, which is the
 /// destination behind a context row and the only route off a context.

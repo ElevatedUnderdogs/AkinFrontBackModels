@@ -1,7 +1,9 @@
+import Foundation
+import StrongContractClient
 
 /// The whole set comes back, for the reason the questionnaire switch above returns its own state:
 /// a screen that redraws from what the server now holds cannot drift from it.
-public typealias SetSubscribeNotificationPreferenceRequest =
+public typealias SetSubscribeNotificationPreferenceRequest =  // swiftlint:disable:this type_name
     Request<SetSubscribeNotificationPreferencePayload, SubscribeNotificationPreferences>
 
 extension SetSubscribeNotificationPreferenceRequest {

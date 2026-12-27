@@ -1,3 +1,4 @@
+import Foundation
 
 /// Setting the per context switch.
 public struct SetQuestionnaireContextPayload: Codable, Hashable, Equatable, Sendable {

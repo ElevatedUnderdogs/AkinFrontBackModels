@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Reading the per context switch.
 public typealias QuestionnaireContextParticipationRequest =
