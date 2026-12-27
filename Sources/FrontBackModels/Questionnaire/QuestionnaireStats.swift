@@ -1,3 +1,4 @@
+import Foundation
 
 /// What a questionnaire's responses add up to.
 ///
