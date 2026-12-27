@@ -1,6 +1,5 @@
 import Foundation
 
-
 /// A buyer's remaining query allowance, so repeated narrow queries cannot reconstruct rows over time.
 public struct QueryBudget: Codable, Hashable {
     public let ceiling: Int

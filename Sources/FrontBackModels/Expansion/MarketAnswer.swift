@@ -1,6 +1,5 @@
 import Foundation
 
-
 /// One aggregate answer. It cannot be constructed below the k-anonymity floor: the failable init
 /// returns nil, so a too-small cohort can never be packaged into a sellable answer.
 public struct MarketAnswer: Codable, Hashable {
