@@ -9,7 +9,8 @@
 import Foundation
 
 extension Greet {
-    
+
+    // swiftlint:disable identifier_name
     public enum CellName: String, Codable {
         case AlternateDecisionCell
         case BackToTopCell
@@ -24,4 +25,5 @@ extension Greet {
         case ProfilePicCell
         case TravelProgressCell
     }
+    // swiftlint:enable identifier_name
 }
