@@ -7,11 +7,6 @@
 //
 
 import Foundation
-
-public typealias ContextRawValue = String
-public typealias PopularityScore = Int
-public typealias ContextAction = (Context) -> Void
-
 extension Question {
     
     public struct Response: Equatable, Codable {
