@@ -236,6 +236,10 @@ public enum VenueLogoSource: String, Codable, Hashable, Sendable {
 /// - Parameters:
 ///   - logoUrl: An https address for the image, or nil when none was found.
 ///   - source: Where `logoUrl` came from.
+///
+/// Exception to the POST-body rule: `logoUrl` stays a direct GET address for the image. A URL lets
+/// the server move images to another host or CDN (S3, R2) without a client update or proxying the
+/// bytes, and it keeps standard HTTP caching.
 public struct VenueLogoResponse: Codable, Hashable, Sendable {
     public let logoUrl: String?
     public let source: VenueLogoSource
@@ -284,6 +288,10 @@ extension VenueWalletPassRequest {
 /// `GET /venueLogoImage/<id>` answers with the stored logo image, with its own content type. The address
 /// comes back from `venueLogo` in `VenueLogoResponse.logoUrl`; the client reads the `id` off its last path
 /// component and asks for it with `venueLogoImage(id:)`.
+///
+/// Exception to the POST-body rule: this stays a GET URL, the one `VenueLogoResponse.logoUrl`
+/// returns, so the server can later serve images from another host or CDN (S3, R2) without a
+/// client update or proxying the bytes, and standard HTTP caching keeps working.
 public typealias VenueLogoImageRequest = Request<Empty, Data>
 extension VenueLogoImageRequest {
 
@@ -329,6 +337,10 @@ public enum VenueBadgeStyle: String, Codable, CaseIterable, Hashable, Sendable {
 
 /// `GET /venueBadges/badge-light.svg` and `badge-dark.svg`: the image a venue's website embeds.
 /// The server serves them as static files, so these contracts name the paths both sides agree on.
+///
+/// Exception to the POST-body rule: third-party venue websites embed these in HTML
+/// `<img src="...">` tags, and browsers fetch `<img>` sources only with GET, from Vapor's
+/// `Public/venueBadges/` static directory.
 public typealias VenueBadgeRequest = Request<Empty, Data>
 extension VenueBadgeRequest {
 
