@@ -12,16 +12,6 @@ extension Week {
 
     public struct Day: Codable {
 
-        public enum Name: String, Codable, CaseIterable {
-            case Sunday
-            case Monday
-            case Tuesday
-            case Wednesday
-            case Thursday
-            case Friday
-            case Saturday
-        }
-
         public var name: Name
         public var timeBlocks: [Hour]
 
