@@ -9,13 +9,13 @@
 import Foundation
 public struct Question: Codable, Equatable, Hashable {
 
-    // MARK - Types
-    
+    // MARK: - Types
+
     public static func == (lhs: Question, rhs: Question) -> Bool {
         lhs.id == rhs.id
     }
-    
-    // MARK - stored properties
+
+    // MARK: - stored properties
 
     public var requirementsFor: [Context: [Response.Selections.MyTheir]] = [:]  // codable
     public var text: String
@@ -78,7 +78,7 @@ public struct Question: Codable, Equatable, Hashable {
     /// that this is nil whenever `creatorID` is nil.
     public var author: AuthorSummary?
 
-    // MARK - computed properties
+    // MARK: - computed properties
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
