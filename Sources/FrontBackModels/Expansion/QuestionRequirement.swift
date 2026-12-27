@@ -14,9 +14,9 @@ public enum QuestionRequirement: Codable, Hashable {
     /// The question this requirement is about, common to every flavor.
     public var questionID: UUID {
         switch self {
-        case .mustHaveAnswered(let q):        return q
-        case .mustNotHaveChosen(let q, _):    return q
-        case .mustHaveChosenOneOf(let q, _):  return q
+        case .mustHaveAnswered(let questionID):        return questionID
+        case .mustNotHaveChosen(let questionID, _):    return questionID
+        case .mustHaveChosenOneOf(let questionID, _):  return questionID
         }
     }
 }
