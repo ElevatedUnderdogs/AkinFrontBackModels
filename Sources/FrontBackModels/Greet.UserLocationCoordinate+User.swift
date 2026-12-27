@@ -7,6 +7,8 @@
 //
 
 import Foundation
+
+extension Greet.UserLocationCoordinate {
         public struct User: Codable {
             public let id: UUID
 //            let accessToken: String
@@ -14,3 +16,4 @@ import Foundation
                 self.id = id
             }
         }
+}
