@@ -18,44 +18,6 @@ import Foundation
 // decodes closed rather than open, are in
 // `akin/docs/GOAL_LOOP14_AUTHORSHIP_CONTRACT.md`.
 
-/// The kind of authored content a visibility choice is being described for.
-///
-/// This exists so `AuthorVisibility` can serve questions, responses and questionnaires from one
-/// enum. The alternative, three near-copies of the visibility type, is how a fourth content kind
-/// later ships with one of the three sets of copy silently stale.
-///
-/// The noun is spelled out per case rather than derived from the case name, so renaming a Swift
-/// case cannot quietly change a sentence shown to a member.
-public enum AuthoredContentKind: String, Codable, CaseIterable, Hashable, Sendable {
-
-    /// A question a member wrote.
-    case question
-
-    /// A response a member gave.
-    case response
-
-    /// A questionnaire a member assembled.
-    case questionnaire
-
-    /// The noun as it appears mid sentence, lowercase.
-    public var noun: String {
-        switch self {
-        case .question: return "question"
-        case .response: return "response"
-        case .questionnaire: return "questionnaire"
-        }
-    }
-
-    /// The plural noun, for copy that talks about a member's other content.
-    public var pluralNoun: String {
-        switch self {
-        case .question: return "questions"
-        case .response: return "responses"
-        case .questionnaire: return "questionnaires"
-        }
-    }
-}
-
 /// Whether the author of a piece of content is disclosed.
 ///
 /// Two states, because the member is making one decision: put my name on this, or do not. The
@@ -81,51 +43,12 @@ public enum AuthorVisibility: String, Codable, CaseIterable, Hashable, Sendable 
     /// These are not cases. Nothing can select one, store one, or switch over one. They exist so
     /// that a row written by an older build decodes to a defined answer instead of throwing, which
     /// turns a stale row into a slightly stale label rather than a 500.
-    public enum Legacy {
-
-        /// Nothing was said about authorship, and the author could not be subscribed to from
-        /// the content. That is what ``AuthorVisibility/anonymized`` means.
-        public static let silent = "silent"
-
-        /// The surface claimed a member wrote it, without saying which member. After R21.12 it
-        /// disclosed the author to nobody, including subscribers, so it and ``silent`` had become
-        /// the same thing behind two labels.
-        public static let unattributedAnnounced = "unattributedAnnounced"
-
-        /// Every raw value this type has ever written, current cases included.
-        ///
-        /// The database CHECK constraint has to admit all of these until the GOAL_LOOP14 backfill
-        /// has run and been proven revertible, because a constraint narrower than the data is a
-        /// failed write, not a clean migration.
-        public static let allStoredRawValues: [String] = [
-            AuthorVisibility.attributed.rawValue,
-            AuthorVisibility.anonymized.rawValue,
-            silent,
-            unattributedAnnounced
-        ]
-
-        /// The documented mapping from any stored value to a current case.
-        ///
-        /// - Parameter rawValue: whatever the storage holds.
-        /// - Returns: the case that value means today.
-        public static func visibility(forStored rawValue: String) -> AuthorVisibility {
-            if let known = AuthorVisibility(knownRawValue: rawValue) {
-                return known
-            }
-            // An unrecognised value is one this build does not understand. The two possible
-            // guesses are not symmetric: guessing `attributed` publishes a name the value might
-            // have been withholding, which the member cannot take back from anyone who saw it.
-            // Guessing `anonymized` withholds a name it might have published, which is visible,
-            // reportable and fixable. Fail closed.
-            return .anonymized
-        }
-    }
 
     /// The plain lookup, without the unknown-value fallback.
     ///
     /// Separated out so ``Legacy/visibility(forStored:)`` can ask "is this a value I recognise?"
     /// without recursing through its own default.
-    private init?(knownRawValue rawValue: String) {
+    init?(knownRawValue rawValue: String) {
         switch rawValue {
         case AuthorVisibility.attributed.rawValue: self = .attributed
         case AuthorVisibility.anonymized.rawValue: self = .anonymized
@@ -211,32 +134,6 @@ public enum AuthorVisibility: String, Codable, CaseIterable, Hashable, Sendable 
 // MARK: - Validating an inbound value
 
 extension AuthorVisibility {
-
-    /// Why an inbound visibility value was refused, with the accepted set named.
-    ///
-    /// A distinct error type rather than a bare string so the server can turn it into a 400 with
-    /// the message intact, and the client can show the same sentence, without either of them
-    /// spelling out the accepted set a second time and drifting from it.
-    public struct UnknownValue: Error, CustomStringConvertible, Sendable {
-
-        /// What arrived.
-        public let received: String
-
-        public init(received: String) {
-            self.received = received
-        }
-
-        /// Generated from the cases, never a literal list. A literal is how a fourth value ships
-        /// with a message that names three.
-        public var accepted: [String] { AuthorVisibility.allCases.map(\.rawValue) }
-
-        public var description: String {
-            """
-            \(received.isEmpty ? "An empty string" : "\"\(received)\"") is not a known author \
-            visibility. Accepted values are \(accepted.map { "\"\($0)\"" }.joined(separator: " and ")).
-            """
-        }
-    }
 
     /// The visibility for a value that arrived from a CLIENT, refusing anything unknown.
     ///
