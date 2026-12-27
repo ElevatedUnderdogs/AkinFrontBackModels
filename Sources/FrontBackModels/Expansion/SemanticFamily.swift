@@ -1,6 +1,5 @@
 import Foundation
 
-
 /// A cluster of semantically-equivalent questions, labelled by the meaning at its centroid. Members
 /// are questions that answer the same underlying thing, so answering one can stand in for the rest.
 public struct SemanticFamily: Codable, Hashable, Identifiable {
