@@ -101,25 +101,6 @@ extension String {
         "This account's email hasn't been verified yet, and our last message to that address "
             + "could not be delivered. Check the address, and correct it if it is wrong."
 
-    static var generateBoundaryString: String {
-        "Boundary-\(NSUUID().uuidString)"
-    }
-
-    public var scaped: String? {
-        addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)
-    }
-
-    // For apns primarily
-    static var environmentString: String {
-        #if DEBUG
-            return "DEBUG"
-        #elseif ADHOC
-            return "ADHOC"
-        #else
-            return "PRODUCTION"
-        #endif
-    }
-
     var int: Int? {
         Int(self)
     }
