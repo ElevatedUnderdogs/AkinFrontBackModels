@@ -1,3 +1,5 @@
+import Foundation
+
 /// An author id that has already been through the disclosure decision.
 ///
 /// GOAL_LOOP13 R22.3. The redaction rule, that content created under any visibility other than

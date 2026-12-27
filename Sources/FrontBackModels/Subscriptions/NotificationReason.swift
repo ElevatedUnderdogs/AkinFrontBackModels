@@ -1,3 +1,5 @@
+import Foundation
+
 /// Why a notification was sent.
 ///
 /// The reason travels with the notification rather than being inferred by the client from which
@@ -158,9 +160,10 @@ public enum NotificationReason: String, Codable, CaseIterable, Sendable {
     /// ``AuthorVisibility/attributed``, on every surface including this one. The rule was written
     /// when the enum had four cases; the two that are not `attributed` are now the single
     /// `anonymized` case, which their old raw values decode into. A sentence that names the member
-    /// only
-    /// sometimes is a sentence each caller has to remember to redact. Saying "someone you
-    /// subscribe to" in all cases means the redaction cannot be forgotten, because there is nothing to forget.
+    /// only sometimes is a sentence each caller has to remember to redact. Saying "someone you
+    /// subscribe to" in all cases means the redaction cannot be forgotten, because there is nothing
+    /// to forget.
+
     public var explanation: String {
         switch self {
         case .questionAddedToSubscribedQuestionnaire:

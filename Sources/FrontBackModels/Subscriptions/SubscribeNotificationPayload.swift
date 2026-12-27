@@ -1,3 +1,5 @@
+import Foundation
+
 /// What the client renders when a subscribed thing gains content.
 ///
 /// The identifier properties end `Id`, not `ID`, and that is load bearing rather than a style

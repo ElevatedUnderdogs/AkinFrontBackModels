@@ -1,13 +1,13 @@
 import Foundation
 
-// Swath N2 contracts (item 5.1): subscribing to a questionnaire or a member, and what
-// arrives when something you subscribe to gains a question.
+// Swath N2 contracts (item 5.1): subscribing to a questionnaire or a member, and what arrives when
+// something you subscribe to gains a question.
 //
 // Two targets rather than one general "subscription", because they answer different questions.
-// Subscribing to a questionnaire says "tell me when THIS SET grows". Subscribing to a member
-// says "tell me what THIS PERSON writes, wherever they put it". Collapsing them into one target with a nullable
-// id would make every consumer re-derive which kind it is holding, and would let a row exist that
-// points at neither.
+// Subscribing to a questionnaire says "tell me when THIS SET grows". Subscribing to a member says
+// "tell me what THIS PERSON writes, wherever they put it". Collapsing them into one target with a
+// nullable id would make every consumer re-derive which kind it is holding, and would let a row
+// exist that points at neither.
 
 /// What a member subscribes to.
 ///

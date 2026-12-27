@@ -1,3 +1,5 @@
+import Foundation
+
 /// The thing a notification is about.
 ///
 /// A sum type rather than four optional fields on the payload. With optionals, a payload naming
