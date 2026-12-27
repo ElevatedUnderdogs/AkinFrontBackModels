@@ -208,13 +208,14 @@ public struct MemberContextEntry: Codable, Hashable, Sendable, Identifiable {
         return "\(displayName) is off. You are not in \(displayName)."
     }
 }
+// `public` ON THE MEMBER AND NOT ON THE EXTENSION. A public extension makes every member
+// public by default, including any added later by somebody who did not mean to widen the
+// package's surface. Spelling it on the one function keeps the decision at the declaration.
+
 /// The order a member's context list is drawn in.
 ///
 /// Sorted here rather than in each client, because the spec's tie breaks are what make the order
 /// the same between launches, and an unstable list is one a member cannot learn.
-// `public` ON THE MEMBER AND NOT ON THE EXTENSION. A public extension makes every member
-// public by default, including any added later by somebody who did not mean to widen the
-// package's surface. Spelling it on the one function keeps the decision at the declaration.
 extension Array where Element == MemberContextEntry {
 
     /// Descending by the member's own answer count, then by member count, then alphabetically.

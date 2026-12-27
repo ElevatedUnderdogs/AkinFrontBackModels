@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+extension MemberContextEntry {
     public enum CodingKeys: String, CodingKey {
         case id
         case displayName
@@ -16,3 +18,4 @@ import Foundation
         case isMemberCreated
         case answeredQuestionCount
     }
+}
