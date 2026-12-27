@@ -6,9 +6,12 @@
 //
 
 import Foundation
+
+extension NearbyUserMessage {
     public enum CodingKeys: String, CodingKey {
         case type
         case user
         case userID
         case users
     }
+}

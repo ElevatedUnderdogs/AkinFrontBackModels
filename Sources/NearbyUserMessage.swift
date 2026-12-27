@@ -14,7 +14,6 @@ public enum NearbyUserMessage: Codable {
     case updateUser(NearbyUser)
     case resetAll([NearbyUser])
 
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let type = try container.decode(MessageType.self, forKey: .type)

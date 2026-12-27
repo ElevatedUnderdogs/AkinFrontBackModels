@@ -7,9 +7,12 @@
 
 import Foundation
 
+extension NearbyUserMessage {
+
     public enum MessageType: String, Codable, CaseIterable {
         case addUser
         case removeUser
         case updateUser
         case resetAll
     }
+}
