@@ -40,19 +40,6 @@ public enum VoipSignal: Codable, Equatable, Hashable, Sendable {
 
     // MARK: - Codable
 
-    private enum CaseType: String, Codable, CaseIterable {
-        case offer
-        case answer
-        case iceCandidate
-    }
-
-    private enum CodingKeys: String, CodingKey {
-        case caseType
-        case sdp
-        case sdpMLineIndex
-        case sdpMid
-    }
-
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
@@ -86,42 +73,5 @@ public enum VoipSignal: Codable, Equatable, Hashable, Sendable {
             let sdpMid: String? = try container.decodeIfPresent(String.self, forKey: .sdpMid)
             self = .iceCandidate(sdp: sdp, sdpMLineIndex: sdpMLineIndex, sdpMid: sdpMid)
         }
-    }
-}
-
-/// Strong-contract payload for a single Web Real Time
-/// Communication (WebRTC) signalling message.  The server
-/// relays the entire payload unchanged to the other
-/// participant in the Greet.
-public struct VoipSignalPayload: Codable, Equatable, Hashable, Sendable {
-
-    /// Identifies the Greet session this signalling message
-    /// belongs to.  The server uses this to look up the
-    /// participants and route the message to the non-sender.
-    public let greetID: UUID
-
-    /// The ``CallType`` the signalling message is associated
-    /// with.  Included for completeness / client routing; the
-    /// server does not branch on it.
-    public let callType: CallType
-
-    /// The actual signalling payload (Session Description
-    /// Protocol offer/answer, or an Interactive Connectivity
-    /// Establishment candidate).
-    public let signal: VoipSignal
-
-    /// Creates a new signalling payload.
-    /// - Parameters:
-    ///   - greetID: The Greet this signalling message belongs to.
-    ///   - callType: The ``CallType`` that triggered the call.
-    ///   - signal: The signalling message itself.
-    public init(
-        greetID: UUID,
-        callType: CallType,
-        signal: VoipSignal
-    ) {
-        self.greetID = greetID
-        self.callType = callType
-        self.signal = signal
     }
 }
