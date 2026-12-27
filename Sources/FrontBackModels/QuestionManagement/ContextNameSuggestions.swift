@@ -93,13 +93,13 @@ public enum ContextNameSuggestions {
         var previous = Array(0...right.count)
         var current = [Int](repeating: 0, count: right.count + 1)
 
-        for i in 1...left.count {
-            current[0] = i
-            for j in 1...right.count {
-                let substitution = previous[j - 1] + (left[i - 1] == right[j - 1] ? 0 : 1)
-                let insertion = current[j - 1] + 1
-                let deletion = previous[j] + 1
-                current[j] = min(substitution, insertion, deletion)
+        for rowIndex in 1...left.count {
+            current[0] = rowIndex
+            for columnIndex in 1...right.count {
+                let substitution = previous[columnIndex - 1] + (left[rowIndex - 1] == right[columnIndex - 1] ? 0 : 1)
+                let insertion = current[columnIndex - 1] + 1
+                let deletion = previous[columnIndex] + 1
+                current[columnIndex] = min(substitution, insertion, deletion)
             }
             swap(&previous, &current)
         }
