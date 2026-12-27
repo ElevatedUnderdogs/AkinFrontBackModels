@@ -1,3 +1,5 @@
+import Foundation
+
 public struct AppleAuthorization: Hashable, Equatable, Codable {
 
     public var userID: String

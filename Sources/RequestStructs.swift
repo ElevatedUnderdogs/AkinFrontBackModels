@@ -7,6 +7,7 @@
 import Foundation
 
 public typealias UpdateMidGreetSettingsRequest = Greet.Settings
+
 // Helper method to determine the platform
 var getPlatform: String {
     var platform = "Unknown"

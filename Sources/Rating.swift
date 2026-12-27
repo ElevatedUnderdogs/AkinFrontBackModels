@@ -1,3 +1,5 @@
+import Foundation
+
 // Request public structure for rating a greet
 public struct Rating: Codable {
     public let otherUserId: UUID

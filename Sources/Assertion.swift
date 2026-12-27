@@ -1,3 +1,5 @@
+import Foundation
+
 public struct Assertion: Codable {
     public let assertion: Bool
     public let message: String

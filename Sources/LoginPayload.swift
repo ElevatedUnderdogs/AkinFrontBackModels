@@ -1,3 +1,5 @@
+import Foundation
+
 public struct LoginPayload: Codable {
 
     /// Email does not need encryption.

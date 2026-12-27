@@ -1,3 +1,5 @@
+import Foundation
+
 public struct ResponsesSpecifications: Codable {
     public let questionID: UUID
     public let context: Context.RawValue

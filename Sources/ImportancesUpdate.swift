@@ -1,3 +1,5 @@
+import Foundation
+
 public struct ImportancesUpdate: Codable {
     public let importances: [ContextRawValue: Question.Importance]
     public let questionID: UUID

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct EmailChange: Codable {
     public let currentEmail: String
     public let newEmail: String

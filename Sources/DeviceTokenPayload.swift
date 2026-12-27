@@ -1,3 +1,5 @@
+import Foundation
+
 public struct DeviceTokenPayload: Codable, Hashable, Equatable {
     public let deviceToken: String
     public let platform: String
