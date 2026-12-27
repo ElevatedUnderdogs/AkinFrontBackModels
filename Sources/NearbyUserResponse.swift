@@ -1,3 +1,4 @@
+import Foundation
 
 public struct NearbyUserResponse: Codable, Hashable, Equatable {
     public let nearbyMembers: [NearbyUser]

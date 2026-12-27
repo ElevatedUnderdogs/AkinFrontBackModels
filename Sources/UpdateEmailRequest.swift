@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias UpdateEmailRequest = Request<CredentialUpdate, StandardPostResponse>
 extension UpdateEmailRequest {

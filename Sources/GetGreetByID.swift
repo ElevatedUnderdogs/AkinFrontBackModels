@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetGreetByID = Request<UUID, Greet>
 extension GetGreetByID {

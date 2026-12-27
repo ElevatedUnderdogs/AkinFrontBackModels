@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Records a greet event AS THE OTHER App Review account.
 ///

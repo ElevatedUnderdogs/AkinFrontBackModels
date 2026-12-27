@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias MetersWillingToTravelRequest = Request<Int, StandardPostResponse>
 extension MetersWillingToTravelRequest {

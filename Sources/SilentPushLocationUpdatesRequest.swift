@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias SilentPushLocationUpdatesRequest = Request<ShouldEnableSilentPushNoticeUpdates, StandardPostResponse>
 extension SilentPushLocationUpdatesRequest {

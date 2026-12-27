@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - Venue introduction (VENUE_PARTNERSHIP_GOAL_LOOP.md Phase 3)
 

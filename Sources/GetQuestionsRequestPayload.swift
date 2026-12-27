@@ -1,3 +1,4 @@
+import Foundation
 
 public struct GetQuestionsRequestPayload: Codable {
     public let specs: [QuestionsSpecifications]

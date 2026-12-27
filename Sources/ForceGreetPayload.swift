@@ -1,3 +1,4 @@
+import Foundation
 
 public struct ForceGreetPayload: Codable {
     public var userID: UUID

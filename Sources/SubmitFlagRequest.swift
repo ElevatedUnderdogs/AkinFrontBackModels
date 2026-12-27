@@ -1,3 +1,4 @@
+import Foundation
 
 public struct SubmitFlagRequest: Codable {
     public let contentType: ModerationContentType

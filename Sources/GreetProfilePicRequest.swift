@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GreetProfilePicRequest = Request<UUID, Data>
 extension GreetProfilePicRequest {

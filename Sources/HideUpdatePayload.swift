@@ -1,3 +1,4 @@
+import Foundation
 
 public struct HideUpdatePayload: Codable, Hashable, Equatable {
     public let hideMe: Bool

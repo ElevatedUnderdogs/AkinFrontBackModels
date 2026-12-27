@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// A venue scanning a customer's code.
 ///

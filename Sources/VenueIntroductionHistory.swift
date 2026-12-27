@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// The user's own record of what their introductions produced.
 ///

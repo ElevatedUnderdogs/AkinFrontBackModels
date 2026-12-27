@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias NearbyEmptyState = Request<Empty, NearbyEmptyStateResponse>
 extension NearbyEmptyState {

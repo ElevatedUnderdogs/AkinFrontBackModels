@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias Register = Request<User.SignUp, RegisterResponse>
 extension Register {

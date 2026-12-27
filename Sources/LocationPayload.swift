@@ -1,3 +1,4 @@
+import Foundation
 
 public struct LocationPayload: Codable, Hashable, Equatable {
     public var coordinates: Coordinates

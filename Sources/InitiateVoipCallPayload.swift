@@ -1,3 +1,4 @@
+import Foundation
 
 /// Payload for initiating a VoIP call to another user during a greet.
 public struct InitiateVoipCallPayload: Codable, Equatable, Hashable {

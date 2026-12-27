@@ -1,3 +1,4 @@
+import Foundation
 
 /// Request sent from the client after the user clicks the reset link.
 /// This contains the token (from the email) and the new password they want to set.

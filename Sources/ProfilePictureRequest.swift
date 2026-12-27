@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias ProfilePictureRequest = Request<Empty, Data?>
 extension ProfilePictureRequest {

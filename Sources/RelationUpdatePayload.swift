@@ -1,3 +1,4 @@
+import Foundation
 
 public struct RelationUpdatePayload: Codable, Hashable, Equatable {
     public var otherUserID: UUID

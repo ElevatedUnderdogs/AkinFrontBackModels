@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias TermsRequest = Request<Empty, TermsOfService>
 extension TermsRequest {

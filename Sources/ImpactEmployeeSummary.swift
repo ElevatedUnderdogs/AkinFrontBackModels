@@ -1,3 +1,4 @@
+import Foundation
 
 public struct ImpactEmployeeSummary: Identifiable, Hashable, Codable, Equatable {
 

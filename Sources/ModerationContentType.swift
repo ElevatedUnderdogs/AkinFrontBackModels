@@ -1,3 +1,4 @@
+import Foundation
 
 public enum ModerationContentType: String, Codable, CaseIterable {
     case question

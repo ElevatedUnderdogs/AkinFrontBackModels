@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias ManualGreetRequest = Request<GreetID, ManualGreetResponse>
 extension ManualGreetRequest {

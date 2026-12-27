@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// This is intended for normal behavior, a happy path.
 public typealias AddQuestion = Request<Question, Question>

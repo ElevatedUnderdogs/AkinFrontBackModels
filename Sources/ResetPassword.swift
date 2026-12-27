@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// POST /reset-password
 /// Sent after the user has clicked the link and entered a new password.

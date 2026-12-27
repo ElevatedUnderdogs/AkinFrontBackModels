@@ -1,7 +1,9 @@
+import Foundation
 
 /// Wraps any request payload so that it always includes a `GreetActionEvent`.
 /// - Parameters:
-///   - oldPayload: The previous payload you were already sending for this endpoint (unchanged type).
+///   - oldPayload: The previous payload you were already sending for this endpoint
+///     (unchanged type).
 ///   - event: The `GreetActionEvent` describing the client action that caused this request.
 /// - Usage:
 ///   ```swift

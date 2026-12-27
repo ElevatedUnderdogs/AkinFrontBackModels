@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - GOAL_LOOP20 items S-C14 and S-C15. Why there was no introduction.
 

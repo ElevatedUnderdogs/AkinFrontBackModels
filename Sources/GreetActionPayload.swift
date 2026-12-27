@@ -1,3 +1,4 @@
+import Foundation
 
 public struct GreetActionPayload: Equatable, Codable, Hashable {
     public let greetAction: GreetAction

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias VenueByGoogleID = Request<String, ImpactVenue?>
 extension VenueByGoogleID {

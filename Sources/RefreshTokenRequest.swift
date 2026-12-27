@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Send a Refresh token in the body, get an access token in the response.
 public typealias RefreshTokenRequest = Request<RefreshTokenRequestPayload, LoginResponse>

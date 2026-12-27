@@ -1,3 +1,4 @@
+import Foundation
 
 /// The server's response after updating or fetching CallKit consent.
 public struct CallKitConsentResponse: Codable, Equatable, Hashable {

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetContextsRequest = Request<Empty, [Context]>
 extension GetContextsRequest {

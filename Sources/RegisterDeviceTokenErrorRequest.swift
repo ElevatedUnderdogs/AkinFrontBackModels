@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias RegisterDeviceTokenErrorRequest = Request<Empty, StandardPostResponse>
 extension RegisterDeviceTokenErrorRequest {

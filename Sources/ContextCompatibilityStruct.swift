@@ -1,3 +1,4 @@
+import Foundation
 
 /// Struct version of `ContextCompatibility` Model, used for Codable operations.
 public struct ContextCompatibilityStruct: Codable {

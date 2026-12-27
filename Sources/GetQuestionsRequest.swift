@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetQuestionsRequest = Request<GetQuestionsRequestPayload, [Question]>
 extension GetQuestionsRequest {

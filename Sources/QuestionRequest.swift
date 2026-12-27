@@ -1,5 +1,8 @@
+import Foundation
+import StrongContractClient
 
-/// Passes the last uuid so the backend can send more... the server side shouldn't have to keep track of what questions were sent already...
+/// Passes the last uuid so the backend can send more... the server side shouldn't have to keep
+/// track of what questions were sent already...
 /// Need to research how server side pagination works on the backend.
 public typealias QuestionRequest = Request<UUID?, Question>
 extension QuestionRequest {

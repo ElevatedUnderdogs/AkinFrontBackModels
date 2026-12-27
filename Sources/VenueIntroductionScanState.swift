@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Whether the venue has scanned the code a card is currently showing.
 ///

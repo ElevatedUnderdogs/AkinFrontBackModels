@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias PasscodeAuthenticationRequest = Request<PasscodePayload, StandardPostResponse>
 extension PasscodeAuthenticationRequest {

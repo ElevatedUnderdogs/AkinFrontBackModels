@@ -1,3 +1,4 @@
+import Foundation
 
 public struct GetQuestionPayload: Codable {
     public let questionID: UUID

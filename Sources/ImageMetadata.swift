@@ -1,3 +1,4 @@
+import Foundation
 
 /// This is provided from the client side before the cloudflare image id is available, that is why there
 ///  is also ImageInfo for when the cloudflareurl is available.

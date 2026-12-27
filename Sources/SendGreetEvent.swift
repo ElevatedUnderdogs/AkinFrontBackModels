@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias SendGreetEvent = Request<GreetActionPayload, GreetEvent>
 extension SendGreetEvent {

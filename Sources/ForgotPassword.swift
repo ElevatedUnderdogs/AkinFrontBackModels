@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// POST /forgot-password
 /// Client submits this to start the password reset flow.

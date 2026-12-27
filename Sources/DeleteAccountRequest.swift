@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias DeleteAccountRequest = Request<AccountDeletionRequest, AccountDeletionResult>
 extension DeleteAccountRequest {

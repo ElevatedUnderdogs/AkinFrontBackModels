@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias UpdateAutomaticGreetCooldownRequest =
     Request<AutomaticGreetCooldownPayload, AutomaticGreetCooldownSettings>

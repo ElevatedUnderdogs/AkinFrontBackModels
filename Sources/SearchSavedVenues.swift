@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// String is search query.
 public typealias SearchSavedVenues = Request<String, [ImpactVenue]>

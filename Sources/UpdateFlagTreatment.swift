@@ -1,3 +1,4 @@
+import Foundation
 
 public struct UpdateFlagTreatment: Codable {
     public let treatment: ModerationTreatment

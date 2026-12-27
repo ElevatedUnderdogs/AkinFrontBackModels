@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias ImageRequest = Request<UserImage, Data>
 extension ImageRequest {

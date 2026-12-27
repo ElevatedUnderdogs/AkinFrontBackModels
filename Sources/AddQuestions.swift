@@ -1,5 +1,8 @@
+import Foundation
+import StrongContractClient
 
-/// This is intended for non happy path, the wifi or data connection prevented uploading and multiple questions were added.
+/// This is intended for non happy path, the wifi or data connection prevented uploading
+/// and multiple questions were added.
 public typealias AddQuestions = Request<[Question], [Question]>
 
 extension AddQuestions {

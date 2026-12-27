@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetResponsesRequest = Request<ResponsesSpecifications, [Question.Response]>
 extension GetResponsesRequest {

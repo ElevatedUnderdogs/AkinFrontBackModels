@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias LocationUpdateRequest = Request<Location, StandardPostResponse>
 extension LocationUpdateRequest {

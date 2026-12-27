@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias UploadImageRequest = Request<Empty, StandardPostResponse>
 extension UploadImageRequest {

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GreetEventRequest = Request<GreetEventPayload, StandardPostResponse>
 extension GreetEventRequest {

@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // pages
 public typealias GetBlockedUsersRequest = Request<Int, [GreetedUser]>

@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Terms Acceptance Logging Payload
 

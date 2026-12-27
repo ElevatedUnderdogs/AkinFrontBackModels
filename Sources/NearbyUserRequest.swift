@@ -1,3 +1,4 @@
+import Foundation
 
 public struct NearbyUserRequest: Codable, Hashable, Equatable {
     public let coordinates: Coordinates

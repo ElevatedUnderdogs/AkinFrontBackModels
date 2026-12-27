@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias UpdateScheduleRequest = Request<[Week.Day], StandardPostResponse>
 extension UpdateScheduleRequest {

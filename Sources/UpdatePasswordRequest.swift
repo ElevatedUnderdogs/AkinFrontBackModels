@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias UpdatePasswordRequest = Request<PasswordUpdate, StandardPostResponse>
 extension UpdatePasswordRequest {

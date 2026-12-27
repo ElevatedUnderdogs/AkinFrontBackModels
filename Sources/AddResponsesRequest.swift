@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias AddResponsesRequest = Request<AddResponsePayload, [Question.Response]>
 

@@ -1,3 +1,4 @@
+import Foundation
 
 public struct NearbyEmptyStateSubmitPayload: Codable, Hashable, Equatable {
 

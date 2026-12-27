@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias NearbyUsersRequest = Request<NearbyUserRequest, NearbyUserResponse>
 

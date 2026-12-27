@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Records what happened when a customer introduced Map Mates to a venue.
 ///

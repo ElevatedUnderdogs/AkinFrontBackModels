@@ -1,5 +1,7 @@
+import Foundation
 
-/// The server starts the communication with cloudflare endpoints directly and gets a url that is sent to the client to use.
+/// The server starts the communication with cloudflare endpoints directly and gets a url
+/// that is sent to the client to use.
 public struct CloudflareImageURLS: Codable {
 
     /// The upload url that our server gets from pinging cloudflare.

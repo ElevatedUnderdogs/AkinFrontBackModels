@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetCallKitConsentRequest = Request<Empty, CallKitConsentResponse>
 extension GetCallKitConsentRequest {

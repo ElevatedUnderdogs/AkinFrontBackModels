@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias FillSettingsRequest = Request<Empty, Settings>
 extension FillSettingsRequest {

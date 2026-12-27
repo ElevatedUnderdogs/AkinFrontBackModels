@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias GetAutomaticGreetCooldownRequest =
     Request<Empty, AutomaticGreetCooldownSettings>

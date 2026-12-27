@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias HideFromNearByListRequest = Request<HideUpdatePayload, StandardPostResponse>
 extension HideFromNearByListRequest {
