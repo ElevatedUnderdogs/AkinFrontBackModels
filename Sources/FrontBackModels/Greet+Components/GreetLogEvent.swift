@@ -7,18 +7,8 @@
 
 import Foundation
 
-
 // MARK: - Event enum (top-level) with helpers
 public enum GreetLogEvent: Codable, ActionStringConvertible {
-    /// Why do we need explicit coding keys when they match what would be synthesized?
-    /// In order to give them CaseIterable conformance for schema generators to list every case.
-    /// Schema generator: https://github.com/ElevatedUnderdogs/DecodableSchema
-    enum CodingKeys: String, CodingKey, CaseIterable {
-        case greetAction, pushQueued, pushSent, pushProviderAccepted, pushFailed, webSocketSent,
-            webSocketFailed, deliveryConfirmed, fallbackTriggered, rateLimited, pushNotifReceived,
-            voipReceived, rejectedViaAnotherCall, userViewed, greetCreated, greetExpired,
-            settingsUpdated, serverFound, clientFound
-    }
 
     case greetAction(GreetAction)
 
@@ -33,7 +23,7 @@ public enum GreetLogEvent: Codable, ActionStringConvertible {
     case webSocketFailed
 
     case deliveryConfirmed(channel: GreetActionChannel, providerMessageID: UUID?)
-    case fallbackTriggered(to: GreetActionChannel)
+    case fallbackTriggered(to: GreetActionChannel)  // swiftlint:disable:this identifier_name
 
     case rateLimited
 
@@ -99,10 +89,7 @@ public enum GreetLogEvent: Codable, ActionStringConvertible {
         }
     }
 
-    /// Provider or diagnostic message:
-    /// - For pushes, this is the provider message identifier (e.g., APNs `apns-id` or VoIP UUID) as a string.
-    /// - For `.serverFound` / `.clientFound`, this is the error message.
-    /// - Otherwise, `nil`.
+    /// Provider message ID as a string, the error text for `.serverFound` / `.clientFound`, or nil.
     public var message: String? {
         switch self {
         case .pushQueued(_, let providerMessageIdentifier),
@@ -160,20 +147,4 @@ public enum GreetLogEvent: Codable, ActionStringConvertible {
             return .user
         }
     }
-}
-
-// MARK: - DB-backed enums (top-level, no nesting)
-public enum GreetActionActorKind: String, Codable, CaseIterable {
-    case user
-    case server
-    case system
-}
-
-/// Delivery channel when the action represents an outbound delivery.
-/// Stored as "websocket" | "apple_push" | "voice_push".
-public enum GreetActionChannel: String, Codable, CaseIterable {
-    case websocket
-    case applePush = "apple_push"  /// Apple Push Notification service (APNs)
-    case voicePush = "voice_push"  /// Voice-over-Internet push
-    case notApplicable = "not_applicable"
 }
