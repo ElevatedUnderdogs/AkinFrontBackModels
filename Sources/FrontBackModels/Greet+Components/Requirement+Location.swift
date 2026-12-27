@@ -6,6 +6,8 @@
 //  Copyright © 2019 ElevatedUnderdogs. All rights reserved.
 //
 
-    public enum Location: Codable, CaseIterable {
-        case regular, requiresDeeplinkToSettings, shouldUpgradeToAlways
-    }
+extension Requirement {
+        public enum Location: Codable, CaseIterable {
+            case regular, requiresDeeplinkToSettings, shouldUpgradeToAlways
+        }
+}

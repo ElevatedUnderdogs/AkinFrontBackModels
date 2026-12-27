@@ -21,9 +21,9 @@ public enum Requirement: Equatable, Codable {
             self = .location(.regular)
         case .restricted:
             self = .location(.requiresDeeplinkToSettings)
-        case .denied: 
+        case .denied:
             self = .location(.requiresDeeplinkToSettings)
-        case .authorizedAlways: 
+        case .authorizedAlways:
             return nil
         case .authorizedWhenInUse:
             self = .location(.shouldUpgradeToAlways)

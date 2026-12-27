@@ -6,6 +6,8 @@
 //  Copyright © 2019 ElevatedUnderdogs. All rights reserved.
 //
 
-    public enum PushNotification: Codable, CaseIterable {
-        case requiresDeeplinkToSettings, regular
-    }
+extension Requirement {
+        public enum PushNotification: Codable, CaseIterable {
+            case requiresDeeplinkToSettings, regular
+        }
+}
