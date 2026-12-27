@@ -102,7 +102,6 @@ public enum ReviewedFeatureFlag {
 
     public static var isBuiltInRomanceContextEnabled: Bool = true
 
-
     // MARK: - Reading and writing
 
     /// Whether a specific feature is live under the current configuration.
@@ -117,18 +116,7 @@ public enum ReviewedFeatureFlag {
         // every screen that asks this question would drop a context members can see today.
         if feature == .builtInRomanceContext { return isBuiltInRomanceContextEnabled }
         guard isReviewedFeaturesEnabled else { return false }
-        switch feature {
-        case .master: return isReviewedFeaturesEnabled
-        case .unboundedContexts: return isUnboundedContextsEnabled
-        case .memberCreatedContexts: return isMemberCreatedContextsEnabled
-        case .perContextParticipation: return isPerContextParticipationEnabled
-        case .subscribedMembers: return isSubscribedMembersEnabled
-        case .subscribedQuestionnaires: return isSubscribedQuestionnairesEnabled
-        case .questionnairePreferences: return isQuestionnairePreferencesEnabled
-        case .wantToMeet: return isWantToMeetEnabled
-        case .questionnaireMatchmaking: return isQuestionnaireMatchmakingEnabled
-        case .builtInRomanceContext: return isBuiltInRomanceContextEnabled
-        }
+        return storedValue(for: feature)
     }
 
     /// The flag's own stored value, ignoring the master switch.

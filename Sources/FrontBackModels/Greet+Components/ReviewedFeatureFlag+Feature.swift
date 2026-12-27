@@ -1,3 +1,4 @@
+extension ReviewedFeatureFlag {
     // MARK: - Feature identity
 
     /// One case per flag, including the master switch.
@@ -8,7 +9,7 @@
     public enum Feature: String, CaseIterable, Sendable {
 
         /// ``isReviewedFeaturesEnabled``.
-        case master
+        case master  // swiftlint:disable:this inclusive_language
 
         /// ``isUnboundedContextsEnabled``.
         case unboundedContexts
@@ -150,3 +151,4 @@
             }
         }
     }
+}
