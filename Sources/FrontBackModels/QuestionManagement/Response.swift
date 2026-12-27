@@ -8,7 +8,7 @@
 
 import Foundation
 extension Question {
-    
+
     public struct Response: Equatable, Codable {
 
         public static func == (lhs: Response, rhs: Response) -> Bool {
@@ -17,7 +17,7 @@ extension Question {
 
         public var text: String = ""
         public var timeStamp: Date
-        
+
         public var id: UUID
 
         /// The id of the user that created the response.
@@ -34,7 +34,6 @@ extension Question {
         public var myChoice: [ContextRawValue: Selections.MyTheir.Choice] = [:]
         public var theirChoices: [ContextRawValue: Selections.MyTheir.Choice] = [:]
         public var popularity: [ContextRawValue: PopularityScore] = [:]
-
 
         /// Whether an agent judged this response to be more about romance than about business or
         /// friendship (GOAL_LOOP41).
@@ -137,7 +136,7 @@ extension Question {
                 return theirChoices[contextRawValue] == .YES || theirChoices[contextRawValue] == .NO
             }
         }
-        
+
         public mutating func set(
             _ myTheir: Selections.MyTheir,
             _ choice: Selections.MyTheir.Choice,
@@ -148,7 +147,7 @@ extension Question {
             case .their: theirChoices[context.rawValue] = choice
             }
         }
-        
+
         public func choice(
             for myTheir: Selections.MyTheir,
             _ context: Context
