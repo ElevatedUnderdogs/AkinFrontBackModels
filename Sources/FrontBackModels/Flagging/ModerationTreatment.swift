@@ -10,7 +10,8 @@ import Foundation
 /// Recommended moderation action to take on content.
 public enum ModerationTreatment: String, CaseIterable, Codable, Identifiable, Comparable {
 
-    /// Applied to Illegal or harmful content; hidden from all users (shadow banned), and whatever a user sets for their settings. 
+    /// Applied to illegal or harmful content; hidden from all users (shadow banned),
+    /// and whatever a user sets for their settings.
     case shadowBan
 
     /// Potentially inappropriate; content is blurred or filtered unless user opts in.
