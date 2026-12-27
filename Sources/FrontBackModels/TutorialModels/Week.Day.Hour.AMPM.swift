@@ -10,7 +10,7 @@ import Foundation
 extension Week.Day.Hour {
 
     public enum AMPM: String, Codable, CaseIterable {
-        case am
-        case pm
+        case am  // swiftlint:disable:this identifier_name
+        case pm  // swiftlint:disable:this identifier_name
     }
 }
