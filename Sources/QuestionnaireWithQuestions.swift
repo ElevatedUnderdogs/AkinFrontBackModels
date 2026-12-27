@@ -1,3 +1,5 @@
+import Foundation
+
 public struct QuestionnaireWithQuestions: Codable, Hashable, Sendable, Identifiable {
     public let id: UUID
     public let title: String

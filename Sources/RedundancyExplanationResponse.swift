@@ -1,3 +1,5 @@
+import Foundation
+
 public struct RedundancyExplanationResponse: Codable, Equatable {
     public let discountedPairs: [DiscountedPair]
 

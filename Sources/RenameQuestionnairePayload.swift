@@ -1,3 +1,5 @@
+import Foundation
+
 public struct RenameQuestionnairePayload: Codable {
     public let questionnaireId: UUID
     public let title: String

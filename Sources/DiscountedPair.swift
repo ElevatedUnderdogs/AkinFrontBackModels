@@ -1,3 +1,5 @@
+import Foundation
+
 public struct DiscountedPair: Codable, Equatable {
     public let question: UUID
     public let duplicateOf: UUID

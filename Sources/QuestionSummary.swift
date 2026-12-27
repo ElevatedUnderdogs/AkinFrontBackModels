@@ -1,3 +1,5 @@
+import Foundation
+
 public struct QuestionSummary: Codable, Hashable, Sendable, Identifiable {
 
     public var id: UUID { questionId }

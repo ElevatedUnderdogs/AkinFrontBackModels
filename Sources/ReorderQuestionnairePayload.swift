@@ -1,3 +1,5 @@
+import Foundation
+
 public struct ReorderQuestionnairePayload: Codable {
     public let questionnaireId: UUID
     public let questionIds: [UUID]

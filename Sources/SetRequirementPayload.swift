@@ -1,3 +1,5 @@
+import Foundation
+
 public struct SetRequirementPayload: Codable {
     public let contextId: UUID
     public let questionId: UUID

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct SetVenuePreferencesPayload: Codable {
     public let venueId: UUID
     public let stance: VenueStance

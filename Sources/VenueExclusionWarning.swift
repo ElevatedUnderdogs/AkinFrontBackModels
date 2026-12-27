@@ -1,3 +1,5 @@
+import Foundation
+
 public struct VenueExclusionWarning: Codable, Equatable {
     public let excludedCount: Int
     public let otherMemberCount: Int

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct CreateQuestionnairePayload: Codable {
     public let title: String
     public let contextId: UUID

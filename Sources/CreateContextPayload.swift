@@ -1,3 +1,5 @@
+import Foundation
+
 public struct CreateContextPayload: Codable {
     public let name: String
 

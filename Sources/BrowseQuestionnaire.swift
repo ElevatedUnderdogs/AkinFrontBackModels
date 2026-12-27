@@ -1,3 +1,5 @@
+import Foundation
+
 public struct BrowseQuestionnaire: Codable, Hashable, Sendable, Identifiable {
 
     public var id: UUID { questionnaireId }

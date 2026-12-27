@@ -1,3 +1,5 @@
+import Foundation
+
 public struct ExclusionCostResponse: Codable {
     public let excludedCount: Int
     public let totalCandidates: Int

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct SubscriptionListEntry: Codable, Hashable, Sendable {
     public let target: SubscriptionTarget
     /// What the member subscribes to, as they would name it: a questionnaire's

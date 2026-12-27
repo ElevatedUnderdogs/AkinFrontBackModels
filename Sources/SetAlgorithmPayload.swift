@@ -1,3 +1,5 @@
+import Foundation
+
 public struct SetAlgorithmPayload: Codable {
     public let algorithm: String
 

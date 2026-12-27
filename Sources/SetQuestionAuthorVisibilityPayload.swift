@@ -1,3 +1,5 @@
+import Foundation
+
 public struct SetQuestionAuthorVisibilityPayload: Codable {
 
     /// The question whose author line changes.
@@ -10,7 +12,6 @@ public struct SetQuestionAuthorVisibilityPayload: Codable {
         self.questionId = questionId
         self.authorVisibility = authorVisibility
     }
-
 
     /// Rejects an unknown value instead of decoding it into a default.
     ///

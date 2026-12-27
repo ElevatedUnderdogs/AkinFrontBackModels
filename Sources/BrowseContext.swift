@@ -1,3 +1,5 @@
+import Foundation
+
 public struct BrowseContext: Codable, Hashable, Sendable {
     public let contextId: UUID
     public let adoptionCount: Int
