@@ -1,3 +1,4 @@
+import Foundation
 
 /// The eligibility answer, plus everything the card needs to render honestly.
 public struct VenueEligibilityResponse: Codable, Equatable, Sendable {

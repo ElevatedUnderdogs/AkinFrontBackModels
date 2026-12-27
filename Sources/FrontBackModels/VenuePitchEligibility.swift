@@ -1,3 +1,4 @@
+import Foundation
 
 /// Whether the card may be shown for this venue right now.
 public enum VenuePitchEligibility: Equatable, Sendable {

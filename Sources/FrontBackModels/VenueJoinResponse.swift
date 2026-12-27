@@ -1,3 +1,4 @@
+import Foundation
 
 /// What the server says after a venue joins through a scanned code.
 public struct VenueJoinResponse: Codable, Equatable, Sendable {

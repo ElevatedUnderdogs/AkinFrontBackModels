@@ -1,3 +1,4 @@
+import Foundation
 
 /// Which surface an outcome came from.
 ///

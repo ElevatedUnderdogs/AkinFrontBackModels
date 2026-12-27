@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Where a venue stands
 

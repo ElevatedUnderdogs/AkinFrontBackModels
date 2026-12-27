@@ -1,3 +1,4 @@
+import Foundation
 
 /// The venue generating a code of their own, from inside the clip.
 public struct VenueJoinReport: Codable, Equatable, Sendable {

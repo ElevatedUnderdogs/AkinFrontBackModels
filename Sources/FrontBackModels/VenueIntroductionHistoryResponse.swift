@@ -1,3 +1,4 @@
+import Foundation
 
 /// Everything the transparency surface renders.
 public struct VenueIntroductionHistoryResponse: Codable, Equatable, Sendable {

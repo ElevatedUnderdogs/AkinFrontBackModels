@@ -1,3 +1,4 @@
+import Foundation
 
 /// The name this type used to carry.
 ///

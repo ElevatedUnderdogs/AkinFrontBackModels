@@ -1,3 +1,4 @@
+import Foundation
 
 /// Decides which of two outcome reports about one introduction wins.
 public enum VenueOutcomeAuthority {

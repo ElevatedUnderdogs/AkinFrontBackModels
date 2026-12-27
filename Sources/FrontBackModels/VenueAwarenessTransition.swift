@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Transitions
 
@@ -16,33 +17,44 @@ public enum VenueAwarenessTransition {
     /// person who showed it left the job.
     public static func verdict(
         from: VenueAwarenessState,
-        to: VenueAwarenessState
+        to: VenueAwarenessState  // swiftlint:disable:this identifier_name
     ) -> Verdict {
-        switch (from, to) {
+        switch from {
+        case .unaware: return verdictFromUnaware(from: from, destination: to)
+        case .pitched: return verdictFromPitched(from: from, destination: to)
+        case .aware: return verdictFromAware(from: from, destination: to)
+        case .engaged: return verdictFromEngaged(from: from, destination: to)
+        case .declined: return verdictFromDeclined(from: from, destination: to)
+        }
+    }
 
-        // From unaware.
-        case (.unaware, .unaware):
+    private static func verdictFromUnaware(from: VenueAwarenessState, destination: VenueAwarenessState) -> Verdict {
+        switch destination {
+        case .unaware:
             return .allowed
-        case (.unaware, .pitched):
+        case .pitched:
             return .allowed
-        case (.unaware, .aware):
+        case .aware:
             return .allowed
-        case (.unaware, .engaged):
+        case .engaged:
             return .allowed
-        case (.unaware, .declined):
+        case .declined:
             // Allowed on purpose, even though the ordinary path records the
             // introduction first and so arrives here from `pitched`. A refusal that
             // reaches the server without its matching shown-record is still a
             // refusal, and dropping it would put the venue back in the pool. Losing
             // a no is far more expensive than an out-of-order write.
             return .allowed
+        }
+    }
 
-        // From pitched.
-        case (.pitched, .unaware):
+    private static func verdictFromPitched(from: VenueAwarenessState, destination: VenueAwarenessState) -> Verdict {
+        switch destination {
+        case .unaware:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     The introduction has already been shown to a customer standing in \
                     this venue. Whether or not anybody reported what happened, the \
@@ -50,21 +62,24 @@ public enum VenueAwarenessTransition {
                     """
                 )
             )
-        case (.pitched, .pitched):
+        case .pitched:
             return .allowed
-        case (.pitched, .aware):
+        case .aware:
             return .allowed
-        case (.pitched, .engaged):
+        case .engaged:
             return .allowed
-        case (.pitched, .declined):
+        case .declined:
             return .allowed
+        }
+    }
 
-        // From aware.
-        case (.aware, .unaware):
+    private static func verdictFromAware(from: VenueAwarenessState, destination: VenueAwarenessState) -> Verdict {
+        switch destination {
+        case .unaware:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     The venue is on record as knowing what Map Mates is. Forgetting \
                     that would let the same venue be introduced from scratch on every \
@@ -72,21 +87,24 @@ public enum VenueAwarenessTransition {
                     """
                 )
             )
-        case (.aware, .pitched):
+        case .pitched:
             return .allowed
-        case (.aware, .aware):
+        case .aware:
             return .allowed
-        case (.aware, .engaged):
+        case .engaged:
             return .allowed
-        case (.aware, .declined):
+        case .declined:
             return .allowed
+        }
+    }
 
-        // From engaged.
-        case (.engaged, .unaware):
+    private static func verdictFromEngaged(from: VenueAwarenessState, destination: VenueAwarenessState) -> Verdict {
+        switch destination {
+        case .unaware:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     Somebody at this venue has generated a referral code. That record \
                     exists, so the venue cannot be treated as never having heard of \
@@ -94,11 +112,11 @@ public enum VenueAwarenessTransition {
                     """
                 )
             )
-        case (.engaged, .pitched):
+        case .pitched:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     A participating venue does not need introducing. Showing the card \
                     for it would pitch a venue that is already running the thing being \
@@ -106,11 +124,11 @@ public enum VenueAwarenessTransition {
                     """
                 )
             )
-        case (.engaged, .aware):
+        case .aware:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     Participation is stronger than awareness. Dropping back to aware \
                     would lose the fact that a code exists, which is the fact the \
@@ -118,35 +136,38 @@ public enum VenueAwarenessTransition {
                     """
                 )
             )
-        case (.engaged, .engaged):
+        case .engaged:
             return .allowed
-        case (.engaged, .declined):
+        case .declined:
             return .allowed
+        }
+    }
 
-        // From declined.
-        case (.declined, .unaware):
+    private static func verdictFromDeclined(from: VenueAwarenessState, destination: VenueAwarenessState) -> Verdict {
+        switch destination {
+        case .unaware:
             return .rejected(
                 Rejection(
                     from: from,
-                    to: to,
+                    to: destination,
                     reason: """
                     The venue said no. Forgetting that is exactly how a venue gets \
                     asked again next week by somebody who does not know.
                     """
                 )
             )
-        case (.declined, .pitched):
+        case .pitched:
             return .allowed
-        case (.declined, .aware):
+        case .aware:
             // A venue only gets a second introduction once the ninety day freeze has
             // elapsed, so reaching this pair means somebody there has now said they
             // know it and are interested. That is a real change of position and the
             // state should follow it. What stops the venue being asked repeatedly
             // afterwards is the cooldown policy, not this table.
             return .allowed
-        case (.declined, .engaged):
+        case .engaged:
             return .allowed
-        case (.declined, .declined):
+        case .declined:
             return .allowed
         }
     }

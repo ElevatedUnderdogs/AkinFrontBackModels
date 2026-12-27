@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Who scanned
 

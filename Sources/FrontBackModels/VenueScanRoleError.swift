@@ -1,3 +1,4 @@
+import Foundation
 
 /// What went wrong reading the `role` parameter off a scanned link.
 public enum VenueScanRoleError: Error, Equatable, Sendable, CustomStringConvertible {

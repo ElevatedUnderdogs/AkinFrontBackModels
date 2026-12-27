@@ -1,3 +1,4 @@
+import Foundation
 
 /// Where a venue stands, computed from its introductions as they stand now.
 ///
@@ -44,15 +45,19 @@ public enum VenueAwarenessFold {
     /// anything, so the venue learned nothing. `skipped` is the same. Both still
     /// spend the venue's pitch budget, which is a fact about the row rather than
     /// about the venue's state, and term five is what carries it.
-    static func implication(of row: VenuePitchStanding) -> (state: VenueAwarenessState, at: Date, isVenuesOwnWord: Bool)? {
+    static func implication(of row: VenuePitchStanding) -> VenueStateImplication? {
         // A scan is the venue's own action rather than a customer's report of it,
         // so it needs no outcome to count and no new column to record it.
         if let scannedAt = row.venueScannedAt {
-            return (.aware, scannedAt, true)
+            return VenueStateImplication(state: .aware, instant: scannedAt, isVenuesOwnWord: true)
         }
         switch row.outcome {
         case .receptive, .alreadyKnew:
-            return (.aware, row.spokeAt, row.source == .venueBranch)
+            return VenueStateImplication(
+                state: .aware,
+                instant: row.spokeAt,
+                isVenuesOwnWord: row.source == .venueBranch
+            )
         case .notReceptive, .staffRude, .noChance, .skipped, .none:
             return nil
         }
@@ -141,7 +146,7 @@ public enum VenueAwarenessFold {
             if left.isVenuesOwnWord != right.isVenuesOwnWord {
                 return right.isVenuesOwnWord
             }
-            return left.at < right.at
+            return left.instant < right.instant
         }
         if let latest = latestImplication {
             return latest.state

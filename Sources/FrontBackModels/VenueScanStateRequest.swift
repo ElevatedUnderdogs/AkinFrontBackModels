@@ -1,3 +1,4 @@
+import Foundation
 
 /// Asks whether the venue has scanned the code this card is showing.
 ///

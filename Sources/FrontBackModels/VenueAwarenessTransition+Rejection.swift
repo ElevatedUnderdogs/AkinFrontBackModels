@@ -1,4 +1,6 @@
+import Foundation
 
+extension VenueAwarenessTransition {
     /// Why a transition is not allowed, in words a person reading a log can act on.
     public struct Rejection: Error, Equatable, Sendable, CustomStringConvertible {
 
@@ -6,11 +8,12 @@
         public let from: VenueAwarenessState
 
         /// The state the transition tried to reach.
-        public let to: VenueAwarenessState
+        public let to: VenueAwarenessState  // swiftlint:disable:this identifier_name
 
         /// Why the pair is not allowed, in words a person reading a log can act on.
         public let reason: String
 
+        // swiftlint:disable:next identifier_name
         public init(from: VenueAwarenessState, to: VenueAwarenessState, reason: String) {
             self.from = from
             self.to = to
@@ -22,3 +25,4 @@
             "A venue in \(from.rawValue) cannot move to \(to.rawValue). \(reason)"
         }
     }
+}

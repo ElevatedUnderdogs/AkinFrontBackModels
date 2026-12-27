@@ -1,4 +1,6 @@
+import Foundation
 
+extension VenueAwarenessTransition {
     /// The verdict for one ordered pair.
     public enum Verdict: Equatable, Sendable {
         case allowed
@@ -12,3 +14,4 @@
             }
         }
     }
+}

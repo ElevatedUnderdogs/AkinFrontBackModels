@@ -1,3 +1,4 @@
+import Foundation
 
 /// What to do with one reported outcome.
 public struct VenueOutcomeDecision: Equatable, Sendable {

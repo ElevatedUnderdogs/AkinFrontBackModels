@@ -1,3 +1,4 @@
+import Foundation
 
 /// The cooldown rules, as one pure function.
 ///
@@ -53,6 +54,17 @@ public enum VenueCooldownPolicy {
 
     public static func evaluate(_ context: VenuePitchContext) -> VenuePitchEligibility {
 
+        if let verdict = engagedSuppression(context) { return verdict }
+        if let verdict = declinedVerdict(context) { return verdict }
+        if let verdict = shiftSuppression(context) { return verdict }
+        if let verdict = unreportedVerdict(context) { return verdict }
+        if let verdict = outcomeAdaptiveVerdict(context) { return verdict }
+
+        return .eligible
+    }
+
+    static func engagedSuppression(_ context: VenuePitchContext) -> VenuePitchEligibility? {
+
         // 1. A participating venue is never introduced to the thing it is running.
         if context.state == .engaged {
             return .suppressed(
@@ -62,7 +74,10 @@ public enum VenueCooldownPolicy {
                 """
             )
         }
+        return nil
+    }
 
+    static func declinedVerdict(_ context: VenuePitchContext) -> VenuePitchEligibility? {
         // 2. A refusal is honoured for a long time, and the reason says until when.
         //
         // Timed from the refusal, not from the last pitch.
@@ -98,7 +113,10 @@ public enum VenueCooldownPolicy {
             }
             return .eligible
         }
+        return nil
+    }
 
+    static func shiftSuppression(_ context: VenuePitchContext) -> VenuePitchEligibility? {
         // 3. One introduction per shift, always. This is the rule that stops four
         //    customers in one evening from pitching the same bartender four times,
         //    and it fires whether or not anybody reported an outcome.
@@ -114,7 +132,10 @@ public enum VenueCooldownPolicy {
                 """
             )
         }
+        return nil
+    }
 
+    static func unreportedVerdict(_ context: VenuePitchContext) -> VenuePitchEligibility? {
         // 4. Nothing reported yet: aggressive early, then the conservative freeze.
         guard let lastOutcome = context.lastOutcome else {
             if context.pitchCountInWindow < earlyPitchAllowance {
@@ -146,7 +167,11 @@ public enum VenueCooldownPolicy {
             }
             return .eligible
         }
+        return nil
+    }
 
+    static func outcomeAdaptiveVerdict(_ context: VenuePitchContext) -> VenuePitchEligibility? {
+        guard let lastOutcome = context.lastOutcome else { return nil }
         // 5. Outcome adaptive.
         let freeze: TimeInterval
         let outcomeSentence: String
@@ -192,6 +217,7 @@ public enum VenueCooldownPolicy {
         }
 
         return .eligible
+        return nil
     }
 
     // MARK: Helpers

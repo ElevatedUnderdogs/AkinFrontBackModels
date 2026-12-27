@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Motivation experiment
 
@@ -26,7 +27,7 @@ public enum VenueMotivationArm: String, Codable, Equatable, Sendable, CaseIterab
                 // which is 4,080 and cannot overflow a UInt32. Masking here would hide an
                 // overflow that cannot happen, and trapping is what should happen if the input
                 // ever stops being 16 bytes.
-                running = running + UInt32(byte)
+                running += UInt32(byte)
             }
         }
         return total % 2 == 0 ? .intrinsic : .extrinsic

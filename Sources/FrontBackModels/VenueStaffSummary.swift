@@ -1,3 +1,4 @@
+import Foundation
 
 /// One person at a venue, and what they have produced.
 public struct VenueStaffSummary: Codable, Equatable, Sendable, Identifiable {

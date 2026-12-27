@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - The venue side of the scan
 

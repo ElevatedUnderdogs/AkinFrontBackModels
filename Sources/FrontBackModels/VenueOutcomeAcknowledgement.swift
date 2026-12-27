@@ -1,3 +1,4 @@
+import Foundation
 
 /// What the server says back after recording an outcome.
 public struct VenueOutcomeAcknowledgement: Codable, Equatable, Sendable {

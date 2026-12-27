@@ -1,3 +1,4 @@
+import Foundation
 
 /// Whether a scan has landed, and nothing else.
 ///

@@ -1,3 +1,4 @@
+import Foundation
 
 /// Which video a venue asked for.
 public enum VenueAudience: String, Codable, Sendable, Equatable, CaseIterable {

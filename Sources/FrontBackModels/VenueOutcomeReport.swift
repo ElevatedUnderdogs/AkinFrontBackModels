@@ -1,3 +1,4 @@
+import Foundation
 
 /// What the client sends when the customer answers on the card, or later on the
 /// rating screen.

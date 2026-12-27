@@ -1,3 +1,4 @@
+import Foundation
 
 /// What the venue sees, and it is the venue's own numbers.
 public struct VenueScanResponse: Codable, Equatable, Sendable {
