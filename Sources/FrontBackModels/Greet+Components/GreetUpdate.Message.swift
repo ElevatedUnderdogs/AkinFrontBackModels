@@ -9,7 +9,7 @@
 import Foundation
 
 extension Greet.Update {
-    
+
     public enum Message: Equatable, Codable {
         case cant(Int)
         case theySayTheyMet(String)
