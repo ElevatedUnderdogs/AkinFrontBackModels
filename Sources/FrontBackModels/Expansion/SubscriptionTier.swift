@@ -23,11 +23,11 @@ public enum SubscriptionTier: String, Codable, CaseIterable, Hashable {
         case .plus:
             return [
                 .createContext, .chooseVenues, .blacklistVenues, .unlimitedFreezes,
-                .unlimitedNearbyMeetups, .additionalContexts, .compatibilityVisibility,
+                .unlimitedNearbyMeetups, .additionalContexts, .compatibilityVisibility
             ]
         case .pro:
             return SubscriptionTier.plus.capabilities.union([
-                .negotiateVenues, .reservations, .algorithmChoice, .requiredQuestions,
+                .negotiateVenues, .reservations, .algorithmChoice, .requiredQuestions
             ])
         }
     }

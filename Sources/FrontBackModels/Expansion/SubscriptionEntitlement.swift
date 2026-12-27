@@ -8,7 +8,7 @@ import Foundation
 public enum Capability: String, Codable, CaseIterable, Hashable {
     case createContext
     case chooseVenues
-    case blacklistVenues
+    case blacklistVenues  // swiftlint:disable:this inclusive_language
     case negotiateVenues
     case unlimitedFreezes
     case unlimitedNearbyMeetups
