@@ -9,9 +9,9 @@
 import Foundation
 
 extension Question {
-    
+
     public enum SaveAttemptServerResponse: Codable {
-        
+
         case error(ServerError)
         case question(Question)
     }
