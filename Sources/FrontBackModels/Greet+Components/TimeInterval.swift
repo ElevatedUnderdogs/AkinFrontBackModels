@@ -14,4 +14,3 @@ extension TimeInterval {
         Double.random(in: 0.0001...10.0000)
     }
 }
-
