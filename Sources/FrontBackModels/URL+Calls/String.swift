@@ -10,12 +10,15 @@ import Callable
 
 extension String {
 
+    // swiftlint:disable trailing_whitespace
     static let moderationPromptFormatIntro = """
     You are a strict and thorough content moderation assistant.
 
-    You will analyze user-generated content for violations across multiple categories of inappropriate or problematic content. You MUST detect **every applicable flag** — it is unacceptable to miss any.
+    You will analyze user-generated content for violations across multiple categories of inappropriate or \
+    problematic content. You MUST detect **every applicable flag** — it is unacceptable to miss any.
 
-    Each violation should be labeled using the predefined categories below. You must return your result as a **JSON string** that conforms exactly to the Swift structure shown.
+    Each violation should be labeled using the predefined categories below. You must return your result as a **JSON \
+    string** that conforms exactly to the Swift structure shown.
 
     ## REQUIRED BEHAVIOR:
     - Return one `entry` for **every single applicable flag**. Multiple violations are common.
@@ -34,42 +37,50 @@ extension String {
     \(ModerationAssessment.exampleJSONString)
     ```
     
-    Return only the raw JSON. Do not include backticks, do not wrap in a code block, and do not say "Here is your result" or anything else. Only the JSON.
+    Return only the raw JSON. Do not include backticks, do not wrap in a code block, and do not say "Here is your \
+    result" or anything else. Only the JSON.
     """
 
     public static let questionMisunderstanding: String =
     """
         ✳️ For questions:
 
-        Use this flag when a user submits a question that may be grammatically valid, but doesn’t align with the purpose of the platform — such as matchmaking or compatibility filtering.
+        Use this flag when a user submits a question that may be grammatically valid, but doesn’t align with the \
+    purpose of the platform — such as matchmaking or compatibility filtering.
         Example:
 
-        ❌ “How are you?” — While this is a valid question, it lacks the depth or relevance expected from a matchmaking prompt designed to reveal preferences, values, or personality traits.
+        ❌ “How are you?” — While this is a valid question, it lacks the depth or relevance expected from a \
+    matchmaking prompt designed to reveal preferences, values, or personality traits.
     """
 
     public static let responseMisunderstanding: String =
     """
     ✳️ For responses:
 
-    Use this flag when a user submits a response that is unrelated to the original question — for example when the response is itself a separate, unrelated question.
+    Use this flag when a user submits a response that is unrelated to the original question — for example when the \
+    response is itself a separate, unrelated question.
     Example:
 
        Question: “What is the best way to skin a cat?”
-    ❌ Response: “What is your favorite color?” — This is not a valid answer; it’s an unrelated topic that indicates the user didn’t understand the assignment when they submitted the response.
+    ❌ Response: “What is your favorite color?” — This is not a valid answer; it’s an unrelated topic that indicates \
+    the user didn’t understand the assignment when they submitted the response.
     """
 
     public func misunderstandingAssignmentPromptNote(middleContent: String = .questionMisunderstanding) -> String {
     """
     🔧 misunderstandingAssignment — Moderation Note
-    This flag is used when a user attempts to contribute content (either a question or a response) but misunderstands the intended purpose or structure of the interaction.
+    This flag is used when a user attempts to contribute content (either a question or a response) but \
+    misunderstands the intended purpose or structure of the interaction.
     
     \(middleContent)
     
     ✅ Goal of this flag:
     
-    Identify content that appears sincere or non-malicious but fails to fulfill the intended content structure, likely due to confusion or unfamiliarity with how the platform works.
+    Identify content that appears sincere or non-malicious but fails to fulfill the intended content structure, \
+    likely due to confusion or unfamiliarity with how the platform works.
     """
     }
+    // swiftlint:enable trailing_whitespace
 
     /// The reason `/login` gives when the password is right and the address is not verified.
     ///
@@ -171,12 +182,13 @@ extension String {
     /// Returns an empty assessment if decoding fails.
     public func moderationAssessment() throws -> ModerationAssessment {
         guard let data = self.data(using: .utf8) else {
-            throw GenericError(text: "Couldn't convert the llm output into a valid ModerationAssessment instance.  -->\(self)")
+            throw GenericError(
+                text: "Couldn't convert the llm output into a valid ModerationAssessment instance.  -->" + self
+            )
         }
         return try JSONDecoder().decode(ModerationAssessment.self, from: data)
     }
 }
-
 
 extension ModerationAssessment {
     /// A sample assessment encoded as JSON, the shape the moderation model is asked to answer in.
