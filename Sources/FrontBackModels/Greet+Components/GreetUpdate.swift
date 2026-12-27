@@ -38,64 +38,118 @@ extension Greet {
             viewForProposal: ViewSetting,
             otherUserName: String
         ) {
-
             guard let otherStatus = otherUser else {
-                switch this {
-                case .exceededRange:
-                    self = .exitReason(.exceededRange(.my))
-                case .rejectedOther:
-                    self = .exitReason(.rejected(.my))
-                case .enroute:
-                    self = .errorMessage("if the other user is nil, this user should not be enroute")
-                case .viewed:
-                    self = .viewSetting(viewForProposal)
-                case .confirmedMet:
-                    self = .errorMessage("If this user is confirming that both met, how can the other user be nil?")
-                }
+                self = Self.withoutOtherUser(this: this, viewForProposal: viewForProposal)
                 return
             }
+            switch this {
+            // This agreed
+            case .confirmedMet:
+                self = Self.confirmedMet(otherStatus: otherStatus)
+            // This enroute
+            case .enroute:
+                self = Self.enroute(
+                    otherStatus: otherStatus,
+                    withinRange: withinRange,
+                    otherUserName: otherUserName
+                )
+            // This exceeded range
+            case .exceededRange:
+                self = Self.exceededRange(otherStatus: otherStatus)
+            // This rejected
+            case .rejectedOther:
+                self = .exitReason(.rejected(.my))
+            // This viewed
+            case .viewed:
+                self = Self.viewed(
+                    otherStatus: otherStatus,
+                    rejectedProposal: rejectedProposal,
+                    viewForProposal: viewForProposal
+                )
+            }
+        }
 
-            switch (this, otherStatus) {
+        private static func withoutOtherUser(this: Status, viewForProposal: ViewSetting) -> Greet.Update {
+            switch this {
+            case .exceededRange:
+                return .exitReason(.exceededRange(.my))
+            case .rejectedOther:
+                return .exitReason(.rejected(.my))
+            case .enroute:
+                return .errorMessage("if the other user is nil, this user should not be enroute")
+            case .viewed:
+                return .viewSetting(viewForProposal)
+            case .confirmedMet:
+                return .errorMessage("If this user is confirming that both met, how can the other user be nil?")
+            }
+        }
 
-                //THIS AGREED
-            case (.confirmedMet, .confirmedMet): self = .exitReason(.thisConfirmedMet)
-            case (.confirmedMet, .enroute):  self = .exitReason(.thisConfirmedMet)
-            case (.confirmedMet, .exceededRange): self = .errorMessage("exceededRange can only happen prior to both user's agreeing to meet.")
-            case (.confirmedMet, .rejectedOther): self = .errorMessage("if other user rejected, should exit before this user can confirm met.  If confirmed met, it shoudl have navigated away from GreetVC")
-            case (.confirmedMet, .viewed):
-                self = .errorMessage("in order for this user to confirm meeting the other user, both users would have had to have had enroute status, viewed would be impossible.")
+        private static func confirmedMet(otherStatus: Status) -> Greet.Update {
+            switch otherStatus {
+            case .confirmedMet, .enroute:
+                return .exitReason(.thisConfirmedMet)
+            case .exceededRange:
+                return .errorMessage("exceededRange can only happen prior to both user's agreeing to meet.")
+            case .rejectedOther:
+                return .errorMessage(
+                    "if other user rejected, should exit before this user can confirm met.  "
+                        + "If confirmed met, it shoudl have navigated away from GreetVC"
+                )
+            case .viewed:
+                return .errorMessage(
+                    "in order for this user to confirm meeting the other user, both users would have had to "
+                        + "have had enroute status, viewed would be impossible."
+                )
+            }
+        }
 
+        private static func enroute(
+            otherStatus: Status,
+            withinRange: Bool,
+            otherUserName: String
+        ) -> Greet.Update {
+            switch otherStatus {
+            case .confirmedMet:
+                return .message(.theySayTheyMet(otherUserName))
+            case .enroute:
+                return withinRange ? .message(.youAreCloseTo(otherUserName)) : .viewSetting(.inGreet)
+            case .exceededRange:
+                return .exitReason(.exceededRange(.their))
+            case .rejectedOther:
+                return .exitReason(.rejected(.their))
+            case .viewed:
+                return .errorMessage("impossible")
+            }
+        }
 
-                //THIS ENROUTE
-            case (.enroute, .confirmedMet): self = .message(.theySayTheyMet(otherUserName))
-            case (.enroute, .enroute):
-                self = withinRange ? .message(.youAreCloseTo(otherUserName)) : .viewSetting(.inGreet)
-            case (.enroute, .exceededRange):  self = .exitReason(.exceededRange(.their))
-            case (.enroute, .rejectedOther): self = .exitReason(.rejected(.their))
-            case (.enroute, .viewed): self = .errorMessage("impossible")
+        private static func exceededRange(otherStatus: Status) -> Greet.Update {
+            switch otherStatus {
+            case .confirmedMet, .enroute:
+                return .errorMessage(
+                    "impossible, report to mustafa, exceeded range can only occur when viewing or none."
+                )
+            case .exceededRange, .rejectedOther, .viewed:
+                return .exitReason(.exceededRange(.my))
+            }
+        }
 
-
-                //THIS EXCEEDEDRANGE
-            case (.exceededRange, .confirmedMet): self = .errorMessage("impossible, report to mustafa, exceeded range can only occur when viewing or none.")
-            case (.exceededRange, .enroute): self = .errorMessage("impossible, report to mustafa, exceeded range can only occur when viewing or none.")
-            case (.exceededRange, .exceededRange): self = .exitReason(.exceededRange(.my))
-            case (.exceededRange, .rejectedOther): self = .exitReason(.exceededRange(.my))
-            case (.exceededRange, .viewed):  self = .exitReason(.exceededRange(.my))
-
-                //THIS REJECTED
-            case (.rejectedOther, _): self = .exitReason(.rejected(.my))
-
-                //THIS VIEWED
-            case (.viewed, .confirmedMet): self = .errorMessage("impossible")
-            case (.viewed, .enroute): self = .errorMessage("impossible")
-            case (.viewed, .exceededRange): self = .exitReason(.exceededRange(.their))
-            case (.viewed, .rejectedOther): self = .exitReason(.rejected(.their))
-            case (.viewed, .viewed):
+        private static func viewed(
+            otherStatus: Status,
+            rejectedProposal: Int?,
+            viewForProposal: ViewSetting
+        ) -> Greet.Update {
+            switch otherStatus {
+            case .confirmedMet, .enroute:
+                return .errorMessage("impossible")
+            case .exceededRange:
+                return .exitReason(.exceededRange(.their))
+            case .rejectedOther:
+                return .exitReason(.rejected(.their))
+            case .viewed:
                 if let time = rejectedProposal {
-                    self = .message(.cant(time))
-                    return
+                    return .message(.cant(time))
                 }
-                self = .viewSetting(viewForProposal)
+                return .viewSetting(viewForProposal)
             }
         }
     }
