@@ -18,8 +18,6 @@ public let romanceText: String = "romance"
 public let ageQuestionText: String = "What is your age?"
 public let genderQuestionText: String = "What is your gender?"
 
-
-
 extension Array where Element == AkinFrontBackModels.Question {
 
     /// var questions = questions
