@@ -7,7 +7,10 @@
 //
 
 import Foundation
+
+extension Greet.Notification.LocalModel {
         public enum Key: String, Codable, CaseIterable {
             case getReviewTime
             case weClosedTheGreet
         }
+}

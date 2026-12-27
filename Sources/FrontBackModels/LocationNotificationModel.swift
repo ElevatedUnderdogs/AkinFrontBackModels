@@ -9,10 +9,9 @@
 import Foundation
 
 extension Greet.Notification {
-    
+
     public struct LocalModel: Codable, Equatable, Hashable {
 
-        
         public var greetID: UUID
         public var otherUserID: UUID
         public var profileURL: String?
