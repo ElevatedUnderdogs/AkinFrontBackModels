@@ -1,0 +1,2 @@
+
+public typealias AllowsCourtesyCall = Bool
