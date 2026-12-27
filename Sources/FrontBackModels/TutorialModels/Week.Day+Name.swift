@@ -7,11 +7,6 @@
 //
 
 import Foundation
-
-extension Week {
-
-    public struct Day: Codable {
-
         public enum Name: String, Codable, CaseIterable {
             case Sunday
             case Monday
@@ -21,13 +16,3 @@ extension Week {
             case Friday
             case Saturday
         }
-
-        public var name: Name
-        public var timeBlocks: [Hour]
-
-        public init(name: Name, timeBlocks: [Hour] = []) {
-            self.name = name
-            self.timeBlocks = timeBlocks
-        }
-    }
-}
