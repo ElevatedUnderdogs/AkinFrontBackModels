@@ -10,15 +10,6 @@ import Foundation
 
 extension Greet {
     public struct UserLocationCoordinate: Codable {
-        // TODO: - Temporary implementation until we have a final User object ready
-        // Should be replaced with the release build
-        public struct User: Codable {
-            public let id: UUID
-//            let accessToken: String
-            public init(id: UUID) {
-                self.id = id
-            }
-        }
         public let user: User
         public let latitude: Double
         public let longitude: Double
