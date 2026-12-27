@@ -15,21 +15,6 @@ extension Greet {
         case greet(Greet)
         case silentLocationUpdate
 
-        // Commented out by Scott Lydon + claude on 4/19/26:
-        // Moved out of `Greet.Notification` into its own top-level
-        // `VoipCallPayload` type.  The `.voipCall` case previously
-        // embedded a full `Greet` (with its unbounded `events` array,
-        // full `NearbyUser`, full `Venue`, `openers`, etc.) which
-        // routinely pushed the VoIP (PushKit) payload past Apple's
-        // 5120 byte ceiling, producing APNs `413 PayloadTooLarge`.
-        // Keeping the incoming-call shape as a distinct top-level
-        // Codable struct prevents any future caller from accidentally
-        // stuffing a full `Greet` into the VoIP pipe again.
-        //
-        // /// A VoIP call notification that carries a callType so the
-        // /// client can distinguish ring-to-greet from live VoIP calls.
-        // case voipCall(Greet, callType: CallType)
-
         public init(localNotificationModel: Greet.Notification.LocalModel) {
             self = .getRating(localNotificationModel)
         }
@@ -54,16 +39,8 @@ extension Greet {
             case .silentLocationUpdate:
                 self = .silentLocationUpdate
 
-            // Commented out by Scott Lydon + claude on 4/19/26:
-            // case .voipCall:
-            //     let greet = try container.decode(Greet.self, forKey: .associatedValue)
-            //     let callType = try container.decode(CallType.self, forKey: .callType)
-            //     self = .voipCall(greet, callType: callType)
             }
         }
-
-        // Define an enum for case types to avoid stringly-typed values
-
 
         // Encode
         public func encode(to encoder: Encoder) throws {

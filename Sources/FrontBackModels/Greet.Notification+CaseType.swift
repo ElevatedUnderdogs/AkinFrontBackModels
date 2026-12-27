@@ -7,8 +7,11 @@
 //
 
 import Foundation
-        private enum CaseType: String, Codable, CaseIterable {
+
+extension Greet.Notification {
+        enum CaseType: String, Codable, CaseIterable {
             case getRating
             case greet
             case silentLocationUpdate
         }
+}
