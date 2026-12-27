@@ -16,7 +16,6 @@ public struct Contents: Codable {
     public var doNothing: String?
     public var alreadyConfirmed: Bool?
 
-
     /// Initializes content to be used in an alert.
     /// - Parameters:
     ///   - title: Title of the alert
