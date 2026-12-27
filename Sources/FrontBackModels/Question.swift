@@ -7,29 +7,15 @@
 //
 
 import Foundation
-
-public typealias QuestionAction = (Question) -> Void
-
 public struct Question: Codable, Equatable, Hashable {
 
-    // MARK - Types
-    
-    public enum Category: String, CaseIterable, Codable {
-        // Consider removing created because these statuses aren't mulually exclusive,
-        // for example there can be questions created by this user in the not answered,
-        // answered and all.  This category though is mostly used for making requests to the
-        // server and secondarily to for the client presentation. 
-        case not_answered
-        case answered
-        case all
-        case created
-    }
-    
+    // MARK: - Types
+
     public static func == (lhs: Question, rhs: Question) -> Bool {
         lhs.id == rhs.id
     }
-    
-    // MARK - stored properties
+
+    // MARK: - stored properties
 
     public var requirementsFor: [Context: [Response.Selections.MyTheir]] = [:]  // codable
     public var text: String
@@ -92,7 +78,7 @@ public struct Question: Codable, Equatable, Hashable {
     /// that this is nil whenever `creatorID` is nil.
     public var author: AuthorSummary?
 
-    // MARK - computed properties
+    // MARK: - computed properties
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(id)
