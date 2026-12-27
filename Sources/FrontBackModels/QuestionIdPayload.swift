@@ -1,3 +1,4 @@
+import Foundation
 
 /// Names one question.
 public struct QuestionIdPayload: Codable, Hashable, Sendable {

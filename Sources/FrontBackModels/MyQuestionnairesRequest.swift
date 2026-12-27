@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias MyQuestionnairesRequest = Request<Empty, [MyQuestionnaire]>
 extension MyQuestionnairesRequest {

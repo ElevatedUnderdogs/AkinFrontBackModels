@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - memberId: The member whose subscription changes.

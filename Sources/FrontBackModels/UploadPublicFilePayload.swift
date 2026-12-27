@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - filename: The name to save it under in the public directory.

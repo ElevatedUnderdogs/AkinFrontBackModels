@@ -1,3 +1,4 @@
+import Foundation
 
 /// Names another member.
 public struct MemberIdPayload: Codable, Hashable, Sendable {

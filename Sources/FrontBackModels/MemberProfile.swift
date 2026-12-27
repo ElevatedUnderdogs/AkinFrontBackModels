@@ -1,3 +1,4 @@
+import Foundation
 
 /// Another member's profile as the caller may see it. Counts only, never the content itself.
 public struct MemberProfile: Codable, Hashable, Sendable, Identifiable {

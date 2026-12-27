@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias RenameMatchmakingProfileRequest = Request<MatchmakingProfileNamePayload, StandardPostResponse>
 extension RenameMatchmakingProfileRequest {

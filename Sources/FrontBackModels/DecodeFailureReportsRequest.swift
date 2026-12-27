@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// Operator only.
 public typealias DecodeFailureReportsRequest = Request<Empty, [DecodeFailureReportEntry]>

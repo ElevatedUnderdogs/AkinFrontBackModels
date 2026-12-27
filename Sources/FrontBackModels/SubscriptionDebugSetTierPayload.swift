@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - userId: The member whose tier changes.

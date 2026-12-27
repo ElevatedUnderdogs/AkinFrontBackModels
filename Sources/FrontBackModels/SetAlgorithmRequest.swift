@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias SetAlgorithmRequest = Request<SetAlgorithmPayload, StandardPostResponse>
 extension SetAlgorithmRequest {

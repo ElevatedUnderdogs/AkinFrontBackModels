@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// POST because the questionnaire id travels in the body.
 public typealias QuestionnaireDetailRequest = Request<QuestionnaireIdPayload, QuestionnaireDetail>

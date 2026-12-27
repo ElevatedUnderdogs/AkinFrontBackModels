@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - questionnaireId: The questionnaire whose subscription changes.

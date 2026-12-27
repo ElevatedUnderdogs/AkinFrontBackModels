@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// POST because the question id travels in the body.
 public typealias QuestionAuthorVisibilityHistoryRequest = Request<QuestionIdPayload, [AuthorVisibilityAudit]>

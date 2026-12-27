@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - contextId: The context the new profile belongs to.

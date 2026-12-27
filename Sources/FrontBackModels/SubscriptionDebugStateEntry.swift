@@ -1,3 +1,4 @@
+import Foundation
 
 /// One subscription row, for the debug state route.
 public struct SubscriptionDebugStateEntry: Codable, Hashable, Sendable {

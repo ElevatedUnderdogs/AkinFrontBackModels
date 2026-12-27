@@ -1,3 +1,4 @@
+import Foundation
 
 /// One stored decode failure, as an operator reads it back.
 public struct DecodeFailureReportEntry: Codable, Hashable, Sendable {

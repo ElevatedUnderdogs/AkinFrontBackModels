@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias DeactivateMatchmakingProfileRequest = Request<MatchmakingProfileIdPayload, StandardPostResponse>
 extension DeactivateMatchmakingProfileRequest {

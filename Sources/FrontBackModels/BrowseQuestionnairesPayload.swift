@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - page: 1 based page. Defaults to 1.

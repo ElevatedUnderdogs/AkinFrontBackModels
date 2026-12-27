@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias CreateMatchmakingProfileRequest = Request<CreateMatchmakingProfilePayload, MatchmakingProfileSummary>
 extension CreateMatchmakingProfileRequest {

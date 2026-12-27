@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - email: The address the code was sent to.

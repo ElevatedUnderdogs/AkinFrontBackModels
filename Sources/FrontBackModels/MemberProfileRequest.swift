@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - Members and author visibility
 

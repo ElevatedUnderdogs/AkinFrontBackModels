@@ -1,3 +1,4 @@
+import Foundation
 
 /// Names one of the caller's matchmaking profiles.
 public struct MatchmakingProfileIdPayload: Codable, Hashable, Sendable {

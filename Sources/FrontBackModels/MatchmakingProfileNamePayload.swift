@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - profileId: The profile to copy or rename.

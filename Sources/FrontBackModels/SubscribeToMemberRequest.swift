@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias SubscribeToMemberRequest = Request<MemberIdPayload, StandardPostResponse>
 extension SubscribeToMemberRequest {

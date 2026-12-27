@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias ExclusionCostRequest = Request<Empty, ExclusionCostResponse>
 extension ExclusionCostRequest {

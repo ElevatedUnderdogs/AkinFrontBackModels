@@ -1,3 +1,4 @@
+import Foundation
 
 /// Names one question inside one questionnaire.
 public struct QuestionnaireQuestionPayload: Codable, Hashable, Sendable {

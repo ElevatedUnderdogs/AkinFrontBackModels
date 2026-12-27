@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameter userId: The member whose subscriptions to list.
 public struct SubscriptionDebugStatePayload: Codable, Hashable, Sendable {

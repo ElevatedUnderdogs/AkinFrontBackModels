@@ -1,3 +1,4 @@
+import Foundation
 
 /// Names one context.
 public struct ContextIdPayload: Codable, Hashable, Sendable {

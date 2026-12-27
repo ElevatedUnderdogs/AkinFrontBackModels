@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias AddQuestionnaireQuestionRequest = Request<QuestionnaireQuestionPayload, StandardPostResponse>
 extension AddQuestionnaireQuestionRequest {

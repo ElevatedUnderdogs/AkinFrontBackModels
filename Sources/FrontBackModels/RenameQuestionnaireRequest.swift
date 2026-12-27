@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias RenameQuestionnaireRequest = Request<RenameQuestionnairePayload, StandardPostResponse>
 extension RenameQuestionnaireRequest {
