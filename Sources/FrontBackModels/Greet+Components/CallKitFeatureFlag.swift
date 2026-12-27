@@ -24,9 +24,11 @@ public enum CallKitFeatureFlag {
     /// notification nudges the user into the greet flow.
     public static var isRingToGreetEnabled: Bool = true
 
+    // swiftlint:disable identifier_name
     /// Enables offering a VoIP call when the other user has not
     /// viewed the greet screen after the configured delay.
     public static var isRingToVoipAfterOtherUserNotViewedEnabled: Bool = false
+    // swiftlint:enable identifier_name
 
     /// Enables a VoIP call button while both users are en route
     /// to the venue, for coordination.
