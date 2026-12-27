@@ -7,9 +7,6 @@
 //
 
 import Foundation
-
-public typealias UsersAction = ([NearbyUser]) -> Void
-
 public struct User: Codable {
 
     // MARK - properties
