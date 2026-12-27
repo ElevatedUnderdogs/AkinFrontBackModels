@@ -39,7 +39,7 @@ public struct DecodeFailureReport: Codable, Hashable, Sendable {
         "password", "token", "authToken", "auth_token", "refreshToken", "refresh_token",
         "deviceToken", "device_token",
         "latitude", "longitude", "address", "street", "postcode", "zip",
-        "birthday", "dateOfBirth", "date_of_birth",
+        "birthday", "dateOfBirth", "date_of_birth"
     ]
 
     /// `GET api/user/:id/contexts/:contextID/profiles`, with ids already replaced by their
@@ -82,7 +82,12 @@ public struct DecodeFailureReport: Codable, Hashable, Sendable {
     public static func bound(_ body: String) -> String {
         let bytes = Array(body.utf8)
         guard bytes.count > maxExcerptBytes else { return body }
-        return String(decoding: bytes.prefix(maxExcerptBytes), as: UTF8.self)
+        var prefix = Array(bytes.prefix(maxExcerptBytes))
+        // Drop a trailing partial multi-byte character left by the byte cut.
+        while !prefix.isEmpty, String(data: Data(prefix), encoding: .utf8) == nil {
+            prefix.removeLast()
+        }
+        return String(data: Data(prefix), encoding: .utf8) ?? ""
     }
 
     /// Replace the VALUE after any redacted key, leaving the key so the shape is still legible.
