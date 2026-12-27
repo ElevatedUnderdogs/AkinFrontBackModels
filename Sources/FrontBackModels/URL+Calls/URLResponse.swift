@@ -20,7 +20,7 @@ extension HTTPURLResponse {
         case processing                     = 102
         case earlyHints                     = 103
         /// 2xx success responses.
-        case ok                             = 200
+        case ok                             = 200  // swiftlint:disable:this identifier_name
         case created                        = 201
         case accepted                       = 202
         case nonAuthoritativeInfo           = 203
