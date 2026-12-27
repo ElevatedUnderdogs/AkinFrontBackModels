@@ -7,6 +7,8 @@
 //
 
 import Foundation
+
+extension Context {
     /// A context kind. Value-backed rather than a closed enum (item 1.11): `romance` and `social`
     /// remain named statics, but any raw value is a valid case, so member-created contexts are
     /// first-class. Codable stays a bare string, exactly as the former `enum Case: String` encoded,
@@ -62,3 +64,4 @@ import Foundation
         /// in the app and `Handler.shippedContextCases` on the server, state their own pair.
         public static let allCases: [Case] = [.social, .business, .romance]
     }
+}

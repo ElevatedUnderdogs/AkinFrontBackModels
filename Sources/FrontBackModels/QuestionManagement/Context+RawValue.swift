@@ -7,4 +7,7 @@
 //
 
 import Foundation
+
+extension Context {
     public typealias RawValue = String
+}

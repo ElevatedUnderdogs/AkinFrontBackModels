@@ -10,7 +10,6 @@ import Foundation
 
 public struct Context: Codable, Hashable {
 
-
     public let id: UUID
     public let rawValue: String
     public let `case`: Case
