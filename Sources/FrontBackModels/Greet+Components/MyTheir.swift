@@ -8,11 +8,10 @@
 
 import Foundation
 
-
 extension Question.Response.Selections {
-    
+
     public enum MyTheir: String, CaseIterable, Codable {
-        case my
+        case my  // swiftlint:disable:this identifier_name
         case their
     }
 }
