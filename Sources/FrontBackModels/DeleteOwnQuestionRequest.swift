@@ -10,15 +10,6 @@
 import Foundation
 import StrongContractClient
 
-/// The question to delete. The caller is the bearer token's member; only its author may delete it.
-public struct DeleteOwnQuestionPayload: Codable, Hashable, Equatable, Sendable {
-    public let questionID: UUID
-
-    public init(questionID: UUID) {
-        self.questionID = questionID
-    }
-}
-
 public typealias DeleteOwnQuestionRequest = Request<DeleteOwnQuestionPayload, StandardPostResponse>
 extension DeleteOwnQuestionRequest {
 
