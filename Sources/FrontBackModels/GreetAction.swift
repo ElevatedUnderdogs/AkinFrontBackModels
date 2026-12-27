@@ -1,3 +1,6 @@
+import Foundation
+import Callable
+
 // testManualGreetInitiatedStart
 // testAlternativeTimeNegotiationThis
 // - accept
@@ -13,7 +16,6 @@
 // testRedReejctAtStartAutomatic // maybe hide greet, if one user rejects an automatic before the other user even sees it... They don't need to know they were rejected..
 // testRedRejectAtStartOtherManual
 // Test exceededTravelTimeAllowance // not getting closer
-
 
 // MARK: - Event enum (top-level) with helpers
 public enum GreetAction: Codable, Sendable, Hashable, Equatable, ActionStringConvertible {

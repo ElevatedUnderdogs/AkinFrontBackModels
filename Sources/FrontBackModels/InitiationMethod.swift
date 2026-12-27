@@ -1,3 +1,5 @@
+import Foundation
+
 public enum InitiationMethod: Equatable, Hashable, Codable {
 
     /// The user that manually initiated the greet.

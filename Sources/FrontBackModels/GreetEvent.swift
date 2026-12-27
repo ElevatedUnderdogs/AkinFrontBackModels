@@ -1,3 +1,5 @@
+import Foundation
+
 public struct GreetEvent: Codable, Sendable, Hashable {
 
     /// Stable identity for this event (idempotency, debugging).
