@@ -48,7 +48,7 @@ public enum AuthorVisibility: String, Codable, CaseIterable, Hashable, Sendable 
     ///
     /// Separated out so ``Legacy/visibility(forStored:)`` can ask "is this a value I recognise?"
     /// without recursing through its own default.
-    private init?(knownRawValue rawValue: String) {
+    init?(knownRawValue rawValue: String) {
         switch rawValue {
         case AuthorVisibility.attributed.rawValue: self = .attributed
         case AuthorVisibility.anonymized.rawValue: self = .anonymized

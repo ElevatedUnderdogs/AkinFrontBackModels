@@ -1,5 +1,6 @@
 import Foundation
 
+extension AuthorVisibility {
     public enum Legacy {
 
         /// Nothing was said about authorship, and the author could not be subscribed to from
@@ -39,3 +40,4 @@ import Foundation
             return .anonymized
         }
     }
+}

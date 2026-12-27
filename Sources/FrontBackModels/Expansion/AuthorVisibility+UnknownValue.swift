@@ -1,5 +1,6 @@
 import Foundation
 
+extension AuthorVisibility {
     /// Why an inbound visibility value was refused, with the accepted set named.
     ///
     /// A distinct error type rather than a bare string so the server can turn it into a 400 with
@@ -25,3 +26,4 @@ import Foundation
             """
         }
     }
+}
