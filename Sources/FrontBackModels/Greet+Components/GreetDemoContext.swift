@@ -1,3 +1,5 @@
+import Foundation
+
 /// Everything the availability rules need, in one value derived once.
 ///
 /// A struct rather than a pile of parameters, because the rules below read it
@@ -78,19 +80,7 @@ public struct GreetDemoContext: Equatable, Sendable {
         // The LAST CallKit action decides the call state. A greet can carry more
         // than one call, and counting or searching for "any callInitiated" would
         // report a call in progress forever after the first one ended.
-        var call: GreetDemoCallState = .none
-        if let lastCall = ordered.last(where: { $0.action.isCallKitAction }) {
-            switch lastCall.action {
-            case .callInitiated:
-                call = lastCall.actorUserID == viewerID ? .ringingFromViewer : .ringingFromCounterpart
-            case .callAnswered:
-                call = .connected
-            case .callDeclined, .callEnded:
-                call = .none
-            default:
-                call = .none
-            }
-        }
+        let call = callState(ordered: ordered, viewerID: viewerID)
 
         let endedByAction: Bool = ordered.contains { event in
             switch event.action {
@@ -101,14 +91,11 @@ public struct GreetDemoContext: Equatable, Sendable {
             }
         }
 
-        let phase: GreetDemoPhase = {
-            if hasEnded || endedByAction { return .ended }
-            let shared: Set<Int> = viewerAgreed.intersection(counterpartAgreed)
-            if !shared.isEmpty { return .bothAgreed }
-            if !viewerAgreed.isEmpty { return .viewerProposed }
-            if !counterpartAgreed.isEmpty { return .counterpartProposed }
-            return .awaitingAgreement
-        }()
+        let phase = phase(
+            hasEnded: hasEnded || endedByAction,
+            viewerAgreed: viewerAgreed,
+            counterpartAgreed: counterpartAgreed
+        )
 
         return GreetDemoContext(
             phase: phase,
@@ -118,5 +105,32 @@ public struct GreetDemoContext: Equatable, Sendable {
             counterpartAgreedMinutes: counterpartAgreed,
             counterpartRejectedMinutes: counterpartRejected
         )
+    }
+
+    private static func callState(ordered: [GreetEvent], viewerID: UUID) -> GreetDemoCallState {
+        guard let lastCall = ordered.last(where: { $0.action.isCallKitAction }) else { return .none }
+        switch lastCall.action {
+        case .callInitiated:
+            return lastCall.actorUserID == viewerID ? .ringingFromViewer : .ringingFromCounterpart
+        case .callAnswered:
+            return .connected
+        case .callDeclined, .callEnded:
+            return .none
+        default:
+            return .none
+        }
+    }
+
+    private static func phase(
+        hasEnded: Bool,
+        viewerAgreed: Set<Int>,
+        counterpartAgreed: Set<Int>
+    ) -> GreetDemoPhase {
+        if hasEnded { return .ended }
+        let shared: Set<Int> = viewerAgreed.intersection(counterpartAgreed)
+        if !shared.isEmpty { return .bothAgreed }
+        if !viewerAgreed.isEmpty { return .viewerProposed }
+        if !counterpartAgreed.isEmpty { return .counterpartProposed }
+        return .awaitingAgreement
     }
 }

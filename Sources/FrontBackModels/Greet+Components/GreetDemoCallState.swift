@@ -1,3 +1,5 @@
+import Foundation
+
 /// Where the greet's CALL stands, derived from the ledger.
 ///
 /// A call is a sequence, `callInitiated` then one of `callAnswered`,
