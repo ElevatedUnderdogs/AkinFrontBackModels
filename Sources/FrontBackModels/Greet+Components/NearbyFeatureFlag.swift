@@ -94,7 +94,6 @@ public enum NearbyFeatureFlag {
         return NearbyDispatchDefaults.freezeSecondsWithVoiceOver
     }
 
-
     // MARK: - Convenience
 
     /// Whether a specific feature is live under the current configuration.

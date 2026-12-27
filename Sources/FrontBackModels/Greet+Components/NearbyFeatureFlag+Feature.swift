@@ -6,6 +6,8 @@
 //
 
 import Foundation
+
+extension NearbyFeatureFlag {
     public enum Feature: String, CaseIterable, Sendable {
         case freeze
         case availabilityPause
@@ -14,3 +16,4 @@ import Foundation
         case columnLayout
         case liveAvailability
     }
+}
