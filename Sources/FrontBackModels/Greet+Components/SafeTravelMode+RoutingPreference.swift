@@ -7,6 +7,8 @@
 //
 
 import Foundation
+
+extension SafeTravelMode {
     /// Represents the routing preference options, only applicable to DRIVE and TWO_WHEELER.
     public enum RoutingPreference {
         /*
@@ -43,3 +45,4 @@ import Foundation
             }
         }
     }
+}

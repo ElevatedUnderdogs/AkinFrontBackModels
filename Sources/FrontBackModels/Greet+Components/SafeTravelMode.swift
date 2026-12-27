@@ -20,7 +20,6 @@ public enum SafeTravelMode {
     /// Transit (no routing preference allowed).
     case transit
 
-
     /// Maps to the API's travelMode string value.
     public var apiValue: String {
         switch self {
