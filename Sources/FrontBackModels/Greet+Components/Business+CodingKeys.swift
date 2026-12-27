@@ -7,6 +7,8 @@
 //
 
 import Foundation
+
+extension Business {
     enum CodingKeys: String, CodingKey {
         case rating
         case price
@@ -20,3 +22,4 @@ import Foundation
         case imageURL = "image_url"
         case location
     }
+}

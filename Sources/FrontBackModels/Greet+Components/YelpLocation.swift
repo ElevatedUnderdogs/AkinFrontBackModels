@@ -12,7 +12,6 @@ public struct Location: Codable {
     public let city, country, address2, address3: String
     public let state, address1, zipCode: String
 
-
     // Computed property to get the display address
     public var displayAddress: String {
         var addressComponents: [String] = []

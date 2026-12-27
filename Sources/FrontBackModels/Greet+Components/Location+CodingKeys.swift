@@ -7,6 +7,8 @@
 //
 
 import Foundation
+
+extension Location {
     enum CodingKeys: String, CodingKey {
         case city
         case country
@@ -16,3 +18,4 @@ import Foundation
         case address1
         case zipCode = "zip_code"
     }
+}
