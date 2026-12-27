@@ -9,13 +9,13 @@
 import Foundation
 
 extension Greet.Update {
-    
+
     public enum ExitReason: Equatable, Codable {
 
         case exceededRange(Question.Response.Selections.MyTheir)
         case rejected(Question.Response.Selections.MyTheir)
         case thisConfirmedMet
-        
+
         public static func == (lhs: ExitReason, rhs: ExitReason) -> Bool {
             switch (lhs, rhs) {
             case (.exceededRange(let myTheir1), .exceededRange(let myTheir2)):
