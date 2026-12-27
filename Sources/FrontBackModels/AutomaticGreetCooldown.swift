@@ -179,7 +179,8 @@ public enum AutomaticGreetSuppression: Equatable, Hashable, Sendable, Codable {
     /// the other way round.
     ///
     /// NOT in the member's own locale, and the doc comment used to claim it was. These sentences
-    /// are built where `memberFacingReason` is read, and the server reads it: `AutomaticGreetStatus`
+    /// are built where `memberFacingReason` is read, and the server reads it:
+    /// `AutomaticGreetStatus`
     /// carries the finished string, so the formatter runs in the SERVER's locale and time zone.
     /// The claim is dropped rather than the behaviour changed, because the type already sends
     /// `clearsAt` alongside the sentence and a client that wants the member's own formatting has
@@ -217,7 +218,8 @@ public enum AutomaticGreetSuppression: Equatable, Hashable, Sendable, Codable {
             //
             // It printed the cap, so a member who received five when the cap is three was told
             // they had three, and `count` was bound to `_` and read nowhere in the file. And
-            // "today" is a claim about the window, which `AUTOMATIC_GREET_MEMBER_CAP_WINDOW_SECONDS`
+            // "today" is a claim about the window, which
+            // `AUTOMATIC_GREET_MEMBER_CAP_WINDOW_SECONDS`
             // makes server tunable, so the sentence became false the first time anybody set it to
             // anything but a day. The moment it clears is carried by the case, so it is said
             // instead of guessed at.

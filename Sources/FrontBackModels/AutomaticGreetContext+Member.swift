@@ -1,3 +1,6 @@
+import Foundation
+
+extension AutomaticGreetContext {
     public struct Member: Equatable, Sendable {
 
         public let id: UUID
@@ -73,3 +76,4 @@
             )
         }
     }
+}

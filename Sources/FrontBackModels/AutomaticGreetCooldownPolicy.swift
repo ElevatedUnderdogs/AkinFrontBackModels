@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - The rules
 
@@ -101,6 +102,28 @@ public enum AutomaticGreetCooldownPolicy {
     /// entirely would send the next reader looking in the wrong place.
     public static func evaluate(_ context: AutomaticGreetContext) -> AutomaticGreetEligibility {
 
+        if let reason = consentSuppression(context) { return .suppressed(reason) }
+        if let reason = currentStateSuppression(context) { return .suppressed(reason) }
+        if let reason = historySuppression(context) { return .suppressed(reason) }
+        if let reason = volumeSuppression(context) { return .suppressed(reason) }
+        if let reason = pairTimerSuppression(context) { return .suppressed(reason) }
+
+        // 8. A place to meet, last, because it is the only input a caller may not know yet.
+        //
+        // The field was on the context and read by nothing, so a caller who passed `false` was
+        // told the pair were eligible. The one caller today passes `true` with a comment saying it
+        // cannot know: the venue is chosen inside `triggerGreetForMultiple` after a live Places
+        // call, and the rule is enforced there with this same reason. Honoured here so the next
+        // caller, who may know, is obeyed rather than ignored.
+        if !context.hasVenueBetweenThem {
+            return .suppressed(.noVenueBetweenThem)
+        }
+
+        return .eligible
+    }
+
+    static func consentSuppression(_ context: AutomaticGreetContext) -> AutomaticGreetSuppression? {
+
         // 1. Consent, both ways. The scanner side is new in GOAL_LOOP20: before it, the Auto
         //    greets switch was read only for the candidate, so a member who had opted out could
         //    still trigger a scan that created a greet FOR THEMSELVES, with a settings row and a
@@ -108,64 +131,71 @@ public enum AutomaticGreetCooldownPolicy {
         //    that decides whether you may be introduced is a consent, and this one is labelled as
         //    the second.
         if !context.scanner.automaticGreetsEnabled {
-            return .suppressed(.automaticGreetsOff(isScanner: true))
+            return .automaticGreetsOff(isScanner: true)
         }
         if !context.candidate.automaticGreetsEnabled {
-            return .suppressed(.automaticGreetsOff(isScanner: false))
+            return .automaticGreetsOff(isScanner: false)
         }
 
         // 2. A block is a standing instruction and outranks everything below it.
         if context.isBlockedEitherWay {
-            return .suppressed(.blocked)
+            return .blocked
         }
 
         if context.scanner.isHiddenFromNearby {
-            return .suppressed(.hiddenFromNearby(isScanner: true))
+            return .hiddenFromNearby(isScanner: true)
         }
         if context.candidate.isHiddenFromNearby {
-            return .suppressed(.hiddenFromNearby(isScanner: false))
+            return .hiddenFromNearby(isScanner: false)
         }
 
         // 3. Account state.
         if !context.scanner.isEmailVerified {
-            return .suppressed(.unverified(isScanner: true))
+            return .unverified(isScanner: true)
         }
         if !context.candidate.isEmailVerified {
-            return .suppressed(.unverified(isScanner: false))
+            return .unverified(isScanner: false)
         }
         if context.candidate.hasConfirmedModerationFlag {
-            return .suppressed(.moderationFlagged)
+            return .moderationFlagged
         }
 
+        return nil
+    }
+
+    static func currentStateSuppression(_ context: AutomaticGreetContext) -> AutomaticGreetSuppression? {
         // 4. Right now.
         if context.scannerIsInAGreet {
-            return .suppressed(.alreadyInAGreet(isScanner: true))
+            return .alreadyInAGreet(isScanner: true)
         }
         if context.candidateIsInAGreet {
-            return .suppressed(.alreadyInAGreet(isScanner: false))
+            return .alreadyInAGreet(isScanner: false)
         }
         if let until = context.scanner.busyUntil, until > context.now {
-            return .suppressed(.busy(isScanner: true, until: until))
+            return .busy(isScanner: true, until: until)
         }
         if let until = context.candidate.busyUntil, until > context.now {
-            return .suppressed(.busy(isScanner: false, until: until))
+            return .busy(isScanner: false, until: until)
         }
         if !context.candidate.isReachable {
-            return .suppressed(.unreachable)
+            return .unreachable
         }
         if let until = context.candidateFrozenUntil, until > context.now {
-            return .suppressed(.frozenByAnotherMember(until: until))
+            return .frozenByAnotherMember(until: until)
         }
         if !context.scanner.isWithinStatedAvailability {
-            return .suppressed(.outsideStatedAvailability(isScanner: true))
+            return .outsideStatedAvailability(isScanner: true)
         }
         if !context.candidate.isWithinStatedAvailability {
-            return .suppressed(.outsideStatedAvailability(isScanner: false))
+            return .outsideStatedAvailability(isScanner: false)
         }
+        return nil
+    }
 
+    static func historySuppression(_ context: AutomaticGreetContext) -> AutomaticGreetSuppression? {
         // 5. This pair's history.
         if context.hasPendingUnansweredGreet {
-            return .suppressed(.pendingGreetUnanswered)
+            return .pendingGreetUnanswered
         }
         if context.lastAutomaticGreetOutcome == .met {
             // Checked before the timer so the member facing reason is the true one. "You two have
@@ -173,10 +203,14 @@ public enum AutomaticGreetCooldownPolicy {
             // what they would say about somebody they had a drink with.
             if let last = context.lastAutomaticGreetAt,
                context.now < last.addingTimeInterval(metCooldown) {
-                return .suppressed(.alreadyMet(until: last.addingTimeInterval(metCooldown)))
+                return .alreadyMet(until: last.addingTimeInterval(metCooldown))
             }
         }
 
+        return nil
+    }
+
+    static func volumeSuppression(_ context: AutomaticGreetContext) -> AutomaticGreetSuppression? {
         // 6. Volume, before the pair timer, because a member at their cap should be told about the
         //    cap rather than about one particular person.
         //
@@ -189,24 +223,28 @@ public enum AutomaticGreetCooldownPolicy {
         if context.scanner.automaticGreetsInWindow >= context.cap {
             let clearsAt = (context.scannerOldestGreetInWindowAt ?? context.now)
                 .addingTimeInterval(context.capWindow)
-            return .suppressed(.memberCapReached(
+            return .memberCapReached(
                 isScanner: true,
                 count: context.scanner.automaticGreetsInWindow,
                 cap: context.cap,
                 until: clearsAt
-            ))
+            )
         }
         if context.candidate.automaticGreetsInWindow >= context.cap {
             let clearsAt = (context.candidateOldestGreetInWindowAt ?? context.now)
                 .addingTimeInterval(context.capWindow)
-            return .suppressed(.memberCapReached(
+            return .memberCapReached(
                 isScanner: false,
                 count: context.candidate.automaticGreetsInWindow,
                 cap: context.cap,
                 until: clearsAt
-            ))
+            )
         }
 
+        return nil
+    }
+
+    static func pairTimerSuppression(_ context: AutomaticGreetContext) -> AutomaticGreetSuppression? {
         // 7. The pair timer, last.
         //
         //    Item S-C11: a cooldown is a member saying leave me alone for this long, and the other
@@ -227,7 +265,7 @@ public enum AutomaticGreetCooldownPolicy {
         if let last = context.lastAutomaticGreetAt {
             let chosen: TimeInterval? = [
                 context.scanner.chosenCooldownSeconds,
-                context.candidate.chosenCooldownSeconds,
+                context.candidate.chosenCooldownSeconds
             ].compactMap { $0 }.max()
             // `.unknown` is not a floor. It is the case that HAS no outcome specific length, so
             // `cooldown(for:default:)` answers the default for it, and the default is precisely
@@ -241,21 +279,11 @@ public enum AutomaticGreetCooldownPolicy {
             let length = max(chosen ?? context.defaultCooldown, outcomeFloor)
             let until = last.addingTimeInterval(length)
             if context.now < until {
-                return .suppressed(.pairCooldown(until: until))
+                return .pairCooldown(until: until)
             }
         }
 
-        // 8. A place to meet, last, because it is the only input a caller may not know yet.
-        //
-        // The field was on the context and read by nothing, so a caller who passed `false` was
-        // told the pair were eligible. The one caller today passes `true` with a comment saying it
-        // cannot know: the venue is chosen inside `triggerGreetForMultiple` after a live Places
-        // call, and the rule is enforced there with this same reason. Honoured here so the next
-        // caller, who may know, is obeyed rather than ignored.
-        if !context.hasVenueBetweenThem {
-            return .suppressed(.noVenueBetweenThem)
-        }
-
-        return .eligible
+        return nil
     }
+
 }

@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - The member facing choice
 
@@ -55,8 +56,7 @@ public enum AutomaticGreetCooldownChoice: String, Codable, Sendable, Hashable, C
     /// one should not silently be told they are on the default.
     public static func matching(seconds: TimeInterval?) -> AutomaticGreetCooldownChoice {
         guard let seconds else { return .useDefault }
-        let candidates = allCases.compactMap {
-            choice -> (AutomaticGreetCooldownChoice, TimeInterval)? in
+        let candidates = allCases.compactMap { choice -> (AutomaticGreetCooldownChoice, TimeInterval)? in
             guard let value = choice.seconds else { return nil }
             return (choice, abs(value - seconds))
         }

@@ -1,3 +1,4 @@
+import Foundation
 
 /// What the server holds for this member, and what the default currently is.
 ///

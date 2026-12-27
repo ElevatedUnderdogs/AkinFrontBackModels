@@ -1,3 +1,4 @@
+import Foundation
 
 /// What a debug caller wants done to the pair's history before the verdict is computed.
 ///

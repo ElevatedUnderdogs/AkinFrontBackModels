@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - The facts the policy needs
 
@@ -13,7 +14,6 @@
 /// `S-C1-suppression-conditions.md` found EIGHT conditions that were checked for one side and not
 /// the other precisely because the old code called one of them "the user".
 public struct AutomaticGreetContext: Equatable, Sendable {
-
 
     public let scanner: Member
     public let candidate: Member

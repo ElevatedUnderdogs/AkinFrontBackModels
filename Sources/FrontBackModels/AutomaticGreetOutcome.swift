@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - How the pair's last automatic greet ended
 

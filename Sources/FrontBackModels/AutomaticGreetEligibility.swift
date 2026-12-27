@@ -1,3 +1,4 @@
+import Foundation
 
 // MARK: - Whether an automatic greet may be created
 
