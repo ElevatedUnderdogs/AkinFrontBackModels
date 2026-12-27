@@ -31,27 +31,3 @@ public struct ModerationAssessment: Codable, Hashable, Equatable {
         entries.map(\.flag.defaultTreatment).min() ?? .allow
     }
 }
-
-public struct FlagExplanation: Codable, Hashable, Equatable {
-    public let flag: ReportFlag
-    public let explanation: String
-    public let source: FlagSource
-    public let aiConfidence: Double?
-
-    public init(flag: ReportFlag, explanation: String, source: FlagSource, aiConfidence: Double?) {
-        self.flag = flag
-        self.explanation = explanation
-        self.source = source
-        self.aiConfidence = aiConfidence
-    }
-}
-
-/// Represents the source that triggered the moderation flag.
-/// Combines both manual user reports and automatic flagging (e.g. AI, heuristics)
-/// This prevents creating two nearly identical moderation models and a combinatorial
-/// explosion of join/audit logic.
-public enum FlagSource: String, Codable, CaseIterable {
-    case appleIntelligence
-    case autoServerOpenAI
-    case manualOtherUser
-}
