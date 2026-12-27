@@ -7,35 +7,6 @@
 //
 
 import Foundation
-
-public struct Context: Codable, Hashable {
-
-    public typealias RawValue = String
-
-    public let id: UUID
-    public let rawValue: String
-    public let `case`: Case
-
-    public init(id: UUID, `case`: Case) {
-        self.id = id
-        self.case = `case`
-        self.rawValue = `case`.rawValue
-    }
-
-    /// Now always succeeds (item 1.11): a user-created context carries an arbitrary raw value, so
-    /// this no longer returns nil for a raw value that is not one of the built in cases. The
-    /// initializer stays failable in signature only so existing `if let`/`guard let` call sites
-    /// keep compiling.
-    ///
-    /// The built in cases were romance and social when this was written, which is why the sentence
-    /// above used to name that pair. Business joined them in GOAL_LOOP41, and naming the SET
-    /// rather than its members is what keeps this line true the next time one is added.
-    public init?(id: UUID, rawValue: String) {
-        self.id = id
-        self.case = Case(rawValue: rawValue)
-        self.rawValue = rawValue
-    }
-
     /// A context kind. Value-backed rather than a closed enum (item 1.11): `romance` and `social`
     /// remain named statics, but any raw value is a valid case, so member-created contexts are
     /// first-class. Codable stays a bare string, exactly as the former `enum Case: String` encoded,
@@ -91,4 +62,3 @@ public struct Context: Codable, Hashable {
         /// in the app and `Handler.shippedContextCases` on the server, state their own pair.
         public static let allCases: [Case] = [.social, .business, .romance]
     }
-}
