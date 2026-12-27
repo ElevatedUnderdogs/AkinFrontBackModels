@@ -12,7 +12,7 @@ extension Question.Response.Selections.MyTheir {
 
     public enum Choice: String, CaseIterable, Codable {
         case YES
-        case NO
+        case NO  // swiftlint:disable:this identifier_name
         case empty = " "
         case NEUTRAL
 
