@@ -9,7 +9,7 @@
 import Foundation
 public struct User: Codable {
 
-    // MARK - properties
+    // MARK: - Properties
 
     public var privacy: PrivateDetails?  // Codable
     public var cloudFlareImageURL: String?
@@ -18,19 +18,19 @@ public struct User: Codable {
     public var id: UUID
     public var email: String
     public var zip: Int?
-    public var phoneNumber: Int? = nil
+    public var phoneNumber: Int?
     public var requiredQuestions: [Question] = []  // Codable
-    public var birthDate: Date? = nil
+    public var birthDate: Date?
     public var meetingSchedule: [Week.Day] = []
     public var dobString: String?
 
-    // MARk - inits
+    // MARK: - Inits
 
     public init(
         cloudFlareImageURL: String? = nil,
         firstName: String,
         lastName: String,
-        user_id: UUID,
+        user_id: UUID,  // swiftlint:disable:this identifier_name
         email: String,
         zip: Int? = nil,
         dob: String? = nil
