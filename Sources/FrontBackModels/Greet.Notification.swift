@@ -7,17 +7,6 @@
 //
 
 import Foundation
-
-public struct APNSPayload<Payload: Codable>: Codable {
-    public let payload: Payload
-    public let apnsID: UUID
-
-    public init(payload: Payload, apnsID: UUID) {
-        self.payload = payload
-        self.apnsID = apnsID
-    }
-}
-
 extension Greet {
 
     public enum Notification: Codable, Equatable, Hashable {
@@ -74,26 +63,7 @@ extension Greet {
         }
 
         // Define an enum for case types to avoid stringly-typed values
-        private enum CaseType: String, Codable, CaseIterable {
-            case getRating
-            case greet
-            case silentLocationUpdate
-            // Commented out by Scott Lydon + claude on 4/19/26:
-            // the `.voipCall` case has been extracted to the top-level
-            // `VoipCallPayload` type.  Discriminator retained here as a
-            // comment for grep-ability during the migration.
-            // case voipCall
-        }
 
-        private enum CodingKeys: String, CodingKey {
-            case caseType
-            case associatedValue
-            // Commented out by Scott Lydon + claude on 4/19/26:
-            // The `.callType` coding key was only used by the removed
-            // `.voipCall` case.  Left here as a breadcrumb for anyone
-            // grepping the migration history.
-            // case callType
-        }
 
         // Encode
         public func encode(to encoder: Encoder) throws {
@@ -111,11 +81,6 @@ extension Greet {
             case .silentLocationUpdate:
                 try container.encode(CaseType.silentLocationUpdate, forKey: .caseType)
 
-            // Commented out by Scott Lydon + claude on 4/19/26:
-            // case .voipCall(let greet, let callType):
-            //     try container.encode(CaseType.voipCall, forKey: .caseType)
-            //     try container.encode(greet, forKey: .associatedValue)
-            //     try container.encode(callType, forKey: .callType)
             }
         }
     }
