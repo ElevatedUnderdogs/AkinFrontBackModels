@@ -9,10 +9,12 @@
 import Foundation
 
 extension Question.Response {
-    
+
     public struct Selections: Codable {
+        // swiftlint:disable:next identifier_name
         public var my: MyTheir.Choice, their: MyTheir.Choice
-        
+
+        // swiftlint:disable:next identifier_name
         public init(my: MyTheir.Choice = .empty, their: MyTheir.Choice = .empty) {
             self.my = my
             self.their = their
