@@ -9,7 +9,6 @@
 import Foundation
 import Callable
 
-
 extension [GreetEvent] {
 
     func userAgreedTo(meetIn: Int, userID: UUID) -> Bool {
@@ -39,10 +38,9 @@ extension GreetEvent: Comparable {
     }
 }
 
-
 public struct Greet: Codable, Equatable, Hashable {
 
-    // MARK - properties
+    // MARK: - Properties
 
     public var thisUserID: UUID
     public var otherUser: NearbyUser
@@ -172,7 +170,6 @@ public struct Greet: Codable, Equatable, Hashable {
     }
 }
 
-typealias Minutes = Int
 extension Date {
 
     fileprivate init?(timeFromNow: Minutes) {
@@ -189,5 +186,3 @@ extension Date {
         return dateFormatter.string(from: self)
     }
 }
-
-

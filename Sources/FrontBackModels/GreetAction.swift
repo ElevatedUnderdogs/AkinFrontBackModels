@@ -10,10 +10,13 @@ import Callable
 // - reject
 // testDismissBeforeAgree // regular rejections
 // testDismissAfterAgree // Counts as a special kind of rejection... this could count against them.
-// testCloseAppAfterConfirmedMet // close app, dismiss etc. don't count as rejections after confirmed met as a rejection.. has no effect.
-// testCloseAppBeforeConfirmedMet // Maybe we need to add a closeAccepted Event where the user sees the rejected screen after swiping up to close the app?
+// testCloseAppAfterConfirmedMet // close app, dismiss etc. don't count as rejections after
+// confirmed met as a rejection.. has no effect.
+// testCloseAppBeforeConfirmedMet // Maybe we need to add a closeAccepted Event where the user sees
+// the rejected screen after swiping up to close the app?
 // testRedRejectAfterOtherWaiting // Show it didn't work out screen.
-// testRedReejctAtStartAutomatic // maybe hide greet, if one user rejects an automatic before the other user even sees it... They don't need to know they were rejected..
+// testRedReejctAtStartAutomatic // maybe hide greet, if one user rejects an automatic before the
+// other user even sees it... They don't need to know they were rejected..
 // testRedRejectAtStartOtherManual
 // Test exceededTravelTimeAllowance // not getting closer
 
@@ -22,12 +25,15 @@ public enum GreetAction: Codable, Sendable, Hashable, Equatable, ActionStringCon
 
     /// When a user taps or swipes on another user to try to meet them now.
     ///  **UI Effect:**
-    /// It can affect the alert text, instead of "We think you may want to meet", "They'd like to meet you".
+    /// It can affect the alert text, instead of "We think you may want to meet", "They'd like to
+    /// meet you".
     case manualGreetInitiated
 
     // MARK: - negotiation
-    /// The associated value represents a time from the agreement to meet that they would like to leave.
-    ///  For example, if both agree to meet in 30 minutes at 5:00PM, then both users should aim to start traveling no later than
+    /// The associated value represents a time from the agreement to meet that they would like to
+    /// leave.
+    ///  For example, if both agree to meet in 30 minutes at 5:00PM, then both users should aim to
+    /// start traveling no later than
     ///  5:30PM
     ///  **UI Effect:** May prompt a user asking if they would like to meet at an alternative time.
     case agreedToMeet(Int)
@@ -42,7 +48,8 @@ public enum GreetAction: Codable, Sendable, Hashable, Equatable, ActionStringCon
     case travelDistanceToVenue(changedTo: Double)
 
     // MARK: - Greet closers.
-    /// The current verbiage in the app ui is "dismiss" which is essentially rejecting the meetup with the other person
+    /// The current verbiage in the app ui is "dismiss" which is essentially rejecting the meetup
+    /// with the other person
     /// altogether.
     ///  **UI Effect:** Should navigate to a "sorry it didn't work out screen"
     case dismissGreet
@@ -52,7 +59,8 @@ public enum GreetAction: Codable, Sendable, Hashable, Equatable, ActionStringCon
 
     case tappedRedVoipReject
 
-    /// Maybe this shouldn't translate to a rejection... But a warning to the other user.  That they aren't getting closer, and we will keep track of that.  you can keep waiting if you'd like.
+    /// Maybe this shouldn't translate to a rejection... But a warning to the other user.  That they
+    /// aren't getting closer, and we will keep track of that.  you can keep waiting if you'd like.
     /// If you are moving in a way that the travel time is growing past a certain point/allowance,
     ///  then the greet may auto close.  When current > (start + allowance), then auto-close.
     /// - starting travel time.
