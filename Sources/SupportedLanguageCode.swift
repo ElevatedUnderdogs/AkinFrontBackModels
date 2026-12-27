@@ -1,11 +1,16 @@
+import Foundation
 
-/// An enum defining the supported base language codes with detailed documentation.
+// ISO 639-1 codes are the public API and the wire format, so the case names stay two letters.
+// swiftlint:disable identifier_name
+/// The supported base language codes, with detailed documentation.
 public enum SupportedLanguageCode: String, Codable, CaseIterable, Equatable, Hashable {
-    /// 1. English - A widely spoken language, primarily in the United States, United Kingdom, Canada, Australia, and others.
+    /// 1. English - A widely spoken language, primarily in the United States, United Kingdom,
+    /// Canada, Australia, and others.
     case en
     /// 2. French - A Romance language spoken in France, Canada (Quebec), Belgium, Switzerland, and parts of Africa.
     case fr
-    /// 3. Spanish - A Romance language dominant in Spain, Mexico, much of Latin America, and parts of the United States.
+    /// 3. Spanish - A Romance language dominant in Spain, Mexico, much of Latin America,
+    /// and parts of the United States.
     case es
     /// 4. German - A West Germanic language spoken in Germany, Austria, Switzerland, and parts of Belgium and Italy.
     case de
@@ -82,3 +87,4 @@ public enum SupportedLanguageCode: String, Codable, CaseIterable, Equatable, Has
     /// 40. Basque - A language isolate spoken in the Basque Country (Spain and France).
     case eu
 }
+// swiftlint:enable identifier_name

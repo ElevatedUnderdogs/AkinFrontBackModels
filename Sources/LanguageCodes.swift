@@ -7,8 +7,9 @@
 
 import Foundation
 
-/// An enum representing base language codes from Locale.availableIdentifiers, based on common Apple-supported languages.
-/// Note: The total number of unique base languages in Locale.availableIdentifiers may exceed this list and varies by OS version.
+/// Base language codes from Locale.availableIdentifiers, based on common Apple-supported languages.
+/// Note: the number of unique base languages in Locale.availableIdentifiers may exceed this list
+/// and varies by OS version.
 /// This enum includes 40 languages as a representative sample as of March 06, 2025.
 public enum LanguageCodeEnum: RawRepresentable, Codable, CaseIterable, Equatable, Hashable {
 
@@ -19,7 +20,8 @@ public enum LanguageCodeEnum: RawRepresentable, Codable, CaseIterable, Equatable
 
     /// Initializes a LanguageCode from a raw string value.
     /// - Parameter rawValue: A string representing a language code (e.g., "en", "fr").
-    /// - Returns: A LanguageCode instance if the rawValue matches a supported code, or an unsupported case; nil if invalid.
+    /// - Returns: A LanguageCode instance if the rawValue matches a supported code,
+    ///   or an unsupported case; nil if invalid.
     public init?(rawValue: String) {
         let trimmedValue = rawValue.lowercased()
         if let supported = SupportedLanguageCode(rawValue: trimmedValue) {
@@ -30,7 +32,6 @@ public enum LanguageCodeEnum: RawRepresentable, Codable, CaseIterable, Equatable
             return nil
         }
     }
-
 
     /// A static collection of all supported language cases.
     public static var allCases: [LanguageCodeEnum] {
