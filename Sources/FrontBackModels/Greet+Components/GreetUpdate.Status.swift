@@ -9,7 +9,7 @@
 import Foundation
 
 extension Greet.Update {
-    
+
     public enum Status: String, Codable {
         /// After both users confirmed that they met at the meeting point.
         case confirmedMet
