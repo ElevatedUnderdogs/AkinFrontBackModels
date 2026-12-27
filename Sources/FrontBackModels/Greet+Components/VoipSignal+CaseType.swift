@@ -17,8 +17,11 @@
 //
 
 import Foundation
-    private enum CaseType: String, Codable, CaseIterable {
+
+extension VoipSignal {
+    enum CaseType: String, Codable, CaseIterable {
         case offer
         case answer
         case iceCandidate
     }
+}

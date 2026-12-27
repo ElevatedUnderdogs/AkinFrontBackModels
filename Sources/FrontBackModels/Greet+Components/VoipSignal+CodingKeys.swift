@@ -17,9 +17,12 @@
 //
 
 import Foundation
-    private enum CodingKeys: String, CodingKey {
+
+extension VoipSignal {
+    enum CodingKeys: String, CodingKey {
         case caseType
         case sdp
         case sdpMLineIndex
         case sdpMid
     }
+}
