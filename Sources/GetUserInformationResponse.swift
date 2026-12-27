@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `getUserInformation` API call
 public struct GetUserInformationResponse: Codable {

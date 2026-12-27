@@ -1,3 +1,4 @@
+import Foundation
 
 public struct StandardPostResponse: Codable {
     public var success: Bool

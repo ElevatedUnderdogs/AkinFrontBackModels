@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `block(user:)` and `block(otherID:shouldBlock:)` API calls
 public struct BlockUserResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 /// Helper struct for decoding the refresh token from the body
 /// Used to request a new access token

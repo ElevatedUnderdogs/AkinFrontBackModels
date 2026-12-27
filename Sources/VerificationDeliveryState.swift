@@ -1,5 +1,6 @@
+import Foundation
 
-//public struct GeneralUser: Codable {
+// public struct GeneralUser: Codable {
 //    public let id: UUID
 //    public let name: String
 //    public let profilePictures: [String]
@@ -15,7 +16,7 @@
 //        self.profilePictures = profilePictures
 //        self.verified = verified
 //    }
-//}
+// }
 
 /// What `/verificationDeliveryState` answers.
 ///

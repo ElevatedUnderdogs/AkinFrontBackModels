@@ -1,3 +1,4 @@
+import Foundation
 
 public struct ClientGreetingSettings: Codable, Equatable, Hashable {
     public var greetedUser: GreetedUser

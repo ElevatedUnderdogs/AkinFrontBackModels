@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `login(email:password:)` API call
 public struct LoginResponse: Codable {

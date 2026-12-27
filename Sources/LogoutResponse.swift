@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `logout` API call
 public struct LogoutResponse: Codable {

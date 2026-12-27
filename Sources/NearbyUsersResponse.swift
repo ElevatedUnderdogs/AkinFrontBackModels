@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `nearbyUsers(location:)` API call
 public struct NearbyUsersResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 public struct TokenResponse: Codable, Hashable, Equatable {
     public let token: String

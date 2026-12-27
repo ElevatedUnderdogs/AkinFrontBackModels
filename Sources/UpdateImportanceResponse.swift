@@ -1,4 +1,4 @@
-
+import Foundation
 
 // Response model for `update(importance:for:questionID:)` API call
 public struct UpdateImportanceResponse: Codable {

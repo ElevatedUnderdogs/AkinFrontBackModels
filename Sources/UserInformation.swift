@@ -1,3 +1,4 @@
+import Foundation
 
 public struct UserInformation: Codable {
     public var id: UUID

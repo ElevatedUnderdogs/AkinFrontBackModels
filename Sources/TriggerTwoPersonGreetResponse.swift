@@ -1,3 +1,4 @@
+import Foundation
 
 // Assuming a response model for the commented-out `triggerTwoPersonGreet(with:and:)` URL creation function
 public struct TriggerTwoPersonGreetResponse: Codable {

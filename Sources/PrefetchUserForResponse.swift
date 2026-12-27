@@ -1,3 +1,4 @@
+import Foundation
 
 // Assuming a response model for the commented-out `prefetchUser(for:)` URL creation function
 public struct PrefetchUserForResponse: Codable {

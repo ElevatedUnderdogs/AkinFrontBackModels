@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `rate(greetid:otherUser:rating:)` API call
 public struct RateResponse: Codable {

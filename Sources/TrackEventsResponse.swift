@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `track(events:)` API call
 public struct TrackEventsResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 public struct GreetedUser: Identifiable, Codable, Equatable, Hashable {
     public let id: UUID

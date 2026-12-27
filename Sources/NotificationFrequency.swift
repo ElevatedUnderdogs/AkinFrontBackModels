@@ -1,3 +1,4 @@
+import Foundation
 
 public enum NotificationFrequency: String, CaseIterable, Identifiable, Codable, Equatable, Hashable {
     case hourly = "Hourly"

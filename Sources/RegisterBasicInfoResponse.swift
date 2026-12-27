@@ -1,3 +1,4 @@
+import Foundation
 
 // Assuming a response model for the commented-out `register(basicInfo:)` URL creation function
 public struct RegisterBasicInfoResponse: Codable {

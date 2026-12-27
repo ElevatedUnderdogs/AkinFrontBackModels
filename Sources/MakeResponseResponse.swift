@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `make(my:their:for:for:forContext:)` API call
 public struct MakeResponseResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 public struct TermsOfService: Codable, Equatable, Hashable {
     public var version: String
@@ -27,4 +28,3 @@ public struct TermsOfService: Codable, Equatable, Hashable {
         self.contactInfo = contactInfo
     }
 }
-

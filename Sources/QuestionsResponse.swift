@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `questions(search:type:page:context:required:)` API call
 public struct QuestionsResponse: Codable {

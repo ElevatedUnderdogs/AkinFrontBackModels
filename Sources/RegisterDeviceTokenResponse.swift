@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `registerDeviceToken(error:)` and `register(deviceToken:)` API calls
 public struct RegisterDeviceTokenResponse: Codable {

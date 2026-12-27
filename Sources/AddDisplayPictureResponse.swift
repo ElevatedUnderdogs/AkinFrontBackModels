@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `addDisplay()` and `uploadPic` API calls
 public struct AddDisplayPictureResponse: Codable {

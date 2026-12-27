@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `change(email:to:)` API call
 public struct ChangeEmailResponse: Codable {

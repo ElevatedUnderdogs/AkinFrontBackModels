@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `triggerTwoPersonGreet(twoIDs:)` API call
 public struct TwoPersonGreetResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `resetPassword(email:)` API call
 public struct ResetPasswordResponse: Codable {

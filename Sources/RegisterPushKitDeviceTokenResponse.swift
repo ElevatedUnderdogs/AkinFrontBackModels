@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `register(pushKitDeviceToken:)` API call
 public struct RegisterPushKitDeviceTokenResponse: Codable {

@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `update(settings:)` API call
 public struct UpdateSettingsResponse: Codable {

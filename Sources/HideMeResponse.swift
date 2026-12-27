@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `hide(me:)` API call
 public struct HideMeResponse: Codable {

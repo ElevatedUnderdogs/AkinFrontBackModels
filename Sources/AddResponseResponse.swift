@@ -1,3 +1,4 @@
+import Foundation
 
 // Response model for `add(response:questionID:)` API call
 public struct AddResponseResponse: Codable {
