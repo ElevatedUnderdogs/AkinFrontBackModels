@@ -9,7 +9,7 @@
 import Foundation
 
 extension Greet {
-    
+
     public enum Method: String, Codable, CaseIterable {
         case handShake = "Hand shake"
         case hug
@@ -17,9 +17,9 @@ extension Greet {
         case plur
         case highFive = "High Five"
         case wave
-        case hook_up = "Hook up"
+        case hook_up = "Hook up"  // swiftlint:disable:this identifier_name
         case wetWilly = "Wet Willy"
-        
+
         public var displayStr: String {
             switch self {
             case .hug: return "Hug 🤗"
