@@ -15,4 +15,3 @@ public struct ClosedDueToViewedTimeLapse {
         self.date = date
     }
 }
-
