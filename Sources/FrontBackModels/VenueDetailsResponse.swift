@@ -1,7 +1,7 @@
+import Foundation
 
 /// One place, as Google's Place Details returns it.
 public struct VenueDetailsResponse: Codable, Hashable, Sendable {
-
 
     public let id: String?
     public let displayName: DisplayName?

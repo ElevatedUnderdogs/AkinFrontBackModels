@@ -1,7 +1,9 @@
+import Foundation
 
 // MARK: - Venue Wallet pass
 
-/// What the App Clip's "Add to Apple Wallet" button sends to get a signed pass for one venue's code.
+/// What the App Clip's "Add to Apple Wallet" button sends to get a signed pass
+/// for one venue's code.
 /// - Parameters:
 ///   - venueName: The venue's name, printed on the pass.
 ///   - referralURL: The code's https join link, which the pass's QR code opens.

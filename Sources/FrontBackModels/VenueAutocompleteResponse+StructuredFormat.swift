@@ -1,3 +1,6 @@
+import Foundation
+
+extension VenueAutocompleteResponse {
     public struct StructuredFormat: Codable, Hashable, Sendable {
         public let mainText: TextBlock
         public let secondaryText: TextBlock?
@@ -7,3 +10,4 @@
             self.secondaryText = secondaryText
         }
     }
+}

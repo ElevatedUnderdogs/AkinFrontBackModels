@@ -1,3 +1,6 @@
+import Foundation
+
+extension VenueDetailsResponse {
     public struct Location: Codable, Hashable, Sendable {
         public let latitude: Double
         public let longitude: Double
@@ -7,3 +10,4 @@
             self.longitude = longitude
         }
     }
+}

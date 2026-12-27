@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// POST because the place identifier travels in the body.
 public typealias VenueDetailsRequest = Request<VenueDetailsPayload, VenueDetailsResponse>

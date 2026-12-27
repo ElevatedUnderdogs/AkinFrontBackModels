@@ -1,7 +1,9 @@
+import Foundation
 
 // MARK: - Venue logo
 
-/// Asks for a venue's logo. Send the Google place identifier when the code carries one; otherwise send
+/// Asks for a venue's logo. Send the Google place identifier when the code carries one;
+/// otherwise send
 /// the venue name with a latitude and longitude so the server can find the place itself.
 /// - Parameters:
 ///   - placeId: Google's place identifier, without the `places/` prefix.

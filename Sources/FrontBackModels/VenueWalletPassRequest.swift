@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// `POST /api/venues/walletPass` answers with the signed `.pkpass` bytes, not JSON.
 public typealias VenueWalletPassRequest = Request<VenueWalletPassPayload, Data>

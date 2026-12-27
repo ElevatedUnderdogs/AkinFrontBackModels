@@ -1,3 +1,4 @@
+import Foundation
 
 /// - Parameters:
 ///   - logoUrl: An https address for the image, or nil when none was found.

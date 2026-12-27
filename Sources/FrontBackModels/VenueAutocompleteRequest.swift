@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 public typealias VenueAutocompleteRequest = Request<VenueAutocompletePayload, VenueAutocompleteResponse>
 extension VenueAutocompleteRequest {

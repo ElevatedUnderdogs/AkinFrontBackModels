@@ -1,8 +1,11 @@
+import Foundation
+import StrongContractClient
 
 // MARK: - Venue logo image
 
-/// `GET /venueLogoImage/<id>` answers with the stored logo image, with its own content type. The address
-/// comes back from `venueLogo` in `VenueLogoResponse.logoUrl`; the client reads the `id` off its last path
+/// `GET /venueLogoImage/<id>` answers with the stored logo image, with its own content type.
+/// The address comes back from `venueLogo` in `VenueLogoResponse.logoUrl`; the client reads
+/// the `id` off its last path
 /// component and asks for it with `venueLogoImage(id:)`.
 ///
 /// Exception to the POST-body rule: this stays a GET URL, the one `VenueLogoResponse.logoUrl`

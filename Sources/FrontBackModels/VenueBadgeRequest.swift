@@ -1,3 +1,5 @@
+import Foundation
+import StrongContractClient
 
 /// `GET /venueBadges/badge-light.svg` and `badge-dark.svg`: the image a venue's website embeds.
 /// The server serves them as static files, so these contracts name the paths both sides agree on.

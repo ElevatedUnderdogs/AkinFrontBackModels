@@ -1,3 +1,4 @@
+import Foundation
 
 /// Where a venue logo address came from.
 public enum VenueLogoSource: String, Codable, Hashable, Sendable {

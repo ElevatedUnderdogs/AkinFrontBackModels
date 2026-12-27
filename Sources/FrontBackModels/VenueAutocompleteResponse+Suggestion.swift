@@ -1,3 +1,6 @@
+import Foundation
+
+extension VenueAutocompleteResponse {
     public struct Suggestion: Codable, Hashable, Sendable {
         public let placePrediction: PlacePrediction?
 
@@ -5,3 +8,4 @@
             self.placePrediction = placePrediction
         }
     }
+}
