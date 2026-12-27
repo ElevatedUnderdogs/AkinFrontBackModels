@@ -9,7 +9,8 @@
 import Foundation
 
 /// Flags for reporting inappropriate content.
-/// Each case maps to a content category, and may influence moderation behavior (e.g. shadow banning, blurring, or filtering).
+/// Each case maps to a content category, and may influence moderation behavior
+/// (e.g. shadow banning, blurring, or filtering).
 public enum ReportFlag: String, Codable, CaseIterable, Hashable {
 
     // 🚫 Illegal or severely harmful content (triggers shadow ban)
@@ -21,13 +22,13 @@ public enum ReportFlag: String, Codable, CaseIterable, Hashable {
     case hateSpeech
     case graphicViolence
 
-    /// 1.1.4 Overtly sexual or pornographic material, defined by Webster’s Dictionary as “explicit descriptions or displays of sexual organs or activities intended to stimulate erotic rather than aesthetic or emotional feelings,” is not allowed on the App Store.
+    /// 1.1.4 Overtly sexual or pornographic material, defined by Webster’s Dictionary as
+    /// “explicit descriptions or displays of sexual organs or activities intended to stimulate
+    /// erotic rather than aesthetic or emotional feelings,” is not allowed on the App Store.
     case explicitSexualContent
     case sexual
     case selfHarmPromotion
     case harmfulMisinformation
-
-    // TODO: profanity, vulgarity,
 
     // ⚙️ Community moderation (soft filter or deprioritized)
     case spam
@@ -248,4 +249,3 @@ extension Array where Element == ReportFlag {
         )
     }
 }
-
