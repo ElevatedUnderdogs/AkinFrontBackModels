@@ -1,3 +1,6 @@
+import Foundation
+import StrongContractClient
+
 public typealias FreezeNearbyUserRequest = Request<FreezeNearbyUserPayload, FreezeNearbyUserResponse>
 
 extension FreezeNearbyUserRequest {

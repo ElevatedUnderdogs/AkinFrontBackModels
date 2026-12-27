@@ -1,3 +1,6 @@
+import Foundation
+import StrongContractClient
+
 public typealias ChooseForMeRequest = Request<ChooseForMePayload, ChooseForMeResponse>
 
 extension ChooseForMeRequest {

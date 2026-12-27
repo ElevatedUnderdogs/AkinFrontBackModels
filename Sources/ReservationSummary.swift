@@ -1,3 +1,5 @@
+import Foundation
+
 /// The caller's whole reservation book, for the surface that lists what they
 /// are waiting on and lets them let one go.
 public struct ReservationSummary: Codable, Hashable, Equatable, Sendable {

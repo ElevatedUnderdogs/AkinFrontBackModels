@@ -1,3 +1,5 @@
+import Foundation
+
 /// What actually happened to a freeze request. A refusal is a normal outcome
 /// here, not an error, because every refusal has its own thing to say to the
 /// user and an HTTP error code cannot carry the remaining allowance back.

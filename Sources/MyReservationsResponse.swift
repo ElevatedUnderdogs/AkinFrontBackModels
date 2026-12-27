@@ -1,3 +1,5 @@
+import Foundation
+
 public struct MyReservationsResponse: Codable, Hashable, Equatable, Sendable {
 
     public let reservations: [ReservationSummary]

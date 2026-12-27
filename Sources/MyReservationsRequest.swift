@@ -1,3 +1,6 @@
+import Foundation
+import StrongContractClient
+
 public typealias MyReservationsRequest = Request<Empty, MyReservationsResponse>
 
 extension MyReservationsRequest {

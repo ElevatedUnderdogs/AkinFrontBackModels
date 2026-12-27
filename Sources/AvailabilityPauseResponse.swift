@@ -1,3 +1,5 @@
+import Foundation
+
 public struct AvailabilityPauseResponse: Codable, Hashable, Equatable, Sendable {
 
     /// The caller's status after the change.

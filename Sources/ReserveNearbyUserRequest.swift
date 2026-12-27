@@ -1,3 +1,6 @@
+import Foundation
+import StrongContractClient
+
 public typealias ReserveNearbyUserRequest = Request<ReserveNearbyUserPayload, ReserveNearbyUserResponse>
 
 extension ReserveNearbyUserRequest {

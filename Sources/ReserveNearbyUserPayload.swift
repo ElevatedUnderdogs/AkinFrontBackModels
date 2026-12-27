@@ -1,3 +1,5 @@
+import Foundation
+
 /// Join or leave the queue of people waiting to meet one member.
 public struct ReserveNearbyUserPayload: Codable, Hashable, Equatable, Sendable {
 

@@ -1,3 +1,5 @@
+import Foundation
+
 public struct ChooseForMePayload: Codable, Hashable, Equatable, Sendable {
 
     /// The caller's position at the moment they tapped. The server measures

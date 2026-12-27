@@ -1,3 +1,5 @@
+import Foundation
+
 public enum ReserveOutcome: String, Codable, CaseIterable, Hashable, Sendable {
 
     /// The caller is now in the queue. Their place is in `interaction`.

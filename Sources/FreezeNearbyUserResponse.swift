@@ -1,3 +1,5 @@
+import Foundation
+
 public struct FreezeNearbyUserResponse: Codable, Hashable, Equatable, Sendable {
 
     public let targetUserID: UUID

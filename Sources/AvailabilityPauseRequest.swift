@@ -1,3 +1,6 @@
+import Foundation
+import StrongContractClient
+
 public typealias AvailabilityPauseRequest = Request<AvailabilityPausePayload, AvailabilityPauseResponse>
 
 extension AvailabilityPauseRequest {

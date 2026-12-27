@@ -1,3 +1,5 @@
+import Foundation
+
 /// Raise or clear the caller's own availability pause, the status that tells
 /// everyone else "I am busy, do not send me a new meet up yet".
 public struct AvailabilityPausePayload: Codable, Hashable, Equatable, Sendable {

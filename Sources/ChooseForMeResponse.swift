@@ -1,3 +1,5 @@
+import Foundation
+
 /// Deliberately NOT `Sendable`, unlike its siblings in this file.
 ///
 /// It carries a `NearbyUser`, which reaches `ImageMetadata` and from there

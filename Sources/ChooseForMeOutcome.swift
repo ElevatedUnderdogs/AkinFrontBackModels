@@ -1,3 +1,5 @@
+import Foundation
+
 public enum ChooseForMeOutcome: String, Codable, CaseIterable, Hashable, Sendable {
 
     /// A candidate was chosen. `chosen` carries them.
