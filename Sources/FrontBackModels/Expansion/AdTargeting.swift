@@ -1,3 +1,5 @@
+import Foundation
+
 /// Who a campaign wants to reach, expressed as a profile shape and answer set, never as identities.
 public struct AdTargeting: Codable, Hashable {
     public let questionIDs: [UUID]

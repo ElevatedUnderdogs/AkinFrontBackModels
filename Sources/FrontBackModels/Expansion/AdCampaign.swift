@@ -1,3 +1,5 @@
+import Foundation
+
 /// A campaign: its creatives, its targeting, and its placement. The campaign id is a campaign id,
 /// never a member id.
 public struct AdCampaign: Codable, Hashable, Identifiable {
