@@ -9,12 +9,12 @@
 import Foundation
 
 extension Question.SaveAttemptServerResponse {
-    
+
     public enum ServerError: String, Error, Codable {
         case incorrectFormatServerError
         case repeatQuestion
         case unknownError
-        
+
         public var explanation: String {
             switch self {
             case .incorrectFormatServerError:
