@@ -38,4 +38,14 @@ public enum VenueAskOutcome: String, Codable, Sendable, Hashable, CaseIterable {
 
     /// The customer dismissed the card without introducing anything.
     case skipped
+
+    /// None of the fixed answers fit, so the customer described what the staff
+    /// said in their own words, carried in ``VenueOutcomeReport/note``.
+    ///
+    /// On its own this says nothing certain about the venue, so the awareness
+    /// state and the cooldown treat it like ``noChance`` until the server has
+    /// read the note. The server reads the words (a free sentiment pass first, a
+    /// cheap model only when that pass is unsure) and may then time the next
+    /// introduction as if the answer had been ``receptive`` or ``notReceptive``.
+    case other
 }

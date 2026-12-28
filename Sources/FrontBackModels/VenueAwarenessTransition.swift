@@ -206,6 +206,11 @@ public enum VenueAwarenessTransition {
             // The customer chose not to introduce it. Same reasoning as noChance:
             // the card was shown, so the budget is spent, but the venue is no wiser.
             return current == .unaware ? .pitched : current
+
+        case .other:
+            // Free text the server has not read yet says nothing certain about what
+            // the venue knows, so this moves exactly as far as noChance does.
+            return current == .unaware ? .pitched : current
         }
     }
 }

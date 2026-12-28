@@ -19,15 +19,36 @@ public struct VenueOutcomeReport: Codable, Equatable, Sendable {
     /// in 5.3 needs to know which one arrived.
     public let source: Source
 
+    /// What the customer wrote when they chose ``VenueAskOutcome/other``, in
+    /// their own words. Nil for every other outcome.
+    ///
+    /// Optional so a payload from a client that predates the field still decodes,
+    /// and so this client still decodes on a server that predates it.
+    public let note: String?
+
+    /// The longest note the client offers and the server keeps.
+    public static let noteCharacterLimit: Int = 500
+
     public init(
         greetIdentifier: UUID,
         clientCorrelationIdentifier: String,
         outcome: VenueAskOutcome,
-        source: Source
+        source: Source,
+        note: String? = nil
     ) {
         self.greetIdentifier = greetIdentifier
         self.clientCorrelationIdentifier = clientCorrelationIdentifier
         self.outcome = outcome
         self.source = source
+        self.note = note
+    }
+
+    /// The note trimmed of surrounding whitespace and cut to
+    /// ``noteCharacterLimit``, or nil when nothing is left.
+    public var normalizedNote: String? {
+        guard let note else { return nil }
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.isEmpty == false else { return nil }
+        return String(trimmed.prefix(Self.noteCharacterLimit))
     }
 }
