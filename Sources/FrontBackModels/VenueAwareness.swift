@@ -265,6 +265,11 @@ public enum VenueAwarenessTransition {
             // The customer chose not to introduce it. Same reasoning as noChance:
             // the card was shown, so the budget is spent, but the venue is no wiser.
             return current == .unaware ? .pitched : current
+
+        case .other:
+            // Free text the server has not read yet says nothing certain about what
+            // the venue knows, so this moves exactly as far as noChance does.
+            return current == .unaware ? .pitched : current
         }
     }
 }
@@ -307,6 +312,16 @@ public enum VenueAskOutcome: String, Codable, Sendable, Hashable, CaseIterable {
 
     /// The customer dismissed the card without introducing anything.
     case skipped
+
+    /// None of the fixed answers fit, so the customer described what the staff
+    /// said in their own words, carried in ``VenueOutcomeReport/note``.
+    ///
+    /// On its own this says nothing certain about the venue, so the awareness
+    /// state and the cooldown treat it like ``noChance`` until the server has
+    /// read the note. The server reads the words (a free sentiment pass first, a
+    /// cheap model only when that pass is unsure) and may then time the next
+    /// introduction as if the answer had been ``receptive`` or ``notReceptive``.
+    case other
 }
 
 /// The name this type used to carry.
@@ -667,6 +682,9 @@ public enum VenueCooldownPolicy {
         case .skipped:
             freeze = conservativeFreeze
             outcomeSentence = "The last customer chose not to introduce it"
+        case .other:
+            freeze = conservativeFreeze
+            outcomeSentence = "The last customer described how it went in their own words"
         }
 
         guard let lastPitchAt = context.lastPitchAt else {
@@ -1011,16 +1029,37 @@ public struct VenueOutcomeReport: Codable, Equatable, Sendable {
         case ratingScreen
     }
 
+    /// What the customer wrote when they chose ``VenueAskOutcome/other``, in
+    /// their own words. Nil for every other outcome.
+    ///
+    /// Optional so a payload from a client that predates the field still decodes,
+    /// and so this client still decodes on a server that predates it.
+    public let note: String?
+
+    /// The longest note the client offers and the server keeps.
+    public static let noteCharacterLimit: Int = 500
+
     public init(
         greetIdentifier: UUID,
         clientCorrelationIdentifier: String,
         outcome: VenueAskOutcome,
-        source: Source
+        source: Source,
+        note: String? = nil
     ) {
         self.greetIdentifier = greetIdentifier
         self.clientCorrelationIdentifier = clientCorrelationIdentifier
         self.outcome = outcome
         self.source = source
+        self.note = note
+    }
+
+    /// The note trimmed of surrounding whitespace and cut to
+    /// ``noteCharacterLimit``, or nil when nothing is left.
+    public var normalizedNote: String? {
+        guard let note else { return nil }
+        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.isEmpty == false else { return nil }
+        return String(trimmed.prefix(Self.noteCharacterLimit))
     }
 }
 
@@ -1601,7 +1640,7 @@ public enum VenueAwarenessFold {
         switch row.outcome {
         case .receptive, .alreadyKnew:
             return (.aware, row.spokeAt, row.source == .venueBranch)
-        case .notReceptive, .staffRude, .noChance, .skipped, .none:
+        case .notReceptive, .staffRude, .noChance, .skipped, .other, .none:
             return nil
         }
     }
