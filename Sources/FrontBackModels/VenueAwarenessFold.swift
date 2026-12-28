@@ -58,7 +58,7 @@ public enum VenueAwarenessFold {
                 instant: row.spokeAt,
                 isVenuesOwnWord: row.source == .venueBranch
             )
-        case .notReceptive, .staffRude, .noChance, .skipped, .none:
+        case .notReceptive, .staffRude, .noChance, .skipped, .other, .none:
             return nil
         }
     }

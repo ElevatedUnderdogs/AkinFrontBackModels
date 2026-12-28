@@ -195,6 +195,9 @@ public enum VenueCooldownPolicy {
         case .skipped:
             freeze = conservativeFreeze
             outcomeSentence = "The last customer chose not to introduce it"
+        case .other:
+            freeze = conservativeFreeze
+            outcomeSentence = "The last customer described how it went in their own words"
         }
 
         guard let lastPitchAt = context.lastPitchAt else {
