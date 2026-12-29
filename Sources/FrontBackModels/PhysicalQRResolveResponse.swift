@@ -15,6 +15,9 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
     /// Whether the signed-in account that asked may move this code: an admin, or the person who assigned it.
     /// `nil` when the request carried no account, or from a server that predates the flag.
     public let canMove: Bool?
+    /// Whether the signed-in account may remove this code from its venue (unassign): an admin, or the person
+    /// who assigned it. `nil` from a server that predates the flag; callers then fall back to `canMove`.
+    public let canUnassign: Bool?
 
     public init(
         code: String,
@@ -26,7 +29,8 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         advertInstanceID: String?,
         referrerName: String?,
         materialNote: String? = nil,
-        canMove: Bool? = nil
+        canMove: Bool? = nil,
+        canUnassign: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -38,6 +42,7 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         self.referrerName = referrerName
         self.materialNote = materialNote
         self.canMove = canMove
+        self.canUnassign = canUnassign
     }
 
     /// A code the inventory does not know.
