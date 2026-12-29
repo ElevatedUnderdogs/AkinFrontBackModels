@@ -52,6 +52,11 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
     public let venueName: String?
     public let advertInstanceID: String?
     public let referrerName: String?
+    /// The person's own words for the material, when `materialType` is `other`. `nil` otherwise or from older servers.
+    public let materialNote: String?
+    /// Whether the signed-in account that asked may move this code: an admin, or the person who assigned it.
+    /// `nil` when the request carried no account, or from a server that predates the flag.
+    public let canMove: Bool?
 
     public init(
         code: String,
@@ -61,7 +66,9 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         venueInternalID: String?,
         venueName: String?,
         advertInstanceID: String?,
-        referrerName: String?
+        referrerName: String?,
+        materialNote: String? = nil,
+        canMove: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -71,6 +78,8 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         self.venueName = venueName
         self.advertInstanceID = advertInstanceID
         self.referrerName = referrerName
+        self.materialNote = materialNote
+        self.canMove = canMove
     }
 
     /// A code the inventory does not know.
@@ -83,7 +92,9 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
             venueInternalID: nil,
             venueName: nil,
             advertInstanceID: nil,
-            referrerName: nil
+            referrerName: nil,
+            materialNote: nil,
+            canMove: nil
         )
     }
 
@@ -101,7 +112,9 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
             venueInternalID: nil,
             venueName: nil,
             advertInstanceID: nil,
-            referrerName: nil
+            referrerName: nil,
+            materialNote: nil,
+            canMove: nil
         )
     }
 }
@@ -253,6 +266,11 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
     public let advertInstanceID: UUID?
     public let assignedAt: Date?
     public let scanCount: Int
+    /// The person's own words for the material, when `materialType` is `other`. `nil` otherwise or from older servers.
+    public let materialNote: String?
+    /// Whether the signed-in account may move this code: an admin, or the person who assigned it.
+    /// `nil` from a server that predates the flag; callers then fall back to the account's `canReassign`.
+    public let canMove: Bool?
 
     public init(
         code: String,
@@ -262,7 +280,9 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         venueName: String?,
         advertInstanceID: UUID?,
         assignedAt: Date?,
-        scanCount: Int
+        scanCount: Int,
+        materialNote: String? = nil,
+        canMove: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -272,6 +292,8 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         self.advertInstanceID = advertInstanceID
         self.assignedAt = assignedAt
         self.scanCount = scanCount
+        self.materialNote = materialNote
+        self.canMove = canMove
     }
 }
 
@@ -292,6 +314,9 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
     public let latitude: Double?
     public let longitude: Double?
     public let confirmReassign: Bool?
+    /// The person's own words for the material, used only when `materialType` is `other`.
+    /// Added after the other fields; a body without it decodes with `nil`.
+    public let materialNote: String?
 
     public init(
         code: String,
@@ -299,7 +324,8 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
         materialType: String?,
         latitude: Double?,
         longitude: Double?,
-        confirmReassign: Bool?
+        confirmReassign: Bool?,
+        materialNote: String? = nil
     ) {
         self.code = code
         self.venueInternalID = venueInternalID
@@ -307,6 +333,7 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
         self.latitude = latitude
         self.longitude = longitude
         self.confirmReassign = confirmReassign
+        self.materialNote = materialNote
     }
 }
 
@@ -320,6 +347,8 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
     public let venueName: String
     public let advertInstanceID: UUID
     public let alreadyAssignedToSameVenue: Bool
+    /// The person's own words for the material, when `materialType` is `other`. `nil` otherwise or from older servers.
+    public let materialNote: String?
 
     public init(
         code: String,
@@ -329,7 +358,8 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
         venueGooglePlaceID: String,
         venueName: String,
         advertInstanceID: UUID,
-        alreadyAssignedToSameVenue: Bool
+        alreadyAssignedToSameVenue: Bool,
+        materialNote: String? = nil
     ) {
         self.code = code
         self.status = status
@@ -339,6 +369,7 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
         self.venueName = venueName
         self.advertInstanceID = advertInstanceID
         self.alreadyAssignedToSameVenue = alreadyAssignedToSameVenue
+        self.materialNote = materialNote
     }
 }
 
@@ -349,19 +380,24 @@ public struct PhysicalQRAssignConflictResponse: Codable, Sendable, Equatable, Ha
     public let existingVenueID: UUID
     public let existingVenueName: String
     public let assignedAt: Date?
+    /// Whether the signed-in account may move this code here: an admin, or the person who assigned it.
+    /// `nil` from a server that predates the flag; callers then fall back to the account's `canReassign`.
+    public let canMove: Bool?
 
     public init(
         error: Bool,
         reason: String,
         existingVenueID: UUID,
         existingVenueName: String,
-        assignedAt: Date?
+        assignedAt: Date?,
+        canMove: Bool? = nil
     ) {
         self.error = error
         self.reason = reason
         self.existingVenueID = existingVenueID
         self.existingVenueName = existingVenueName
         self.assignedAt = assignedAt
+        self.canMove = canMove
     }
 }
 
