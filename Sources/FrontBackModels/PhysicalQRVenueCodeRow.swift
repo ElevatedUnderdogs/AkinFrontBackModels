@@ -15,6 +15,9 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
     /// Whether the signed-in account may move this code: an admin, or the person who assigned it.
     /// `nil` from a server that predates the flag; callers then fall back to the account's `canReassign`.
     public let canMove: Bool?
+    /// Whether the signed-in account may remove this code from its venue (unassign): an admin, or the person
+    /// who assigned it. `nil` from a server that predates the flag; callers then fall back to `canMove`.
+    public let canUnassign: Bool?
 
     public init(
         code: String,
@@ -26,7 +29,8 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         assignedAt: Date?,
         scanCount: Int,
         materialNote: String? = nil,
-        canMove: Bool? = nil
+        canMove: Bool? = nil,
+        canUnassign: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -38,5 +42,6 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         self.scanCount = scanCount
         self.materialNote = materialNote
         self.canMove = canMove
+        self.canUnassign = canUnassign
     }
 }
