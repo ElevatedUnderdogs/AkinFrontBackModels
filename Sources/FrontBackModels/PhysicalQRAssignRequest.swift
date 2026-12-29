@@ -8,6 +8,9 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
     public let latitude: Double?
     public let longitude: Double?
     public let confirmReassign: Bool?
+    /// The person's own words for the material, used only when `materialType` is `other`.
+    /// Added after the other fields; a body without it decodes with `nil`.
+    public let materialNote: String?
 
     public init(
         code: String,
@@ -15,7 +18,8 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
         materialType: String?,
         latitude: Double?,
         longitude: Double?,
-        confirmReassign: Bool?
+        confirmReassign: Bool?,
+        materialNote: String? = nil
     ) {
         self.code = code
         self.venueInternalID = venueInternalID
@@ -23,5 +27,6 @@ public struct PhysicalQRAssignRequest: Codable, Sendable, Equatable, Hashable {
         self.latitude = latitude
         self.longitude = longitude
         self.confirmReassign = confirmReassign
+        self.materialNote = materialNote
     }
 }

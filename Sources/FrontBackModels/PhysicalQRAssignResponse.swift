@@ -10,6 +10,8 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
     public let venueName: String
     public let advertInstanceID: UUID
     public let alreadyAssignedToSameVenue: Bool
+    /// The person's own words for the material, when `materialType` is `other`. `nil` otherwise or from older servers.
+    public let materialNote: String?
 
     public init(
         code: String,
@@ -19,7 +21,8 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
         venueGooglePlaceID: String,
         venueName: String,
         advertInstanceID: UUID,
-        alreadyAssignedToSameVenue: Bool
+        alreadyAssignedToSameVenue: Bool,
+        materialNote: String? = nil
     ) {
         self.code = code
         self.status = status
@@ -29,5 +32,6 @@ public struct PhysicalQRAssignResponse: Codable, Sendable, Equatable, Hashable {
         self.venueName = venueName
         self.advertInstanceID = advertInstanceID
         self.alreadyAssignedToSameVenue = alreadyAssignedToSameVenue
+        self.materialNote = materialNote
     }
 }

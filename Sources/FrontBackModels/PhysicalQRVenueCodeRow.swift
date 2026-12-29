@@ -10,6 +10,11 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
     public let advertInstanceID: UUID?
     public let assignedAt: Date?
     public let scanCount: Int
+    /// The person's own words for the material, when `materialType` is `other`. `nil` otherwise or from older servers.
+    public let materialNote: String?
+    /// Whether the signed-in account may move this code: an admin, or the person who assigned it.
+    /// `nil` from a server that predates the flag; callers then fall back to the account's `canReassign`.
+    public let canMove: Bool?
 
     public init(
         code: String,
@@ -19,7 +24,9 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         venueName: String?,
         advertInstanceID: UUID?,
         assignedAt: Date?,
-        scanCount: Int
+        scanCount: Int,
+        materialNote: String? = nil,
+        canMove: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -29,5 +36,7 @@ public struct PhysicalQRVenueCodeRow: Codable, Sendable, Equatable, Hashable {
         self.advertInstanceID = advertInstanceID
         self.assignedAt = assignedAt
         self.scanCount = scanCount
+        self.materialNote = materialNote
+        self.canMove = canMove
     }
 }
