@@ -18,6 +18,13 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
     /// Whether the signed-in account may remove this code from its venue (unassign): an admin, or the person
     /// who assigned it. `nil` from a server that predates the flag; callers then fall back to `canMove`.
     public let canUnassign: Bool?
+    /// When the current placement was made. `nil` when the code is not placed, or from an older server.
+    public let assignedAt: Date?
+    /// The placed venue's street address. `nil` when the code is not placed, or from an older server.
+    public let venueAddress: String?
+    /// Whether the signed-in account that asked made the current placement. `nil` when the request carried
+    /// no account, or from an older server. Never names another account.
+    public let assignedByViewer: Bool?
 
     public init(
         code: String,
@@ -30,7 +37,10 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         referrerName: String?,
         materialNote: String? = nil,
         canMove: Bool? = nil,
-        canUnassign: Bool? = nil
+        canUnassign: Bool? = nil,
+        assignedAt: Date? = nil,
+        venueAddress: String? = nil,
+        assignedByViewer: Bool? = nil
     ) {
         self.code = code
         self.status = status
@@ -43,6 +53,9 @@ public struct PhysicalQRResolveResponse: Codable, Sendable, Equatable, Hashable 
         self.materialNote = materialNote
         self.canMove = canMove
         self.canUnassign = canUnassign
+        self.assignedAt = assignedAt
+        self.venueAddress = venueAddress
+        self.assignedByViewer = assignedByViewer
     }
 
     /// A code the inventory does not know.
