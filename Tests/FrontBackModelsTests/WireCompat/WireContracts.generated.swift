@@ -98,6 +98,7 @@ extension WireContract {
         WireContract(PhysicalQRResolveRequest.physicalQRResolve),
         WireContract(PhysicalQRRevokeRequestContract.physicalQRRevoke),
         WireContract(PhysicalQRUnassignRequestContract.physicalQRUnassign),
+        WireContract(PhysicalQRUpdateMaterialRequestContract.physicalQRUpdateMaterial),
         WireContract(PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue),
         WireContract(PhysicalQRVenueCodesRequest.physicalQRVenueCodes),
         WireContract(ProfilePictureRequest.profileImage),
