@@ -121,4 +121,20 @@ final class PublicLinkTests: XCTestCase {
         let decoded = try JSONDecoder().decode(VenueEligibilityResponse.self, from: data)
         XCTAssertEqual(decoded.staffScanToken, expectedToken)
     }
+
+    func testQuickFavorRoleKindsShareTheTokenAndNameTheAudience() {
+        let token = "STK9876543"
+        let management = PublicLink(kind: .quickFavorScan(for: .ownerOrManager), code: token)
+        let staff = PublicLink(kind: .quickFavorScan(for: .counterStaff), code: token)
+        // literal-ok: canonical production URL format specification
+        XCTAssertEqual(management?.url().absoluteString, "https://mapmates.co/m/STK9876543")
+        // literal-ok: canonical production URL format specification
+        XCTAssertEqual(staff?.url().absoluteString, "https://mapmates.co/s/STK9876543")
+        XCTAssertEqual(PublicLink(url: management!.url())?.kind.quickFavorAudience, .ownerOrManager)
+        XCTAssertEqual(PublicLink(url: staff!.url())?.kind.quickFavorAudience, .counterStaff)
+        XCTAssertTrue(PublicLinkKind.management.isQuickFavorScan)
+        XCTAssertTrue(PublicLinkKind.staff.isQuickFavorScan)
+        XCTAssertFalse(PublicLinkKind.venue.isQuickFavorScan)
+        XCTAssertNil(PublicLinkKind.sticker.quickFavorAudience)
+    }
 }
