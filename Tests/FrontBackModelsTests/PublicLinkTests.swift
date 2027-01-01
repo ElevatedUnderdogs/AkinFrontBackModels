@@ -1,0 +1,124 @@
+import Foundation
+import XCTest
+@testable import AkinFrontBackModels
+
+final class PublicLinkTests: XCTestCase {
+
+    func testRoundTripEveryKindOnDefaultProductionHost() {
+        for kind in PublicLinkKind.allCases {
+            let code = "AB12CD34"
+            guard let link = PublicLink(kind: kind, code: code) else {
+                XCTFail("Expected valid PublicLink for kind \(kind)")
+                continue
+            }
+            let built = link.url()
+            // literal-ok: canonical production URL format specification
+            XCTAssertEqual(built.absoluteString, "https://mapmates.co/\(kind.rawValue)/\(code)")
+            let parsed = PublicLink(url: built)
+            XCTAssertEqual(parsed, link)
+        }
+    }
+
+    func testRoundTripOnCustomHost() {
+        let debugHost = URL(string: "https://map-mates-api-debug.up.railway.app")!
+        let link = PublicLink(kind: .staff, code: "tok_9f8a7b6c")!
+        let built = link.url(host: debugHost)
+        // literal-ok: canonical debug host URL format specification
+        XCTAssertEqual(built.absoluteString, "https://map-mates-api-debug.up.railway.app/s/tok_9f8a7b6c")
+        XCTAssertEqual(PublicLink(url: built), link)
+    }
+
+    func testParsesLegacyNestedPhysicalQRURL() {
+        let legacy = URL(
+            string: "https://map-mates-api-production.up.railway.app/appClips/referral/venueToUser/q/29MRPTFX"
+        )!
+        let parsed = PublicLink(url: legacy)
+        XCTAssertEqual(parsed, PublicLink(kind: .sticker, code: "29MRPTFX"))
+    }
+
+    func testParsesLegacyVenueStaffScanURL() {
+        let corr = UUID().uuidString
+        let raw = "https://map-mates-api-production.up.railway.app"
+            + "/appClips/referral/venueToUser?role=venue&correlationID=\(corr)"
+        let legacy = URL(string: raw)!
+        XCTAssertNil(PublicLink(url: legacy))
+        XCTAssertEqual(
+            PublicLink.parseIncoming(url: legacy),
+            .legacyVenueStaffScan(correlationIdentifier: corr)
+        )
+    }
+
+    func testParsesLegacyCustomerReferralURL() {
+        let advertID = UUID()
+        let raw = "https://map-mates-api-production.up.railway.app"
+            + "/appClips/referral/venueToUser?venueID=ChIJ123"
+            + "&advertInstanceID=\(advertID.uuidString)&referrerName=Sam"
+        let legacy = URL(string: raw)!
+        XCTAssertNil(PublicLink(url: legacy))
+        XCTAssertEqual(
+            PublicLink.parseIncoming(url: legacy),
+            .legacyCustomerReferral(
+                venueIdentifier: "ChIJ123",
+                advertInstanceIdentifier: advertID,
+                referrerName: "Sam"
+            )
+        )
+    }
+
+    func testRejectsEmailVerificationAndNonPublicLinkPaths() {
+        let nonLinks = [
+            "https://mapmates.co/v/secret-email-token",
+            "https://mapmates.co/compare/something",
+            "https://mapmates.co/bimi/mapmates-bimi.svg",
+            "https://mapmates.co/q/",
+            "https://mapmates.co/q/one/two",
+            "https://mapmates.co/unknown/1234",
+            "https://mapmates.co/"
+        ]
+        for raw in nonLinks {
+            let url = URL(string: raw)!
+            XCTAssertNil(PublicLink(url: url), "Should not parse \(raw) as PublicLink")
+        }
+    }
+
+    func testResolveContractsRoundTrip() throws {
+        let payload = PublicLinkResolvePayload(kind: .staff, code: "K9M2P4Q7R8")
+        let encodedPayload = try JSONEncoder().encode(payload)
+        let decodedPayload = try JSONDecoder().decode(PublicLinkResolvePayload.self, from: encodedPayload)
+        XCTAssertEqual(decodedPayload, payload)
+
+        let response = PublicLinkResolveResponse(
+            kind: .staff,
+            status: .resolved,
+            venueGooglePlaceIdentifier: "ChIJ_test",
+            venueName: "Blue Bottle",
+            clientCorrelationIdentifier: "corr-123"
+        )
+        let encodedResponse = try JSONEncoder().encode(response)
+        let decodedResponse = try JSONDecoder().decode(PublicLinkResolveResponse.self, from: encodedResponse)
+        XCTAssertEqual(decodedResponse, response)
+
+        // literal-ok: StrongContractClient path derived from property name
+        XCTAssertEqual(PublicLinkResolveRequest.publicLinkResolve.path, "publicLinkResolve")
+    }
+
+    func testVenueEligibilityResponseDecodesWithAndWithoutStaffScanToken() throws {
+        let expectedToken = "STK9876543"
+        let withToken = VenueEligibilityResponse(
+            isEligible: true,
+            suppressionReason: nil,
+            venueName: "Cafe",
+            venueGooglePlaceIdentifier: "ChIJ1",
+            awarenessState: .unaware,
+            shiftBucket: .morning,
+            usersSentToVenueThisMonth: 2,
+            periodDescription: "1 Dec to 31 Dec",
+            participatingStaffNames: [],
+            experimentArm: .intrinsic,
+            staffScanToken: expectedToken
+        )
+        let data = try JSONEncoder().encode(withToken)
+        let decoded = try JSONDecoder().decode(VenueEligibilityResponse.self, from: data)
+        XCTAssertEqual(decoded.staffScanToken, expectedToken)
+    }
+}

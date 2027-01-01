@@ -41,6 +41,10 @@ public struct VenueEligibilityResponse: Codable, Equatable, Sendable {
     /// Which arm of the motivation experiment this user is in. Stable per user.
     public let experimentArm: VenueMotivationArm
 
+    /// Opaque short token for the venue staff scan link (`mapmates.co/s/<token>`),
+    /// minted when the card is eligible. Optional so older servers stay wire-compatible.
+    public let staffScanToken: String?
+
     public init(
         isEligible: Bool,
         suppressionReason: String?,
@@ -51,7 +55,8 @@ public struct VenueEligibilityResponse: Codable, Equatable, Sendable {
         usersSentToVenueThisMonth: Int,
         periodDescription: String = "",
         participatingStaffNames: [String],
-        experimentArm: VenueMotivationArm
+        experimentArm: VenueMotivationArm,
+        staffScanToken: String? = nil
     ) {
         self.isEligible = isEligible
         self.suppressionReason = suppressionReason
@@ -63,6 +68,7 @@ public struct VenueEligibilityResponse: Codable, Equatable, Sendable {
         self.periodDescription = periodDescription
         self.participatingStaffNames = participatingStaffNames
         self.experimentArm = experimentArm
+        self.staffScanToken = staffScanToken
     }
 
     /// Same reason as ``VenueScanResponse``: the app in somebody's pocket is older
@@ -88,5 +94,8 @@ public struct VenueEligibilityResponse: Codable, Equatable, Sendable {
         periodDescription = try container.decodeIfPresent(
             String.self, forKey: .periodDescription
         ) ?? ""
+        staffScanToken = try container.decodeIfPresent(
+            String.self, forKey: .staffScanToken
+        )
     }
 }

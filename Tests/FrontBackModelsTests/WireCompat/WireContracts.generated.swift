@@ -102,6 +102,7 @@ extension WireContract {
         WireContract(PhysicalQRUpsertVenueRequest.physicalQRUpsertVenue),
         WireContract(PhysicalQRVenueCodesRequest.physicalQRVenueCodes),
         WireContract(ProfilePictureRequest.profileImage),
+        WireContract(PublicLinkResolveRequest.publicLinkResolve),
         WireContract(QuestionAuthorVisibilityHistoryRequest.questionAuthorVisibilityHistory),
         WireContract(QuestionRequest.prefetchQuestion),
         WireContract(QuestionnaireContentsRequest.questionnaireContents),
