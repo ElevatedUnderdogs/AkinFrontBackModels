@@ -13,7 +13,7 @@ final class PublicLinkTests: XCTestCase {
             }
             let built = link.url()
             // literal-ok: canonical production URL format specification
-            XCTAssertEqual(built.absoluteString, "https://mapmates.co/\(kind.rawValue)/\(code)")
+            XCTAssertEqual(built.absoluteString, "https://mapmates.co/\(kind.canonicalPath)/\(code)")
             let parsed = PublicLink(url: built)
             XCTAssertEqual(parsed, link)
         }
@@ -24,7 +24,7 @@ final class PublicLinkTests: XCTestCase {
         let link = PublicLink(kind: .staff, code: "tok_9f8a7b6c")!
         let built = link.url(host: debugHost)
         // literal-ok: canonical debug host URL format specification
-        XCTAssertEqual(built.absoluteString, "https://map-mates-api-debug.up.railway.app/s/tok_9f8a7b6c")
+        XCTAssertEqual(built.absoluteString, "https://map-mates-api-debug.up.railway.app/staff/tok_9f8a7b6c")
         XCTAssertEqual(PublicLink(url: built), link)
     }
 
@@ -127,14 +127,57 @@ final class PublicLinkTests: XCTestCase {
         let management = PublicLink(kind: .quickFavorScan(for: .ownerOrManager), code: token)
         let staff = PublicLink(kind: .quickFavorScan(for: .counterStaff), code: token)
         // literal-ok: canonical production URL format specification
-        XCTAssertEqual(management?.url().absoluteString, "https://mapmates.co/m/STK9876543")
+        XCTAssertEqual(management?.url().absoluteString, "https://mapmates.co/manager/STK9876543")
         // literal-ok: canonical production URL format specification
-        XCTAssertEqual(staff?.url().absoluteString, "https://mapmates.co/s/STK9876543")
+        XCTAssertEqual(staff?.url().absoluteString, "https://mapmates.co/staff/STK9876543")
         XCTAssertEqual(PublicLink(url: management!.url())?.kind.quickFavorAudience, .ownerOrManager)
         XCTAssertEqual(PublicLink(url: staff!.url())?.kind.quickFavorAudience, .counterStaff)
         XCTAssertTrue(PublicLinkKind.management.isQuickFavorScan)
         XCTAssertTrue(PublicLinkKind.staff.isQuickFavorScan)
         XCTAssertFalse(PublicLinkKind.venue.isQuickFavorScan)
         XCTAssertNil(PublicLinkKind.sticker.quickFavorAudience)
+    }
+    func testCanonicalPathsAreReadableWords() {
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLinkKind.sticker.canonicalPath, "join")
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLinkKind.venue.canonicalPath, "join")
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLinkKind.management.canonicalPath, "manager")
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLinkKind.staff.canonicalPath, "staff")
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLink(kind: .sticker, code: "29MRPTFX")?.urlString(), "https://mapmates.co/join/29MRPTFX")
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(PublicLink(kind: .venue, code: "MM31PRODP")?.urlString(), "https://mapmates.co/join/MM31PRODP")
+    }
+
+    func testParsesCanonicalPathsAndOneLetterAliases() {
+        let cases: [(String, PublicLinkKind)] = [
+            ("join", .sticker), ("q", .sticker), ("p", .venue),
+            ("manager", .management), ("m", .management),
+            ("staff", .staff), ("s", .staff),
+            ("team", .team), ("claim", .claim),
+            ("JOIN", .sticker)
+        ]
+        for (segment, kind) in cases {
+            let url = URL(string: "https://mapmates.co/\(segment)/AB12CD34")!
+            XCTAssertEqual(PublicLink(url: url)?.kind, kind, "segment \(segment)")
+        }
+        XCTAssertNil(PublicLink(url: URL(string: "https://mapmates.co/venue/AB12CD34")!))
+        XCTAssertNil(PublicLink(url: URL(string: "https://mapmates.co/sticker/AB12CD34")!))
+    }
+
+    func testKindDecodingAcceptsShortCanonicalAndAliasValues() throws {
+        let decoder = JSONDecoder()
+        XCTAssertEqual(try decoder.decode(PublicLinkKind.self, from: Data("\"q\"".utf8)), .sticker)
+        XCTAssertEqual(try decoder.decode(PublicLinkKind.self, from: Data("\"join\"".utf8)), .sticker)
+        XCTAssertEqual(try decoder.decode(PublicLinkKind.self, from: Data("\"p\"".utf8)), .venue)
+        XCTAssertEqual(try decoder.decode(PublicLinkKind.self, from: Data("\"manager\"".utf8)), .management)
+        XCTAssertEqual(try decoder.decode(PublicLinkKind.self, from: Data("\"staff\"".utf8)), .staff)
+        XCTAssertThrowsError(try decoder.decode(PublicLinkKind.self, from: Data("\"nope\"".utf8)))
+        // Wire encoding stays the original short value so older apps keep decoding responses.
+        // literal-ok: canonical public link path specification
+        XCTAssertEqual(String(data: try JSONEncoder().encode(PublicLinkKind.management), encoding: .utf8), "\"m\"")
     }
 }

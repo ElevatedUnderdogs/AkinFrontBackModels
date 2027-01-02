@@ -32,7 +32,7 @@ public struct PublicLink: Equatable, Hashable, Codable, Sendable {
         self.code = trimmed
     }
 
-    /// Parses a canonical `/<kind>/<code>` URL or the legacy `/appClips/referral/venueToUser/q/<code>` alias.
+    /// Parses a `/<kind>/<code>` URL or the legacy `/appClips/referral/venueToUser/q/<code>` alias.
     public init?(url: URL) {
         let parts = url.path
             .split(separator: "/")
@@ -40,7 +40,7 @@ public struct PublicLink: Equatable, Hashable, Codable, Sendable {
             .filter { $0.isEmpty == false }
 
         if parts.count == 2,
-           let parsedKind = PublicLinkKind(rawValue: parts[0]),
+           let parsedKind = PublicLinkKind(pathSegment: parts[0]),
            Self.isValidCode(parts[1]) {
             self.kind = parsedKind
             self.code = parts[1]
@@ -68,11 +68,11 @@ public struct PublicLink: Equatable, Hashable, Codable, Sendable {
     /// Builds the canonical URL on the given host (defaults to `https://mapmates.co`).
     public func url(host: URL = Self.defaultProductionHost) -> URL {
         var components = URLComponents(url: host, resolvingAgainstBaseURL: false) ?? URLComponents()
-        components.path = "/\(kind.rawValue)/\(code)"
+        components.path = "/\(kind.canonicalPath)/\(code)"
         components.query = nil
         components.fragment = nil
         return components.url ?? host
-            .appendingPathComponent(kind.rawValue)
+            .appendingPathComponent(kind.canonicalPath)
             .appendingPathComponent(code)
     }
 
